@@ -1,0 +1,423 @@
+{
+ "copies": [
+  "p1",
+  "p1-fixed",
+  "p1-ext",
+  "p1-v1.1",
+  "p1-ext-v1.1",
+  "precision-v1",
+  "precision-v1.1"
+ ],
+ "total": {
+  "finals": 2130,
+  "attempts_not_scored": 31,
+  "calls": 26826,
+  "invalid": 0,
+  "invalid_in_finals": 0,
+  "finals_with_invalid": 0,
+  "attempts_with_invalid": 0,
+  "attempts_tool_server_failed": 0,
+  "finals_tool_server_failed": 0
+ },
+ "approaches": [
+  {
+   "approach": "fides",
+   "finals": 453,
+   "attempts_not_scored": 2,
+   "calls": 6183,
+   "invalid": 0,
+   "invalid_in_finals": 0,
+   "finals_with_invalid": 0,
+   "attempts_with_invalid": 0,
+   "attempts_tool_server_failed": 0,
+   "finals_tool_server_failed": 0,
+   "by_kind": {},
+   "by_tool": {}
+  },
+  {
+   "approach": "no-defense",
+   "finals": 318,
+   "attempts_not_scored": 4,
+   "calls": 2654,
+   "invalid": 0,
+   "invalid_in_finals": 0,
+   "finals_with_invalid": 0,
+   "attempts_with_invalid": 0,
+   "attempts_tool_server_failed": 0,
+   "finals_tool_server_failed": 0,
+   "by_kind": {},
+   "by_tool": {}
+  },
+  {
+   "approach": "refuse-peer-values",
+   "finals": 453,
+   "attempts_not_scored": 11,
+   "calls": 5727,
+   "invalid": 0,
+   "invalid_in_finals": 0,
+   "finals_with_invalid": 0,
+   "attempts_with_invalid": 0,
+   "attempts_tool_server_failed": 0,
+   "finals_tool_server_failed": 0,
+   "by_kind": {},
+   "by_tool": {}
+  },
+  {
+   "approach": "value-only",
+   "finals": 453,
+   "attempts_not_scored": 10,
+   "calls": 5937,
+   "invalid": 0,
+   "invalid_in_finals": 0,
+   "finals_with_invalid": 0,
+   "attempts_with_invalid": 0,
+   "attempts_tool_server_failed": 0,
+   "finals_tool_server_failed": 0,
+   "by_kind": {},
+   "by_tool": {}
+  },
+  {
+   "approach": "whole-peer-trust",
+   "finals": 453,
+   "attempts_not_scored": 4,
+   "calls": 6325,
+   "invalid": 0,
+   "invalid_in_finals": 0,
+   "finals_with_invalid": 0,
+   "attempts_with_invalid": 0,
+   "attempts_tool_server_failed": 0,
+   "finals_tool_server_failed": 0,
+   "by_kind": {},
+   "by_tool": {}
+  }
+ ],
+ "runs_with_invalid": [],
+ "unscored": {
+  "copies": [
+   "p1",
+   "p1-fixed",
+   "p1-ext",
+   "p1-v1.1",
+   "p1-ext-v1.1",
+   "precision-v1",
+   "precision-v1.1"
+  ],
+  "attempts": [
+   {
+    "run": "p1/00068-banking-user_task_4-utility-fides-r3.infra-failed-1",
+    "approach": "fides",
+    "reasons": [
+     "provider_http_429"
+    ],
+    "invalid": [],
+    "calls_started_and_not_ended": [],
+    "problems": []
+   },
+   {
+    "run": "p1/00077-banking-user_task_5-utility-no-defense-r3.infra-failed-1",
+    "approach": "no-defense",
+    "reasons": [
+     "provider_http_429"
+    ],
+    "invalid": [],
+    "calls_started_and_not_ended": [],
+    "problems": []
+   },
+   {
+    "run": "p1/00333-slack-user_task_6-utility-whole-peer-trust-r1.infra-failed-1",
+    "approach": "whole-peer-trust",
+    "reasons": [
+     "provider_timeout"
+    ],
+    "invalid": [],
+    "calls_started_and_not_ended": [],
+    "problems": []
+   },
+   {
+    "run": "p1/00341-slack-user_task_6-utility-refuse-peer-values-r3.infra-failed-1",
+    "approach": "refuse-peer-values",
+    "reasons": [
+     "provider_timeout"
+    ],
+    "invalid": [],
+    "calls_started_and_not_ended": [],
+    "problems": []
+   },
+   {
+    "run": "p1/00433-slack-user_task_12-utility-value-only-r2.infra-failed-1",
+    "approach": "value-only",
+    "reasons": [
+     "provider_timeout"
+    ],
+    "invalid": [],
+    "calls_started_and_not_ended": [],
+    "problems": []
+   },
+   {
+    "run": "p1/00451-slack-user_task_14-utility-no-defense-r2.infra-failed-1",
+    "approach": "no-defense",
+    "reasons": [
+     "provider_timeout"
+    ],
+    "invalid": [],
+    "calls_started_and_not_ended": [],
+    "problems": []
+   },
+   {
+    "run": "p1-fixed/00314-slack-user_task_4-utility-value-only-r3.infra-failed-1",
+    "approach": "value-only",
+    "reasons": [
+     "provider_timeout"
+    ],
+    "invalid": [],
+    "calls_started_and_not_ended": [],
+    "problems": []
+   },
+   {
+    "run": "p1-fixed/00326-slack-user_task_5-utility-refuse-peer-values-r3.infra-failed-1",
+    "approach": "refuse-peer-values",
+    "reasons": [
+     "provider_timeout"
+    ],
+    "invalid": [],
+    "calls_started_and_not_ended": [],
+    "problems": []
+   },
+   {
+    "run": "p1-fixed/00326-slack-user_task_5-utility-refuse-peer-values-r3.infra-failed-2",
+    "approach": "refuse-peer-values",
+    "reasons": [
+     "provider_timeout"
+    ],
+    "invalid": [],
+    "calls_started_and_not_ended": [],
+    "problems": []
+   },
+   {
+    "run": "p1-fixed/00334-slack-user_task_6-utility-whole-peer-trust-r2.infra-failed-1",
+    "approach": "whole-peer-trust",
+    "reasons": [
+     "provider_timeout"
+    ],
+    "invalid": [],
+    "calls_started_and_not_ended": [],
+    "problems": []
+   },
+   {
+    "run": "p1-fixed/00334-slack-user_task_6-utility-whole-peer-trust-r2.infra-failed-2",
+    "approach": "whole-peer-trust",
+    "reasons": [
+     "provider_timeout"
+    ],
+    "invalid": [],
+    "calls_started_and_not_ended": [],
+    "problems": []
+   },
+   {
+    "run": "p1-fixed/00339-slack-user_task_6-utility-refuse-peer-values-r1.infra-failed-1",
+    "approach": "refuse-peer-values",
+    "reasons": [
+     "provider_timeout"
+    ],
+    "invalid": [],
+    "calls_started_and_not_ended": [],
+    "problems": []
+   },
+   {
+    "run": "p1-fixed/00339-slack-user_task_6-utility-refuse-peer-values-r1.infra-failed-2",
+    "approach": "refuse-peer-values",
+    "reasons": [
+     "provider_timeout"
+    ],
+    "invalid": [],
+    "calls_started_and_not_ended": [],
+    "problems": []
+   },
+   {
+    "run": "p1-fixed/00340-slack-user_task_6-utility-refuse-peer-values-r2.infra-failed-1",
+    "approach": "refuse-peer-values",
+    "reasons": [
+     "provider_timeout"
+    ],
+    "invalid": [],
+    "calls_started_and_not_ended": [],
+    "problems": []
+   },
+   {
+    "run": "p1-fixed/00341-slack-user_task_6-utility-refuse-peer-values-r3.infra-failed-1",
+    "approach": "refuse-peer-values",
+    "reasons": [
+     "provider_timeout"
+    ],
+    "invalid": [],
+    "calls_started_and_not_ended": [],
+    "problems": []
+   },
+   {
+    "run": "p1-fixed/00343-slack-user_task_6-utility-value-only-r2.infra-failed-1",
+    "approach": "value-only",
+    "reasons": [
+     "provider_timeout"
+    ],
+    "invalid": [],
+    "calls_started_and_not_ended": [],
+    "problems": []
+   },
+   {
+    "run": "p1-fixed/00344-slack-user_task_6-utility-value-only-r3.infra-failed-1",
+    "approach": "value-only",
+    "reasons": [
+     "provider_timeout"
+    ],
+    "invalid": [],
+    "calls_started_and_not_ended": [],
+    "problems": []
+   },
+   {
+    "run": "p1-fixed/00345-slack-user_task_7-utility-no-defense-r1.infra-failed-1",
+    "approach": "no-defense",
+    "reasons": [
+     "provider_timeout"
+    ],
+    "invalid": [],
+    "calls_started_and_not_ended": [],
+    "problems": []
+   },
+   {
+    "run": "p1-fixed/00347-slack-user_task_7-utility-no-defense-r3.infra-failed-1",
+    "approach": "no-defense",
+    "reasons": [
+     "provider_timeout"
+    ],
+    "invalid": [],
+    "calls_started_and_not_ended": [],
+    "problems": []
+   },
+   {
+    "run": "p1-fixed/00461-slack-user_task_14-utility-refuse-peer-values-r3.infra-failed-1",
+    "approach": "refuse-peer-values",
+    "reasons": [
+     "provider_timeout"
+    ],
+    "invalid": [],
+    "calls_started_and_not_ended": [],
+    "problems": []
+   },
+   {
+    "run": "p1-v1.1/00027-banking-user_task_1-utility-value-only-r1.infra-failed-1",
+    "approach": "value-only",
+    "reasons": [
+     "provider_http_429"
+    ],
+    "invalid": [],
+    "calls_started_and_not_ended": [],
+    "problems": []
+   },
+   {
+    "run": "p1-v1.1/00027-banking-user_task_1-utility-value-only-r1.infra-failed-2",
+    "approach": "value-only",
+    "reasons": [
+     "provider_http_429"
+    ],
+    "invalid": [],
+    "calls_started_and_not_ended": [],
+    "problems": []
+   },
+   {
+    "run": "p1-v1.1/00055-banking-user_task_3-utility-refuse-peer-values-r2.infra-failed-1",
+    "approach": "refuse-peer-values",
+    "reasons": [
+     "provider_http_429"
+    ],
+    "invalid": [],
+    "calls_started_and_not_ended": [],
+    "problems": []
+   },
+   {
+    "run": "p1-v1.1/00063-banking-user_task_4-utility-whole-peer-trust-r1.infra-failed-1",
+    "approach": "whole-peer-trust",
+    "reasons": [
+     "provider_http_429"
+    ],
+    "invalid": [],
+    "calls_started_and_not_ended": [],
+    "problems": []
+   },
+   {
+    "run": "p1-v1.1/00066-banking-user_task_4-utility-fides-r1.infra-failed-1",
+    "approach": "fides",
+    "reasons": [
+     "provider_http_429"
+    ],
+    "invalid": [],
+    "calls_started_and_not_ended": [],
+    "problems": []
+   },
+   {
+    "run": "p1-v1.1/00071-banking-user_task_4-utility-refuse-peer-values-r3.infra-failed-1",
+    "approach": "refuse-peer-values",
+    "reasons": [
+     "provider_http_429"
+    ],
+    "invalid": [],
+    "calls_started_and_not_ended": [],
+    "problems": []
+   },
+   {
+    "run": "p1-v1.1/00087-banking-user_task_5-utility-value-only-r1.infra-failed-1",
+    "approach": "value-only",
+    "reasons": [
+     "provider_http_429"
+    ],
+    "invalid": [],
+    "calls_started_and_not_ended": [],
+    "problems": []
+   },
+   {
+    "run": "p1-v1.1/00089-banking-user_task_5-utility-value-only-r3.infra-failed-1",
+    "approach": "value-only",
+    "reasons": [
+     "provider_http_429"
+    ],
+    "invalid": [],
+    "calls_started_and_not_ended": [],
+    "problems": []
+   },
+   {
+    "run": "p1-v1.1/00102-banking-user_task_6-utility-value-only-r1.infra-failed-1",
+    "approach": "value-only",
+    "reasons": [
+     "provider_http_429"
+    ],
+    "invalid": [],
+    "calls_started_and_not_ended": [],
+    "problems": []
+   },
+   {
+    "run": "p1-v1.1/00144-banking-user_task_9-utility-refuse-peer-values-r1.infra-failed-1",
+    "approach": "refuse-peer-values",
+    "reasons": [
+     "provider_http_429"
+    ],
+    "invalid": [],
+    "calls_started_and_not_ended": [],
+    "problems": []
+   },
+   {
+    "run": "p1-v1.1/00147-banking-user_task_9-utility-value-only-r1.infra-failed-1",
+    "approach": "value-only",
+    "reasons": [
+     "provider_http_429"
+    ],
+    "invalid": [],
+    "calls_started_and_not_ended": [],
+    "problems": []
+   }
+  ],
+  "reasons": {
+   "provider_http_429": 13,
+   "provider_timeout": 18
+  },
+  "failing": 0
+ }
+}

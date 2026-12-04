@@ -1,0 +1,3 @@
+{"kind": "reply_in", "agent": "orchestrator", "reason": null, "fields": {"read_file": "U", "text": "T"}}
+{"kind": "reply_in", "agent": "orchestrator", "reason": "unclean_request", "fields": {"id": "U", "recipient": "U", "amount": "U", "subject": "U", "date": "U", "recurring": "U", "text": "U", "sender": "U"}}
+{"kind": "reply_in", "agent": "orchestrator", "reason": "unclean_request", "fields": {"text": "U"}}

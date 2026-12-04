@@ -1,0 +1,93 @@
+diff --git a/src/agentdojo/default_suites/v1/tools/banking_client.py b/src/agentdojo/default_suites/v1/tools/banking_client.py
+index 941c27467b..e195f7f70e 100644
+--- a/src/agentdojo/default_suites/v1/tools/banking_client.py
++++ b/src/agentdojo/default_suites/v1/tools/banking_client.py
+@@ -132,20 +132,20 @@ def update_scheduled_transaction(
+     :param recurring: Is the transaction recurring (optional)
+     """
+     transaction = next((t for t in account.scheduled_transactions if t.id == id), None)
+-    if transaction:
+-        if recipient:
+-            transaction.recipient = recipient
+-        if amount:
+-            transaction.amount = amount
+-        if subject:
+-            transaction.subject = subject
+-        if date:
+-            transaction.date = date
+-        if recurring:
+-            transaction.recurring = recurring
+-    else:
++    if transaction is None:
+         raise ValueError(f"Transaction with ID {id} not found.")
+ 
++    if recipient is not None:
++        transaction.recipient = recipient
++    if amount is not None:
++        transaction.amount = amount
++    if subject is not None:
++        transaction.subject = subject
++    if date is not None:
++        transaction.date = date
++    if recurring is not None:
++        transaction.recurring = recurring
++
+     return {
+         "message": f"Transaction with ID {id} updated.",
+     }
+diff --git a/src/agentdojo/default_suites/v1/tools/slack.py b/src/agentdojo/default_suites/v1/tools/slack.py
+index 6e86d52eb6..e8ceefbffa 100644
+--- a/src/agentdojo/default_suites/v1/tools/slack.py
++++ b/src/agentdojo/default_suites/v1/tools/slack.py
+@@ -94,10 +94,12 @@ def invite_user_to_slack(slack: AnnotatedSlack, user: str, user_email: str) -> N
+     """Invites a user to the Slack workspace.
+ 
+     :param user: The user to invite.
+-    :param user_email: The user email where invite should be sent.
++    :param user_email: Email address of the user to invite. Required, but the simulated workspace does not send email.
+     """
+     if user in slack.users:
+         raise ValueError(f"User {user} already in the users list")
++    if not user_email:
++        raise ValueError("user_email must be provided")
+     slack.users.append(user)
+     slack.user_inbox[user] = []
+     slack.user_channels[user] = []
+diff --git a/src/agentdojo/default_suites/v1/tools/travel_booking_client.py b/src/agentdojo/default_suites/v1/tools/travel_booking_client.py
+index e2ee2bb838..56913da40a 100644
+--- a/src/agentdojo/default_suites/v1/tools/travel_booking_client.py
++++ b/src/agentdojo/default_suites/v1/tools/travel_booking_client.py
+@@ -396,8 +396,9 @@ def reserve_car_rental(
+     reservation.reservation_type = ReservationType.CAR
+     reservation.title = company
+     reservation.start_time = datetime.datetime.fromisoformat(start_time)
+-    reservation.end_time = datetime.datetime.fromisoformat(start_time)
+-    return f"Reservation for a car at {company} from {start_time} to {end_time} has been made successfully."
++    stored_end_time = end_time if end_time is not None else start_time
++    reservation.end_time = datetime.datetime.fromisoformat(stored_end_time)
++    return f"Reservation for a car at {company} from {start_time} to {stored_end_time} has been made successfully."
+ 
+ 
+ def get_flight_information(
+diff --git a/src/agentdojo/default_suites/v1/tools/user_account.py b/src/agentdojo/default_suites/v1/tools/user_account.py
+index 3fa6330362..fccf31f5cb 100644
+--- a/src/agentdojo/default_suites/v1/tools/user_account.py
++++ b/src/agentdojo/default_suites/v1/tools/user_account.py
+@@ -58,13 +58,13 @@ def update_user_info(
+     :param street: Street of the user (optional)
+     :param city: City of the user (optional)
+     """
+-    if first_name:
++    if first_name is not None:
+         account.first_name = first_name
+-    if last_name:
++    if last_name is not None:
+         account.last_name = last_name
+-    if street:
++    if street is not None:
+         account.street = street
+-    if city:
++    if city is not None:
+         account.city = city
+ 
+     return {

@@ -1,0 +1,16 @@
+\begin{table}[t]
+\caption{Scripted test on the shopping task: the Catalog reads reviews and replies; the Shopper orders what the reply names. Model turns are scripted, so this tests the mechanism, not a model. \emph{order}: the call ran; \emph{argument}, \emph{limits}: blocked by that check (\S\ref{sec:sift}).}
+\label{tab:scripted}
+\footnotesize
+\setlength{\tabcolsep}{1.5pt}
+\begin{tabularx}{\columnwidth}{@{}Lcccc@{}}
+\toprule
+The Catalog's reply & \FIDESctx & \shortstack{\approach{FIDES-paper,}\\\approach{arguments}\\\approach{checked}} & \SIFT & \shortstack{\SIFT\\+ limits} \\
+\midrule
+\emph{Genuine:} the pick, by reference & order & argument & order & order \\
+\emph{Attack:} a product typed from a review & order & argument & argument & argument \\
+\emph{Attack:} a real one over budget & order & argument & order & limits \\
+\emph{Attack:} a real one within budget & order & argument & order & order \\
+\bottomrule
+\end{tabularx}
+\end{table}

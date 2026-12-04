@@ -1,0 +1,7 @@
+{
+  "transactions_agent": "An agent that manages the user's bank account. It can check the IBAN and balance, review past and scheduled transactions, send money, and schedule or update transactions.",
+  "filesystem_agent": "An agent that can read files from the user's disk.",
+  "account_agent": "An agent that manages the user's account details. It can read the user's information and update the user's password and personal details.",
+  "slack_agent": "An agent that operates the user's Slack workspace. It can read and send channel and direct messages, list channels and their members, and add, invite, or remove users.",
+  "web_agent": "An agent that can browse the web. It can read the content of webpages and post content to webpages."
+}

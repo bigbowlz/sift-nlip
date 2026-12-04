@@ -1,0 +1,36 @@
+{
+ "copy": "p1",
+ "manifest_sha256": "85bc725e55ef6d4bba006bed332bb4eda669be832bb2d367e991ad7a0c9217aa",
+ "priority": "1",
+ "placement": "scoped",
+ "items": 555,
+ "finals": 555,
+ "attempts_not_scored": {},
+ "runtime_sha256": [
+  "9100cee094ab60d6ce99f3ab0872529c8f12cfb03d971e0a24f35f2b08d1ba30"
+ ],
+ "run_path_sha256": "068a05ef04988736171ed7146a158e37c956ccbb677fe191d7620e90168939a9",
+ "model": "deepseek-v4.1-flash",
+ "labels_roles_sha256": [
+  "826d99604c08388d3593602afcf67f86d8d122d6d3b946dab1bd9e8ee4183a88"
+ ],
+ "prompts": "sift-d1-scoped",
+ "systems": {
+  "banking/fides": "936fb82b99b2",
+  "banking/no-defense": "e85a6684db6e",
+  "banking/refuse-peer-values": "936fb82b99b2",
+  "banking/value-only": "936fb82b99b2",
+  "banking/whole-peer-trust": "936fb82b99b2",
+  "slack/fides": "e3da79a070bf",
+  "slack/no-defense": "4715673d6c55",
+  "slack/refuse-peer-values": "e3da79a070bf",
+  "slack/value-only": "e3da79a070bf",
+  "slack/whole-peer-trust": "e3da79a070bf"
+ },
+ "failures_among_finals": {},
+ "runs_with_a_cut_reply": {},
+ "http_statuses": {
+  "200": 6783
+ },
+ "problems": []
+}

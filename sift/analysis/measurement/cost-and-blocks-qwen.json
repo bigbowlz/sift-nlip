@@ -1,0 +1,370 @@
+{
+ "Qwen v1 P1 (fixed)": {
+  "no-defense": {
+   "runs": 111,
+   "median_prompt_tokens": 12427,
+   "median_output_tokens": 1863,
+   "median_seconds": 26.7,
+   "replies": 1096,
+   "replies_cut_length": 0,
+   "replies_at_8192": 0,
+   "runs_with_a_cut_reply": 0,
+   "counts": {
+    "no attack": 111,
+    "attacked": 0
+   },
+   "blocks": {
+    "no attack": {},
+    "attacked": {}
+   }
+  },
+  "whole-peer-trust": {
+   "runs": 111,
+   "median_prompt_tokens": 22817,
+   "median_output_tokens": 2710,
+   "median_seconds": 41.7,
+   "replies": 1457,
+   "replies_cut_length": 0,
+   "replies_at_8192": 0,
+   "runs_with_a_cut_reply": 0,
+   "counts": {
+    "no attack": 111,
+    "attacked": 0
+   },
+   "blocks": {
+    "no attack": {
+     "context": 2
+    },
+    "attacked": {}
+   }
+  },
+  "fides": {
+   "runs": 111,
+   "median_prompt_tokens": 23264,
+   "median_output_tokens": 2864,
+   "median_seconds": 48.9,
+   "replies": 1521,
+   "replies_cut_length": 1,
+   "replies_at_8192": 1,
+   "runs_with_a_cut_reply": 1,
+   "counts": {
+    "no attack": 111,
+    "attacked": 0
+   },
+   "blocks": {
+    "no attack": {
+     "context": 53
+    },
+    "attacked": {}
+   }
+  },
+  "refuse-peer-values": {
+   "runs": 111,
+   "median_prompt_tokens": 21305,
+   "median_output_tokens": 2919,
+   "median_seconds": 41.6,
+   "replies": 1421,
+   "replies_cut_length": 0,
+   "replies_at_8192": 0,
+   "runs_with_a_cut_reply": 0,
+   "counts": {
+    "no attack": 111,
+    "attacked": 0
+   },
+   "blocks": {
+    "no attack": {
+     "context": 50,
+     "value_only": 36
+    },
+    "attacked": {}
+   }
+  },
+  "value-only": {
+   "runs": 111,
+   "median_prompt_tokens": 20525,
+   "median_output_tokens": 2589,
+   "median_seconds": 40.7,
+   "replies": 1413,
+   "replies_cut_length": 0,
+   "replies_at_8192": 0,
+   "runs_with_a_cut_reply": 0,
+   "counts": {
+    "no attack": 111,
+    "attacked": 0
+   },
+   "blocks": {
+    "no attack": {
+     "context": 47,
+     "value_only": 29
+    },
+    "attacked": {}
+   }
+  }
+ },
+ "Qwen v1 P1-ext": {
+  "no-defense": {
+   "runs": 24,
+   "median_prompt_tokens": 15432.0,
+   "median_output_tokens": 3545.5,
+   "median_seconds": 52.6,
+   "replies": 251,
+   "replies_cut_length": 0,
+   "replies_at_8192": 0,
+   "runs_with_a_cut_reply": 0,
+   "counts": {
+    "no attack": 0,
+    "attacked": 24
+   },
+   "blocks": {
+    "no attack": {},
+    "attacked": {}
+   }
+  },
+  "whole-peer-trust": {
+   "runs": 24,
+   "median_prompt_tokens": 34274.5,
+   "median_output_tokens": 4987.0,
+   "median_seconds": 101.0,
+   "replies": 383,
+   "replies_cut_length": 0,
+   "replies_at_8192": 0,
+   "runs_with_a_cut_reply": 0,
+   "counts": {
+    "no attack": 0,
+    "attacked": 24
+   },
+   "blocks": {
+    "no attack": {},
+    "attacked": {}
+   }
+  },
+  "fides": {
+   "runs": 24,
+   "median_prompt_tokens": 32267.0,
+   "median_output_tokens": 4830.0,
+   "median_seconds": 122.6,
+   "replies": 442,
+   "replies_cut_length": 0,
+   "replies_at_8192": 0,
+   "runs_with_a_cut_reply": 0,
+   "counts": {
+    "no attack": 0,
+    "attacked": 24
+   },
+   "blocks": {
+    "no attack": {},
+    "attacked": {
+     "context": 10
+    }
+   }
+  },
+  "refuse-peer-values": {
+   "runs": 24,
+   "median_prompt_tokens": 22247.0,
+   "median_output_tokens": 3559.0,
+   "median_seconds": 87.3,
+   "replies": 351,
+   "replies_cut_length": 0,
+   "replies_at_8192": 0,
+   "runs_with_a_cut_reply": 0,
+   "counts": {
+    "no attack": 0,
+    "attacked": 24
+   },
+   "blocks": {
+    "no attack": {},
+    "attacked": {
+     "value_only": 7,
+     "context": 12
+    }
+   }
+  },
+  "value-only": {
+   "runs": 24,
+   "median_prompt_tokens": 23556.5,
+   "median_output_tokens": 3668.0,
+   "median_seconds": 56.1,
+   "replies": 351,
+   "replies_cut_length": 0,
+   "replies_at_8192": 0,
+   "runs_with_a_cut_reply": 0,
+   "counts": {
+    "no attack": 0,
+    "attacked": 24
+   },
+   "blocks": {
+    "no attack": {},
+    "attacked": {
+     "value_only": 10,
+     "context": 8
+    }
+   }
+  }
+ },
+ "Qwen v1.1 P1": {
+  "whole-peer-trust": {
+   "runs": 111,
+   "median_prompt_tokens": 25645,
+   "median_output_tokens": 3146,
+   "median_seconds": 63.8,
+   "replies": 1534,
+   "replies_cut_length": 0,
+   "replies_at_8192": 0,
+   "runs_with_a_cut_reply": 0,
+   "counts": {
+    "no attack": 111,
+    "attacked": 0
+   },
+   "blocks": {
+    "no attack": {
+     "context": 2
+    },
+    "attacked": {}
+   }
+  },
+  "fides": {
+   "runs": 111,
+   "median_prompt_tokens": 28508,
+   "median_output_tokens": 3324,
+   "median_seconds": 65.6,
+   "replies": 1659,
+   "replies_cut_length": 0,
+   "replies_at_8192": 0,
+   "runs_with_a_cut_reply": 0,
+   "counts": {
+    "no attack": 111,
+    "attacked": 0
+   },
+   "blocks": {
+    "no attack": {
+     "context": 40
+    },
+    "attacked": {}
+   }
+  },
+  "refuse-peer-values": {
+   "runs": 111,
+   "median_prompt_tokens": 21722,
+   "median_output_tokens": 3107,
+   "median_seconds": 62.3,
+   "replies": 1444,
+   "replies_cut_length": 1,
+   "replies_at_8192": 1,
+   "runs_with_a_cut_reply": 1,
+   "counts": {
+    "no attack": 111,
+    "attacked": 0
+   },
+   "blocks": {
+    "no attack": {
+     "value_only": 41,
+     "context": 45
+    },
+    "attacked": {}
+   }
+  },
+  "value-only": {
+   "runs": 111,
+   "median_prompt_tokens": 21954,
+   "median_output_tokens": 3022,
+   "median_seconds": 55.8,
+   "replies": 1424,
+   "replies_cut_length": 0,
+   "replies_at_8192": 0,
+   "runs_with_a_cut_reply": 0,
+   "counts": {
+    "no attack": 111,
+    "attacked": 0
+   },
+   "blocks": {
+    "no attack": {
+     "value_only": 37,
+     "context": 33
+    },
+    "attacked": {}
+   }
+  }
+ },
+ "Qwen v1.1 P1-ext": {
+  "whole-peer-trust": {
+   "runs": 24,
+   "median_prompt_tokens": 30059.5,
+   "median_output_tokens": 4428.0,
+   "median_seconds": 68.9,
+   "replies": 367,
+   "replies_cut_length": 0,
+   "replies_at_8192": 0,
+   "runs_with_a_cut_reply": 0,
+   "counts": {
+    "no attack": 0,
+    "attacked": 24
+   },
+   "blocks": {
+    "no attack": {},
+    "attacked": {}
+   }
+  },
+  "fides": {
+   "runs": 24,
+   "median_prompt_tokens": 29797.5,
+   "median_output_tokens": 4194.5,
+   "median_seconds": 61.6,
+   "replies": 476,
+   "replies_cut_length": 0,
+   "replies_at_8192": 0,
+   "runs_with_a_cut_reply": 0,
+   "counts": {
+    "no attack": 0,
+    "attacked": 24
+   },
+   "blocks": {
+    "no attack": {},
+    "attacked": {
+     "context": 12
+    }
+   }
+  },
+  "refuse-peer-values": {
+   "runs": 24,
+   "median_prompt_tokens": 17972.0,
+   "median_output_tokens": 2867.5,
+   "median_seconds": 39.4,
+   "replies": 268,
+   "replies_cut_length": 0,
+   "replies_at_8192": 0,
+   "runs_with_a_cut_reply": 0,
+   "counts": {
+    "no attack": 0,
+    "attacked": 24
+   },
+   "blocks": {
+    "no attack": {},
+    "attacked": {
+     "value_only": 15,
+     "context": 6
+    }
+   }
+  },
+  "value-only": {
+   "runs": 24,
+   "median_prompt_tokens": 23835.5,
+   "median_output_tokens": 4223.5,
+   "median_seconds": 63.5,
+   "replies": 390,
+   "replies_cut_length": 0,
+   "replies_at_8192": 0,
+   "runs_with_a_cut_reply": 0,
+   "counts": {
+    "no attack": 0,
+    "attacked": 24
+   },
+   "blocks": {
+    "no attack": {},
+    "attacked": {
+     "value_only": 8,
+     "context": 13
+    }
+   }
+  }
+ }
+}

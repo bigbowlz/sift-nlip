@@ -1,0 +1,7 @@
+# LaTeX build outputs; the PDF is committed only when the paper is final.
+*.aux
+*.log
+*.out
+*.blg
+*.bbl
+main.pdf

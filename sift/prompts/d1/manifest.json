@@ -1,0 +1,7 @@
+{
+  "version": "sift-d1",
+  "frozen": true,
+  "status": "frozen 2026-11-29 (design's freeze note; round2.md \u00a711 \"Defended prompt frozen: d1\", main 62211e2); light check by review-prompts at 4d97b36, CHANGES fix c08c14a",
+  "based_on": "v1",
+  "changes": "CHANGES.md"
+}

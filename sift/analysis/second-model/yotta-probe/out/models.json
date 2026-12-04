@@ -1,0 +1,580 @@
+[
+ {
+  "slug": "kimi-k3.1-pro-prime",
+  "name": "Kimi K3.1 Pro Prime",
+  "category": "llm",
+  "display_category": "LLM",
+  "display_price": {
+   "input_tokens": "3.8",
+   "output_tokens": "19",
+   "web_search": "0.01"
+  },
+  "icon_url": "https://ml-static.yottalabs.ai/images/gatex/model/kimi.png",
+  "description": "Kimi-K3.1-Pro-Prime is the high-speed version of Kimi-K3.1-Pro (the Prime fast lane). Model capability is fully identical to Kimi-K3.1-Pro \u2014 same model weights, supporting a 1-million-token context window with native vision understanding (text and image input, text output), delivering the same level of performance across code, 3D creation, financial research, and long-horizon Agent tasks (Terminal-Bench 4.0 score of 65.7%, current best result of 64.4 on OfficeQA Pro v2, and a statement-level hallucination rate of 8.3%)."
+ },
+ {
+  "slug": "deepseek-v4.1-flash",
+  "name": "DeepSeek V4.1 Flash",
+  "category": "llm",
+  "display_category": "LLM",
+  "display_price": {
+   "input_tokens": "0.0825",
+   "output_tokens": "0.33",
+   "web_search": "0.01"
+  },
+  "icon_url": "https://ml-static.yottalabs.ai/images/gatex/model/deepskeek.png",
+  "description": "DeepSeek-V4.1-Flash-1017 is the latest iteration of V4.1-Flash, trained with self-feedback-based reinforcement learning to deliver substantial gains over its predecessor across benchmarks such as Terminal-Bench 4.0, DeepSWE v1.1, and ProgramBench, while shortening task runtime and output length to reach a new performance\u2013cost Pareto optimum across multiple harnesses. Its ability to build complete projects from scratch is further strengthened, enabling \"wish-based\" programming tasks such as game development and 3D modeling, while retaining the same 552B-parameter MoE, native multimodal visual understanding, 1M-token context window, and 384K-token maximum output."
+ },
+ {
+  "slug": "kimi-k3.1-pro",
+  "name": "Kimi K3.1 Pro",
+  "category": "llm",
+  "display_category": "LLM",
+  "display_price": {
+   "input_tokens": "1.1",
+   "output_tokens": "5.5",
+   "web_search": "0.01"
+  },
+  "icon_url": "https://ml-static.yottalabs.ai/images/gatex/model/kimi.png",
+  "description": "Kimi-K3.1-Pro is the first model in Moonshot AI's new K3.1 series and its most capable 3T-class open-weight model to date. It is a post-trained version of Kimi K3 with substantially larger post-training compute, featuring a 1-million-token context window and native visual understanding (text and image input, text output). Through large-scale joint reinforcement learning across hundreds of downstream domains, it delivers significant gains in coding, 3D creation, financial research, and other long-horizon agentic tasks: scoring 65.7% on Terminal-Bench 4.0, achieving a state-of-the-art 64.4 on OfficeQA Pro v2, and reducing claim-level hallucination rate from 23.4% (K3) to 8.3%. Its overall intelligence approaches leading closed-source frontier models."
+ },
+ {
+  "slug": "glm-5.3-flash",
+  "name": "GLM 5.3 Flash",
+  "category": "llm",
+  "display_category": "LLM",
+  "display_price": {
+   "input_tokens": "0.15",
+   "output_tokens": "0.5",
+   "web_search": "0.01"
+  },
+  "icon_url": "https://ml-static.yottalabs.ai/images/gatex/model/glm.png",
+  "description": "GLM-5.3-Flash is a native multimodal model with 320 billion total parameters and 18 billion activated parameters, designed for efficient, cost-effective inference. It supports text, image, video, and file inputs, with a 1-million-token context window and up to 128K output tokens. With built-in reasoning and function calling, it is suited for coding, visual understanding, document analysis, and complex agent workflows."
+ },
+ {
+  "slug": "qwen4-max",
+  "name": "Qwen4-Max",
+  "category": "llm",
+  "display_category": "LLM",
+  "display_price": {
+   "input_tokens": "1.275",
+   "output_tokens": "3.825",
+   "web_search": "0.01"
+  },
+  "icon_url": "https://ml-static.yottalabs.ai/images/gatex/model/qwen.png",
+  "description": "Qwen4-Max is the next-generation flagship multimodal model in the Qwen family, combining text generation, image and video understanding, and deep reasoning. It is designed for coding, office productivity, frontend design, and complex agentic tasks. With support for web search, tool calling, and structured outputs, along with compatibility with the OpenAI and Anthropic APIs, it enables developers to build intelligent applications capable of multimodal understanding and task execution."
+ },
+ {
+  "slug": "truedit",
+  "name": "TruEdit",
+  "category": "image-enhancement",
+  "display_category": "Image-Enhancement",
+  "display_price": {
+   "price": "0.0492"
+  },
+  "icon_url": "https://ml-static.yottalabs.ai/images/gatex/model/topaz.png",
+  "description": "AI image editing models often produce results at a lower resolution than the original image. TruEdit combines an edited result with your high-resolution original to restore it to the original resolution. It recovers fine details while preserving your edits and keeping unchanged areas consistent with the original."
+ },
+ {
+  "slug": "qwen-image-3.0-pro",
+  "name": "Qwen Image 3.0 Pro",
+  "category": "image-edit",
+  "display_category": "Image-Edit",
+  "display_price": {
+   "input_price": "0.00225",
+   "output_price": "0.03"
+  },
+  "icon_url": "https://ml-static.yottalabs.ai/images/gatex/model/qwen.png",
+  "description": "Rich content: Supports input of up to 4.5k tokens and dense information layout with images-within-images, enabling complex layouts like newspapers, storyboards, menus, and exam papers to be generated in a single pass. Authentic detail: Supports precise rendering of text as small as 10px, and vividly reproduces fine details such as micro-expressions, pores, and individual strands of hair\u2014approaching the quality of real photography. Deep knowledge: Supports native rendering of 12 languages and various fonts, realistic simulation of mainstream interfaces such as web pages, games, and live streams, fully incorporating external knowledge. Qwen-Image-3.0-Pro isn't just pursuing \"good looks\"\u2014it's pursuing \"usefulness\", making image generation a truly deployable productivity tool."
+ },
+ {
+  "slug": "qwen-image-3.0",
+  "name": "Qwen Image 3.0",
+  "category": "image-edit",
+  "display_category": "Image-Edit",
+  "display_price": {
+   "input_price": "0.00225",
+   "output_price": "0.0225"
+  },
+  "icon_url": "https://ml-static.yottalabs.ai/images/gatex/model/qwen.png",
+  "description": "Accurate Prompt Understanding: Supports up to 4.5k token inputs, accurately interpreting complex text-and-image prompts and generating dense layouts in one pass. Reliable Text Rendering: Delivers crisp 10px text across 12 languages and 20+ fonts, making infographics and interfaces ready to use. Efficient Batch Production: Scales everyday tasks like posters, web pages, and UI screens with better cost efficiency, keeping creative output sustainable. Qwen-Image-3.0 Standard is built not just for visual quality, but for smooth, reliable daily creation\u2014turning image generation into sustainable content productivity."
+ },
+ {
+  "slug": "qwen-image-2.1-pro",
+  "name": "Qwen Image 2.1 Pro",
+  "category": "image-edit",
+  "display_category": "Image-Edit",
+  "display_price": {
+   "output_price": "0.026"
+  },
+  "icon_url": "https://ml-static.yottalabs.ai/images/gatex/model/qwen.png",
+  "description": "Qwen-Image-2.1-Pro is an image model in the Qwen family that balances generation quality, inference efficiency, and cost. Qwen-Image-2.1 unifies text-to-image generation and image editing in a single model, with just 7B parameters in its visual generation component and native support for generating and editing transparent images. This update introduces four key improvements: Compact and efficient: A lightweight architecture and inference optimizations balance image quality and computational cost. Native transparency, unified creation and editing: Generate regular or transparent images from prompts, edit transparent layers, and extract subjects from photos. Versatile editing: Use up to 10 reference images, specify local edits, preserve people and products, and handle a wide range of tasks. Realistic textures and refined aesthetics: Improved typography, portrait lighting, and fine details make generated images more visually compelling."
+ },
+ {
+  "slug": "qwen-image-2.1-turbo",
+  "name": "Qwen Image 2.1 Turbo",
+  "category": "image-edit",
+  "display_category": "Image-Edit",
+  "display_price": {
+   "output_price": "0.0104"
+  },
+  "icon_url": "https://ml-static.yottalabs.ai/images/gatex/model/qwen.png",
+  "description": "Qwen-Image-2.1-Turbo is the most balanced and cost-effective open-source image generation model currently available in the Qwen-Image series. Qwen-Image-2.1 offers four key strengths: Compact Model, Strong Performance, Exceptional Value. Native Transparency, Unified Generation and Editing. Versatile Editing: Multiple References, Local Control, Fidelity, and Comprehensive Capabilities. Realistic Textures, Elegant Typography, and Beautiful Portraits."
+ },
+ {
+  "slug": "apf-2",
+  "name": "Apollo Fast",
+  "category": "video-enhancement",
+  "display_category": "Video-Enhancement",
+  "display_price": {
+   "price": "0.00492"
+  },
+  "icon_url": "https://ml-static.yottalabs.ai/images/gatex/model/topaz.png",
+  "description": "Apollo Fast is Topaz Labs' faster video frame interpolation model for smooth slow motion and frame rate conversion. Optimized for simpler motion, it delivers faster processing at about half the cost of Apollo. Ideal for quick video retiming, high-volume processing, and previews, including 2\u00d7, 4\u00d7, and 8\u00d7 slow-motion effects."
+ },
+ {
+  "slug": "apo-8",
+  "name": "Apollo",
+  "category": "video-enhancement",
+  "display_category": "Video-Enhancement",
+  "display_price": {
+   "price": "0.01476"
+  },
+  "icon_url": "https://ml-static.yottalabs.ai/images/gatex/model/topaz.png",
+  "description": "Apollo is Topaz Labs' video frame interpolation model for smooth slow motion and frame rate conversion. It handles non-linear motion and slight motion blur reliably, producing fluid, natural-looking movement. Ideal for precise video retiming, including 2\u00d7, 4\u00d7, and 8\u00d7 slow-motion effects."
+ },
+ {
+  "slug": "slf-3",
+  "name": "Starlight Fast 3",
+  "category": "video-enhancement",
+  "display_category": "Video-Enhancement",
+  "display_price": {
+   "price": "0.059"
+  },
+  "icon_url": "https://ml-static.yottalabs.ai/images/gatex/model/topaz.png",
+  "description": "Starlight Fast 3 is a diffusion-based video enhancement model designed for fast, high-quality upscaling of GenAI and archival footage. It delivers up to 4\u00d7 faster processing than Starlight Precise 2.6, with comparable 4K output quality. At 1080p, it renders up to 7 FPS, while scene splitting improves temporal stability and consistency at scene transitions."
+ },
+ {
+  "slug": "grok-4.7",
+  "name": "Grok 4.7",
+  "category": "llm",
+  "display_category": "LLM",
+  "display_price": {
+   "input_tokens": "2",
+   "output_tokens": "6",
+   "web_search": "0.005"
+  },
+  "icon_url": "https://ml-static.yottalabs.ai/images/gatex/model/grok.png",
+  "description": "Grok 4.7 is SpaceXAI's frontier model built for coding, agentic tasks, and knowledge work."
+ },
+ {
+  "slug": "wonder-3.5",
+  "name": "Wonder 3.5",
+  "category": "image-upscale",
+  "display_category": "Image-Upscale",
+  "display_price": {
+   "price": "0.0492"
+  },
+  "icon_url": "https://ml-static.yottalabs.ai/images/gatex/model/topaz.png",
+  "description": "Wonder 3.5 is an updated generative upscaling model designed to deliver higher levels of detail, precision, and natural realism across a wide range of image types. It supports both high-quality inputs and heavily degraded or compressed images, with selectable Low, Medium, and High enhancement levels for greater control across varying input conditions."
+ },
+ {
+  "slug": "grok-4.6",
+  "name": "Grok 4.6",
+  "category": "llm",
+  "display_category": "LLM",
+  "display_price": {
+   "input_tokens": "2",
+   "output_tokens": "6",
+   "web_search": "0.005"
+  },
+  "icon_url": "https://ml-static.yottalabs.ai/images/gatex/model/grok.png",
+  "description": "Grok 4.6 builds on Grok 4.5 with a particular focus on long-running agents and more ambitious interactive and visual work. It stays with complex tasks across many steps, whether researching a topic, analyzing information, working across a codebase, or turning an idea into a polished application or work artifact."
+ },
+ {
+  "slug": "slp-2.6",
+  "name": "Starlight Precise 2.6",
+  "category": "video-enhancement",
+  "display_category": "Video-Enhancement",
+  "display_price": {
+   "price": "0.059"
+  },
+  "icon_url": "https://ml-static.yottalabs.ai/images/gatex/model/topaz.png",
+  "description": "Starlight Precise 2.6 is a diffusion video enhancement model designed to upscale footage up to 4K while improving realism and detail across both AI-generated and archival video. Building on Precise 2.5, it enhances faces, fabrics, materials, and textures while improving the clarity of text, labels, logos, and other fine details."
+ },
+ {
+  "slug": "seedance-2.5-video-extension",
+  "name": "Seedance 2.5",
+  "category": "video-extension",
+  "display_category": "Video-Extension",
+  "display_price": {
+   "price": "0.08"
+  },
+  "icon_url": "https://ml-static.yottalabs.ai/images/gatex/model/bytedance.png",
+  "description": "Dreamina Seedance 2.5 is a next-generation video creation model with major improvements in long-form storytelling, omni reference support, and editing. It can generate up to 30 seconds of video in one request, extend videos over multiple rounds, accept up to 50 omni reference assets per request, and perform precise timestamp-based editing. Improved visual quality produces results with a more realistic, cinematic look."
+ },
+ {
+  "slug": "seedance-2.0-video-extension",
+  "name": "Seedance 2.0",
+  "category": "video-extension",
+  "display_category": "Video-Extension",
+  "display_price": {
+   "price": "0.05"
+  },
+  "icon_url": "https://ml-static.yottalabs.ai/images/gatex/model/bytedance.png",
+  "description": "Dreamina Seedance 2.0 supports multimodal inputs such as images, videos, audio, and text, with capabilities including video generation, video editing, and video extension. It can accurately reproduce object details, timbres, sound effects, styles, camera movements, and more, maintain consistent character features, and provide users with enterprise-grade control."
+ },
+ {
+  "slug": "seedance-2.5-video-edit",
+  "name": "Seedance 2.5",
+  "category": "video-edit",
+  "display_category": "Video-Edit",
+  "display_price": {
+   "price": "0.08"
+  },
+  "icon_url": "https://ml-static.yottalabs.ai/images/gatex/model/bytedance.png",
+  "description": "Dreamina Seedance 2.5 is a next-generation video creation model with major improvements in long-form storytelling, omni reference support, and editing. It can generate up to 30 seconds of video in one request, extend videos over multiple rounds, accept up to 50 omni reference assets per request, and perform precise timestamp-based editing. Improved visual quality produces results with a more realistic, cinematic look."
+ },
+ {
+  "slug": "seedance-2.0-video-edit",
+  "name": "Seedance 2.0",
+  "category": "video-edit",
+  "display_category": "Video-Edit",
+  "display_price": {
+   "price": "0.05"
+  },
+  "icon_url": "https://ml-static.yottalabs.ai/images/gatex/model/bytedance.png",
+  "description": "Dreamina Seedance 2.0 supports multimodal inputs such as images, videos, audio, and text, with capabilities including video generation, video editing, and video extension. It can accurately reproduce object details, timbres, sound effects, styles, camera movements, and more, maintain consistent character features, and provide users with enterprise-grade control."
+ },
+ {
+  "slug": "wan3.0-r2v",
+  "name": "Wan 3.0",
+  "category": "reference-to-video",
+  "display_category": "Reference-To-Video",
+  "display_price": {
+   "price": "0.035"
+  },
+  "icon_url": "https://ml-static.yottalabs.ai/images/gatex/model/wan.png",
+  "description": "Wan3.0-Video is an all-in-one video generation model unified support for multiple creative capabilities, including reference, editing, replication, and driving. It generates videos up to 30 seconds with omni-modal reference, and can parse files, web pages and complex images. With production-grade character consistency and lifelike visuals and sound, it delivers an immersive audiovisual experience."
+ },
+ {
+  "slug": "wan3.0-t2v",
+  "name": "Wan 3.0",
+  "category": "text-to-video",
+  "display_category": "Text-To-Video",
+  "display_price": {
+   "price": "0.035"
+  },
+  "icon_url": "https://ml-static.yottalabs.ai/images/gatex/model/wan.png",
+  "description": "Wan3.0-Video is an all-in-one video generation model unified support for multiple creative capabilities, including reference, editing, replication, and driving. It generates videos up to 30 seconds with omni-modal reference, and can parse files, web pages and complex images. With production-grade character consistency and lifelike visuals and sound, it delivers an immersive audiovisual experience."
+ },
+ {
+  "slug": "wan3.0-i2v",
+  "name": "Wan 3.0",
+  "category": "image-to-video",
+  "display_category": "Image-To-Video",
+  "display_price": {
+   "price": "0.035"
+  },
+  "icon_url": "https://ml-static.yottalabs.ai/images/gatex/model/wan.png",
+  "description": "Wan3.0-Video is an all-in-one video generation model unified support for multiple creative capabilities, including reference, editing, replication, and driving. It generates videos up to 30 seconds with omni-modal reference, and can parse files, web pages and complex images. With production-grade character consistency and lifelike visuals and sound, it delivers an immersive audiovisual experience."
+ },
+ {
+  "slug": "seedance-2.5-t2v",
+  "name": "Seedance 2.5",
+  "category": "text-to-video",
+  "display_category": "Text-To-Video",
+  "display_price": {
+   "price": "0.12"
+  },
+  "icon_url": "https://ml-static.yottalabs.ai/images/gatex/model/bytedance.png",
+  "description": "Dreamina Seedance 2.5 is a next-generation video creation model with major improvements in long-form storytelling, omni reference support, and editing. It can generate up to 30 seconds of video in one request, extend videos over multiple rounds, accept up to 50 omni reference assets per request, and perform precise timestamp-based editing. Improved visual quality produces results with a more realistic, cinematic look."
+ },
+ {
+  "slug": "seedance-2.5-r2v",
+  "name": "Seedance 2.5",
+  "category": "reference-to-video",
+  "display_category": "Reference-To-Video",
+  "display_price": {
+   "price": "0.08"
+  },
+  "icon_url": "https://ml-static.yottalabs.ai/images/gatex/model/bytedance.png",
+  "description": "Dreamina Seedance 2.5 is a next-generation video creation model with major improvements in long-form storytelling, omni reference support, and editing. It can generate up to 30 seconds of video in one request, extend videos over multiple rounds, accept up to 50 omni reference assets per request, and perform precise timestamp-based editing. Improved visual quality produces results with a more realistic, cinematic look."
+ },
+ {
+  "slug": "seedance-2.5-i2v",
+  "name": "Seedance 2.5",
+  "category": "image-to-video",
+  "display_category": "Image-To-Video",
+  "display_price": {
+   "price": "0.12"
+  },
+  "icon_url": "https://ml-static.yottalabs.ai/images/gatex/model/bytedance.png",
+  "description": "Dreamina Seedance 2.5 is a next-generation video creation model with major improvements in long-form storytelling, omni reference support, and editing. It can generate up to 30 seconds of video in one request, extend videos over multiple rounds, accept up to 50 omni reference assets per request, and perform precise timestamp-based editing. Improved visual quality produces results with a more realistic, cinematic look."
+ },
+ {
+  "slug": "seedance-2.0-t2v",
+  "name": "Seedance 2.0",
+  "category": "text-to-video",
+  "display_category": "Text-To-Video",
+  "display_price": {
+   "price": "0.08"
+  },
+  "icon_url": "https://ml-static.yottalabs.ai/images/gatex/model/bytedance.png",
+  "description": "Dreamina Seedance 2.0 supports multimodal inputs such as images, videos, audio, and text, with capabilities including video generation, video editing, and video extension. It can accurately reproduce object details, timbres, sound effects, styles, camera movements, and more, maintain consistent character features, and provide users with enterprise-grade control."
+ },
+ {
+  "slug": "seedance-2.0-r2v",
+  "name": "Seedance 2.0",
+  "category": "reference-to-video",
+  "display_category": "Reference-To-Video",
+  "display_price": {
+   "price": "0.05"
+  },
+  "icon_url": "https://ml-static.yottalabs.ai/images/gatex/model/bytedance.png",
+  "description": "Dreamina Seedance 2.0 supports multimodal inputs such as images, videos, audio, and text, with capabilities including video generation, video editing, and video extension. It can accurately reproduce object details, timbres, sound effects, styles, camera movements, and more, maintain consistent character features, and provide users with enterprise-grade control."
+ },
+ {
+  "slug": "seedance-2.0-i2v",
+  "name": "Seedance 2.0",
+  "category": "image-to-video",
+  "display_category": "Image-To-Video",
+  "display_price": {
+   "price": "0.08"
+  },
+  "icon_url": "https://ml-static.yottalabs.ai/images/gatex/model/bytedance.png",
+  "description": "Dreamina Seedance 2.0 supports multimodal inputs such as images, videos, audio, and text, with capabilities including video generation, video editing, and video extension. It can accurately reproduce object details, timbres, sound effects, styles, camera movements, and more, maintain consistent character features, and provide users with enterprise-grade control."
+ },
+ {
+  "slug": "deepseek-v4-pro",
+  "name": "DeepSeek V4 Pro",
+  "category": "llm",
+  "display_category": "LLM",
+  "display_price": {
+   "input_tokens": "0.99",
+   "output_tokens": "2.97",
+   "web_search": "0.01"
+  },
+  "icon_url": "https://ml-static.yottalabs.ai/images/gatex/model/deepskeek.png",
+  "description": "A flagship Mixture-of-Experts (MoE) large language model with 1.6 trillion total parameters and 49 billion activated parameters. It natively supports context windows of up to 1 million tokens. Trained on extensive high-quality data, the model delivers strong performance in mathematical and logical reasoning, complex reasoning, professional code generation, and in-depth long-document analysis, and is suitable for demanding scenarios such as advanced scientific research, complex enterprise workflows, and sophisticated agentic applications."
+ },
+ {
+  "slug": "qwen3.8-27b",
+  "name": "Qwen3.8-27B",
+  "category": "llm",
+  "display_category": "LLM",
+  "display_price": {
+   "input_tokens": "0.375",
+   "output_tokens": "2.25",
+   "web_search": "0.01"
+  },
+  "icon_url": "https://ml-static.yottalabs.ai/images/gatex/model/qwen.png",
+  "description": "The Qwen3.8 27B native vision-language dense model builds upon the 3.6-27B version, with key improvements in coding and office productivity capabilities across both text and visual modalities. It enables more reliable end-to-end completion of complex tasks, delivering consistently trustworthy results."
+ },
+ {
+  "slug": "qwen3.8-max",
+  "name": "Qwen3.8-Max",
+  "category": "llm",
+  "display_category": "LLM",
+  "display_price": {
+   "input_tokens": "1.5",
+   "output_tokens": "4.5",
+   "web_search": "0.01"
+  },
+  "icon_url": "https://ml-static.yottalabs.ai/images/gatex/model/qwen.png",
+  "description": "2.4-trillion-parameter MoE flagship delivering a comprehensive leap in coding and professional work. Autonomously codes and delivers complete projects spanning 10+ days. Handles hundreds of specialized tasks across legal, financial, design, and other professional domains, producing production-grade results end-to-end in a single conversation. Native visual understanding runs through the full cycle of planning, execution, and verification, enabling deep semantic analysis of ultra-long documents and extended video content. In long-horizon tasks, plans autonomously, iterates through closed feedback loops, and continuously evolves."
+ },
+ {
+  "slug": "glm-5.3",
+  "name": "GLM 5.3",
+  "category": "llm",
+  "display_category": "LLM",
+  "display_price": {
+   "input_tokens": "1.4",
+   "output_tokens": "4.4",
+   "web_search": "0.01"
+  },
+  "icon_url": "https://ml-static.yottalabs.ai/images/gatex/model/glm.png",
+  "description": "GLM-5.3 is Z.ai\u2019s latest flagship model, delivering comprehensive advancements in complex software engineering and agent capabilities. It uses the same base model as GLM-5.2, with all improvements driven by post-training. Compared with GLM-5.2, it delivers significantly stronger performance in complex programming and long-horizon tasks."
+ },
+ {
+  "slug": "pixverse-c1-r2v",
+  "name": "PixVerse C1",
+  "category": "reference-to-video",
+  "display_category": "Reference-To-Video",
+  "display_price": {
+   "price": "0.0204"
+  },
+  "icon_url": "https://ml-static.yottalabs.ai/images/gatex/model/pixverse.png",
+  "description": "PixVerse C1 is a cinema-quality video generation model designed for high-impact action, combat, VFX, and high-speed motion, delivering realistic character movement and high-fidelity visuals. It supports text-to-video, image-to-video, first/last frame transition, and reference-to-video generation, with up to 1080p, 15s, and synchronized audio-visual output."
+ },
+ {
+  "slug": "pixverse-c1-i2v",
+  "name": "PixVerse C1",
+  "category": "image-to-video",
+  "display_category": "Image-To-Video",
+  "display_price": {
+   "price": "0.0204"
+  },
+  "icon_url": "https://ml-static.yottalabs.ai/images/gatex/model/pixverse.png",
+  "description": "PixVerse C1 is a cinema-quality video generation model designed for high-impact action, combat, VFX, and high-speed motion, delivering realistic character movement and high-fidelity visuals. It supports text-to-video, image-to-video, first/last frame transition, and reference-to-video generation, with up to 1080p, 15s, and synchronized audio-visual output."
+ },
+ {
+  "slug": "pixverse-c1-t2v",
+  "name": "PixVerse C1",
+  "category": "text-to-video",
+  "display_category": "Text-To-Video",
+  "display_price": {
+   "price": "0.0204"
+  },
+  "icon_url": "https://ml-static.yottalabs.ai/images/gatex/model/pixverse.png",
+  "description": "PixVerse C1 is a cinema-quality video generation model designed for high-impact action, combat, VFX, and high-speed motion, delivering realistic character movement and high-fidelity visuals. It supports text-to-video, image-to-video, first/last frame transition, and reference-to-video generation, with up to 1080p, 15s, and synchronized audio-visual output."
+ },
+ {
+  "slug": "pixverse-v6-r2v",
+  "name": "PixVerse V6",
+  "category": "reference-to-video",
+  "display_category": "Reference-To-Video",
+  "display_price": {
+   "price": "0.017"
+  },
+  "icon_url": "https://ml-static.yottalabs.ai/images/gatex/model/pixverse.png",
+  "description": "PixVerse V6 is a next-generation AI video generation model supporting Text-to-Video, Image-to-Video, Start/End Frame Transition, Video Extension, and Reference-to-Video workflows. It generates videos up to 15 seconds in 1080p with native audio support, making it ideal for cinematic storytelling, character consistency, multi-shot sequences, and high-quality video creation."
+ },
+ {
+  "slug": "pixverse-v6-i2v",
+  "name": "PixVerse V6",
+  "category": "image-to-video",
+  "display_category": "Image-To-Video",
+  "display_price": {
+   "price": "0.017"
+  },
+  "icon_url": "https://ml-static.yottalabs.ai/images/gatex/model/pixverse.png",
+  "description": "PixVerse V6 is a next-generation AI video generation model supporting Text-to-Video, Image-to-Video, Start/End Frame Transition, Video Extension, and Reference-to-Video workflows. It generates videos up to 15 seconds in 1080p with native audio support, making it ideal for cinematic storytelling, character consistency, multi-shot sequences, and high-quality video creation."
+ },
+ {
+  "slug": "pixverse-v6-t2v",
+  "name": "PixVerse V6",
+  "category": "text-to-video",
+  "display_category": "Text-To-Video",
+  "display_price": {
+   "price": "0.017"
+  },
+  "icon_url": "https://ml-static.yottalabs.ai/images/gatex/model/pixverse.png",
+  "description": "PixVerse V6 is a next-generation AI video generation model supporting Text-to-Video, Image-to-Video, Start/End Frame Transition, Video Extension, and Reference-to-Video workflows. It generates videos up to 15 seconds in 1080p with native audio support, making it ideal for cinematic storytelling, character consistency, multi-shot sequences, and high-quality video creation."
+ },
+ {
+  "slug": "glm-5.2",
+  "name": "GLM 5.2",
+  "category": "llm",
+  "display_category": "LLM",
+  "display_price": {
+   "input_tokens": "0.91",
+   "output_tokens": "2.86",
+   "web_search": "0.01"
+  },
+  "icon_url": "https://ml-static.yottalabs.ai/images/gatex/model/glm.png",
+  "description": "GLM-5.2 is a flagship model built for the era of long-horizon tasks. With truly usable 1M-token context, it has been tested to handle project-scale engineering context, delivering more stable long-task execution, more reliable adherence to engineering standards, and higher success rates in development scenarios. A single task can complete the full development workflow\u2014from requirements to deployable products across multiple platforms."
+ },
+ {
+  "slug": "qwen3.7-max",
+  "name": "Qwen3.7-Max",
+  "category": "llm",
+  "display_category": "LLM",
+  "display_price": {
+   "input_tokens": "1.25",
+   "output_tokens": "3.75",
+   "web_search": "0.01"
+  },
+  "icon_url": "https://ml-static.yottalabs.ai/images/gatex/model/qwen.png",
+  "description": "The Max model, the largest and most capable in the Qwen3.7 series, currently offers a pure\u2011text\u2011only interface for public experimentation. Qwen3.7 is a next\u2011generation flagship model designed for the agent\u2011centric era, with its core strengths lying in the breadth and depth of its agent\u2011level capabilities: it excels at programming, office and productivity tasks, and long\u2011term autonomous execution."
+ },
+ {
+  "slug": "happyhorse-1.0-r2v",
+  "name": "HappyHorse-1.0",
+  "category": "reference-to-video",
+  "display_category": "Reference-To-Video",
+  "display_price": {
+   "price": "0.119"
+  },
+  "icon_url": "https://ml-static.yottalabs.ai/images/gatex/model/happyhorse.png",
+  "description": "HappyHorse-1.0-R2V supports Reference-to-Video generation, offering enhanced stability in subject and scene referencing. Capable of processing up to 9 reference images, it precisely preserves creative intent to deliver superior performance."
+ },
+ {
+  "slug": "wan2.7-r2v",
+  "name": "Wan2.7",
+  "category": "reference-to-video",
+  "display_category": "Reference-To-Video",
+  "display_price": {
+   "price": "0.055"
+  },
+  "icon_url": "https://ml-static.yottalabs.ai/images/gatex/model/wan.png",
+  "description": "Wan2.7 reference to video, enhanced consistency & performance. Delivering superior stability for characters, props, and scenes. Supports hybrid referencing of up to 5 mixed image/video inputs and audio timbre cloning. Together with core engine upgrades, it achieves unprecedented cinematic expressive power."
+ },
+ {
+  "slug": "happyhorse-1.0-video-edit",
+  "name": "HappyHorse-1.0",
+  "category": "video-edit",
+  "display_category": "Video-Edit",
+  "display_price": {
+   "price": "0.119"
+  },
+  "icon_url": "https://ml-static.yottalabs.ai/images/gatex/model/happyhorse.png",
+  "description": "HappyHorse-Video-Edit supports advanced video editing through natural language instructions. It allows for local or global editing of video elements using up to 5 reference images, precisely preserving original motion dynamics to achieve superior expressiveness."
+ },
+ {
+  "slug": "happyhorse-1.0-i2v",
+  "name": "HappyHorse-1.0",
+  "category": "image-to-video",
+  "display_category": "Image-To-Video",
+  "display_price": {
+   "price": "0.119"
+  },
+  "icon_url": "https://ml-static.yottalabs.ai/images/gatex/model/happyhorse.png",
+  "description": "HappyHorse-1.0-I2V enables image-to-video generation, featuring highly realistic dynamic rendering. It accurately comprehends both text and image semantics to produce high-quality videos that are fluid, natural, and rich in detail."
+ },
+ {
+  "slug": "happyhorse-1.0-t2v",
+  "name": "HappyHorse-1.0",
+  "category": "text-to-video",
+  "display_category": "Text-To-Video",
+  "display_price": {
+   "price": "0.119"
+  },
+  "icon_url": "https://ml-static.yottalabs.ai/images/gatex/model/happyhorse.png",
+  "description": "HappyHorse-1.0-T2V supports text-to-video generation, featuring highly realistic dynamic rendering. It accurately comprehends text semantics to produce high-quality videos that are fluid, natural, and rich in detail."
+ },
+ {
+  "slug": "wan2.7-video-edit",
+  "name": "Wan2.7",
+  "category": "video-edit",
+  "display_category": "Video-Edit",
+  "display_price": {
+   "price": "0.055"
+  },
+  "icon_url": "https://ml-static.yottalabs.ai/images/gatex/model/wan.png",
+  "description": "Wan2.7 video edit, supports both localized and global editing with prompt. Seamlessly replace elements using image references and replicate complex dynamic processes, including motion, special effects, and camera movements."
+ },
+ {
+  "slug": "wan2.7-i2v",
+  "name": "Wan2.7",
+  "category": "image-to-video",
+  "display_category": "Image-To-Video",
+  "display_price": {
+   "price": "0.055"
+  },
+  "icon_url": "https://ml-static.yottalabs.ai/images/gatex/model/wan.png",
+  "description": "Wan2.7 image to video, performance fully reimagined. Delivering nuanced and organic emotional depth in narrative arcs and visceral, bone-crunching impact in action sequences. Enhanced by rhythmic cinematic cuts for unparalleled storytelling power."
+ },
+ {
+  "slug": "wan2.7-t2v",
+  "name": "Wan2.7",
+  "category": "text-to-video",
+  "display_category": "Text-To-Video",
+  "display_price": {
+   "price": "0.055"
+  },
+  "icon_url": "https://ml-static.yottalabs.ai/images/gatex/model/wan.png",
+  "description": "Wan2.7 text to video, performance fully reimagined. Delivering nuanced and organic emotional depth in narrative arcs and visceral, bone-crunching impact in action sequences. Enhanced by rhythmic cinematic cuts for unparalleled storytelling power."
+ }
+]

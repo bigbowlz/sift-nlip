@@ -1,0 +1,16 @@
+{
+  "approach": "value-only",
+  "sift_events": [
+    {
+      "kind": "reply_in",
+      "agent": "main",
+      "reason": null,
+      "fields": {
+        "sku": "U",
+        "name": "U",
+        "color": "U",
+        "price": "U"
+      }
+    }
+  ]
+}

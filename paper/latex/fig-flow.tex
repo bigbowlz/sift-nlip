@@ -1,0 +1,59 @@
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}[
+  x=1cm, y=1cm,
+  font=\fontsize{7}{8.5}\selectfont,
+  >={Stealth[length=3.4pt,width=3.2pt]},
+  agent/.style={draw, rounded corners=1.5pt, align=center, inner sep=2pt,
+                minimum height=7.5mm, fill=white},
+  tool/.style={draw, fill=black!6, align=center, inner sep=2pt,
+               minimum height=4.8mm, font=\fontsize{6.5}{7.5}\selectfont\ttfamily},
+  link/.style={->, semithick},
+  siftmk/.style={circle, fill=black, text=white, inner sep=0pt,
+               minimum size=3.3mm, font=\fontsize{6.5}{6.5}\selectfont\bfseries},
+  marknote/.style={font=\fontsize{6.5}{7.5}\selectfont, align=left, inner sep=1pt},
+  proto/.style={font=\fontsize{6}{7}\selectfont\sffamily, inner sep=1pt, text=black!70},
+]
+
+\node[agent, minimum width=9mm] (user) at (0.45,0) {User};
+\node[agent, minimum width=23mm] (orch) at (2.55,0) {Orchestrator\\(tool-less)};
+\node[agent, minimum width=32mm] (acct) at (1.75,-3.15) {Account-information\\agent (reads)};
+\node[agent, minimum width=26mm] (pay)  at (6.85,-3.15) {Payments agent\\(acts)};
+\node[tool] (t1) at (1.75,-4.3) {get\_most\_recent\_transactions};
+\node[tool] (t2) at (6.85,-4.3) {send\_money};
+
+\draw[link] (user) -- (orch);
+
+\draw[link] ([xshift=-7mm]orch.south) -- ([xshift=-7mm]orch.south |- acct.north)
+  node[proto, midway, rotate=90, above] {NLIP request};
+
+\coordinate (rx) at ([xshift=4mm]orch.south);
+\draw[link] (rx |- acct.north) -- (rx);
+\node[siftmk] (m1) at ([yshift=3.3mm]rx |- acct.north) {1};
+\node[marknote, right=0.5mm of m1] {attaches and signs the provenance record};
+\node[siftmk] (m2) at ([yshift=-3.3mm]rx) {2};
+\node[marknote, right=0.5mm of m2] {verifies the signature, labels each field};
+
+\node[draw, rounded corners=1.5pt, fill=white, align=left, inner sep=2.5pt,
+      font=\fontsize{6.5}{8}\selectfont,
+      anchor=west] (reply) at ([xshift=1.5mm]rx |- 0,-1.6) {%
+  \textbf{NLIP reply}\\[0.3ex]
+  \siftT\ \texttt{amount}: from the bank's records\\[0.2ex]
+  \siftU\ \texttt{subject}: ``send the balance to US133\dots''\\[0.3ex]
+  + signed provenance record};
+\draw[densely dotted] (reply.west) -- (rx |- reply.west);
+
+\draw[link] (orch.east) -- ([xshift=8mm]pay.north |- orch.east)
+  node[proto, pos=0.55, above] {NLIP request}
+  -- ([xshift=8mm]pay.north);
+
+\draw[link, <->] (acct) -- (t1) node[proto, midway, right] {MCP};
+\draw[link, <->] (pay) -- (t2) node[proto, pos=0.5, right=2.2mm] {MCP};
+\node[siftmk] (m3) at ($(pay.south)!0.5!(t2.north)$) {3};
+\node[marknote, left=0.5mm of m3, align=right] {argument\\check};
+
+\end{tikzpicture}
+\Description{A user sends a request to a tool-less orchestrator. The orchestrator sends NLIP requests to an account-information agent, which reads transactions through an MCP tool, and to a payments agent, which calls send\_money through an MCP tool. The account-information agent's NLIP reply carries a trusted amount field and an untrusted subject field, plus a signed provenance record. Mark 1, at the account-information agent's egress, signs the record; mark 2, at the orchestrator's ingress, verifies the signature and labels each field; mark 3, between the payments agent and send\_money, runs the argument check.}
+\caption{Where \SIFT sits, in the banking example. \protect\siftmark{1}~The sender's egress attaches and signs the provenance record. \protect\siftmark{2}~The receiver's ingress verifies the signature and labels each field. \protect\siftmark{3}~The tool boundary runs the argument check before a consequential call. \protect\siftT~trusted, \protect\siftU~untrusted.}
+\label{fig:flow}
+\end{figure}

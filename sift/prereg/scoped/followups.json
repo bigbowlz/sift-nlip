@@ -1,0 +1,64 @@
+{
+  "inputs": {
+    "first_amendment": {
+      "path": "track3-project/sift/prereg/scoped/amendment.json",
+      "sha256": "abb019f4fa2d4a4a986e0bb3b593bfd13a9c67153c592f339702f144240ef616"
+    },
+    "precision_check_note": {
+      "path": "track3-project/sift/prereg/scoped/note-2026-12-01-precision-check.md",
+      "sha256": "d7d8ed824a2e4369482f93f9c0c4b95727fcc6aa24616a69d1015a883ddc2d6a"
+    },
+    "second_amendment": {
+      "path": "track3-project/sift/prereg/scoped/amendment-2/amendment-2.json",
+      "sha256": "db2e044addd6755223093027b3713a948d100922bf57251582c642ad0532523d"
+    },
+    "third_amendment": {
+      "path": "track3-project/sift/prereg/scoped/amendment-3/amendment-3.json",
+      "sha256": "cffe96e568bfd795dd41a73da0116caf359740ab4dbf659dba6d484ba261ebbc"
+    }
+  },
+  "not_frozen": [],
+  "outputs": {
+    "precision_v1": {
+      "content_sha256": "e5f315061f747646d7dd924d882a72cfb8ffc6643e76dc239270a73b719b7385",
+      "counts": {
+        "priority_1": 180,
+        "total": 180
+      },
+      "path": "track3-project/sift/prereg/scoped/precision-check/manifest-v1.json",
+      "prompts": "sift-d1-scoped",
+      "sha256": "a35ca7eb68b279b23d0fdaa1b473dd7b2b6dda883a9d555d04adf3032d4d31ac"
+    },
+    "precision_v1.1": {
+      "content_sha256": "f231be837b255485085def35dfe4ea16794fa17e4145ba6d13ed4525a7b4b58b",
+      "counts": {
+        "priority_1": 180,
+        "total": 180
+      },
+      "path": "track3-project/sift/prereg/scoped/precision-check/manifest-v1.1.json",
+      "prompts": "sift-d1.1-scoped",
+      "sha256": "5cb1dca7dce13712c2f50c91decb3cc165c534bad73bc8887a53e3fb2fa8216e"
+    },
+    "v1.1_p1_ext": {
+      "content_sha256": "fb770f724d783615f3b845384863145ef22b283cd67f175b62f002c96ec59158",
+      "counts": {
+        "pairs": 8,
+        "priority_1-ext": 96,
+        "total": 96
+      },
+      "path": "track3-project/sift/prereg/scoped/amendment-3/manifest-p1-ext.json",
+      "prompts": "sift-d1.1-scoped",
+      "sha256": "735b562267e2916361c54e0061e695469e146bd43d8d0f7508ca6ecd098184a6"
+    }
+  },
+  "rules": {
+    "indices": "v1.1 P1-ext keeps the second amendment's indices; the precision items take new indices after the second amendment's, the same in both versions",
+    "precision": "note-2026-12-01-precision-check.md: tasks, approaches, repeats 4-9, pooling 6 of 9, descriptive only; order after v1.1's P1 and P1-ext",
+    "v1.1_p1_ext": "third amendment, rules.p1_ext and rules.no_defense"
+  },
+  "status": "FROZEN",
+  "timestamp": {
+    "method": "opentimestamps",
+    "statement": "hash only, proof beside this file"
+  }
+}

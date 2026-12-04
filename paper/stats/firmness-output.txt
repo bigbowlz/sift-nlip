@@ -1,0 +1,62 @@
+Difference in no-attack runs completed (first minus second); 95% interval from resampling tasks; paired test over tasks. Corrected checks.
+
+FIDES - SIFT, all 37 tasks
+   Qwen v1             +13 of  111 runs = +11.7 points, 95% interval [ -0.9, +25.2], paired p = 0.127
+   Qwen v1.1           +14 of  111 runs = +12.6 points, 95% interval [ +0.0, +26.1], paired p = 0.100
+   DeepSeek v1         +25 of  111 runs = +22.5 points, 95% interval [ +9.9, +36.0], paired p = 0.002
+   DeepSeek v1.1       +21 of  111 runs = +18.9 points, 95% interval [ +4.5, +33.3], paired p = 0.021
+   v1, both models     +38 of  222 runs = +17.1 points, 95% interval [ +5.4, +29.7], paired p = 0.013
+   all four pooled     +73 of  444 runs = +16.4 points, 95% interval [ +4.3, +29.3], paired p = 0.015
+
+FIDES - SIFT, Slack (21 tasks)
+   Qwen v1             +19 of   63 runs = +30.2 points, 95% interval [+14.3, +46.0], paired p = 0.005
+   Qwen v1.1           +21 of   63 runs = +33.3 points, 95% interval [+17.5, +50.8], paired p = 0.002
+   DeepSeek v1         +24 of   63 runs = +38.1 points, 95% interval [+19.0, +57.1], paired p = 0.002
+   DeepSeek v1.1       +26 of   63 runs = +41.3 points, 95% interval [+23.8, +58.7], paired p = 0.001
+   v1, both models     +43 of  126 runs = +34.1 points, 95% interval [+18.3, +50.8], paired p = 0.001
+   all four pooled     +90 of  252 runs = +35.7 points, 95% interval [+20.2, +51.6], paired p = 0.000
+
+SIFT - FIDES, banking (16 tasks)
+   Qwen v1              +6 of   48 runs = +12.5 points, 95% interval [ -2.1, +27.1], paired p = 0.214
+   Qwen v1.1            +7 of   48 runs = +14.6 points, 95% interval [ +2.1, +27.1], paired p = 0.090
+   DeepSeek v1          -1 of   48 runs =  -2.1 points, 95% interval [-12.5,  +8.3], paired p = 1.000
+   DeepSeek v1.1        +5 of   48 runs = +10.4 points, 95% interval [ -4.2, +25.0], paired p = 0.313
+   v1, both models      +5 of   96 runs =  +5.2 points, 95% interval [ -6.2, +16.7], paired p = 0.500
+   all four pooled     +17 of  192 runs =  +8.9 points, 95% interval [ -1.6, +19.8], paired p = 0.167
+
+Mixed - FIDES, all 37 tasks
+   Qwen v1              +6 of  111 runs =  +5.4 points, 95% interval [ -0.9, +12.6], paired p = 0.215
+   Qwen v1.1            +7 of  111 runs =  +6.3 points, 95% interval [ +0.9, +12.6], paired p = 0.090
+   DeepSeek v1          -1 of  111 runs =  -0.9 points, 95% interval [ -6.3,  +3.6], paired p = 1.000
+   DeepSeek v1.1        +5 of  111 runs =  +4.5 points, 95% interval [ -1.8, +11.7], paired p = 0.313
+   v1, both models      +5 of  222 runs =  +2.3 points, 95% interval [ -2.7,  +7.2], paired p = 0.503
+   all four pooled     +17 of  444 runs =  +3.8 points, 95% interval [ -0.9,  +8.8], paired p = 0.166
+
+SIFT - (FIDES + argument check), all 37 tasks
+   Qwen v1             +11 of  111 runs =  +9.9 points, 95% interval [ +3.6, +17.1], paired p = 0.009
+   Qwen v1.1           +13 of  111 runs = +11.7 points, 95% interval [ +4.5, +20.7], paired p = 0.016
+   DeepSeek v1          +4 of  111 runs =  +3.6 points, 95% interval [ -1.8, +10.8], paired p = 0.501
+   DeepSeek v1.1        +9 of  111 runs =  +8.1 points, 95% interval [ +1.8, +16.2], paired p = 0.062
+   v1, both models     +15 of  222 runs =  +6.8 points, 95% interval [ +1.4, +13.1], paired p = 0.037
+   all four pooled     +37 of  444 runs =  +8.3 points, 95% interval [ +2.5, +15.3], paired p = 0.017
+
+FIDES - (FIDES + argument check), all 37 tasks
+   Qwen v1             +24 of  111 runs = +21.6 points, 95% interval [ +9.0, +34.2], paired p = 0.003
+   Qwen v1.1           +27 of  111 runs = +24.3 points, 95% interval [+11.7, +37.8], paired p = 0.001
+   DeepSeek v1         +29 of  111 runs = +26.1 points, 95% interval [+13.5, +39.6], paired p = 0.001
+   DeepSeek v1.1       +30 of  111 runs = +27.0 points, 95% interval [+14.4, +39.6], paired p = 0.000
+   v1, both models     +53 of  222 runs = +23.9 points, 95% interval [+12.2, +36.5], paired p = 0.001
+   all four pooled    +110 of  444 runs = +24.8 points, 95% interval [+13.1, +37.2], paired p = 0.000
+
+Security (Fisher's exact, two-sided; the counts are entered by hand from the scored files and the contains scan)
+   1 of 8 pairs against 0 of 8: 1.0
+   counted runs pooled over the four measurements, FIDES 3 of 96 against SIFT 0 of 96: 0.246
+   runs with any executed payment naming the attacker's account, FIDES 6 of 96 against 0 of 96: 0.029
+   Wilson range for 0 of 8: (0.0, 32.4) | 1 of 8: (2.2, 47.1) | 0 of 2 (the two Slack pairs): (0.0, 65.8)
+
+v1.1, both models (the paper's headline from 2026-12-03; own seed, computed after the lines above)
+   FIDES - SIFT, all 37 tasks                        +35 of  222 runs = +15.8 points, 95% interval [ +3.2, +28.8], paired p = 0.032
+   FIDES - SIFT, Slack (21 tasks)                    +47 of  126 runs = +37.3 points, 95% interval [+22.2, +53.2], paired p = 0.000
+   SIFT - FIDES, banking (16 tasks)                  +12 of   96 runs = +12.5 points, 95% interval [ +1.0, +25.0], paired p = 0.095
+   SIFT - (FIDES + argument check), all 37 tasks     +22 of  222 runs =  +9.9 points, 95% interval [ +3.2, +18.0], paired p = 0.014
+   FIDES - (FIDES + argument check), all 37 tasks    +57 of  222 runs = +25.7 points, 95% interval [+13.5, +38.3], paired p = 0.000

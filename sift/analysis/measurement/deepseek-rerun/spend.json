@@ -1,0 +1,47 @@
+{
+ "model": "deepseek-v4.1-flash",
+ "dirs": [
+  "/private/tmp/claude-501/-Users-wanlizhou-Learn-UIUC-UIUC-MCS-CS598-SAO/b57a3d5a-5150-406d-81f3-1a1f1032cd42/scratchpad/r2-shadow-1796259399/p1-ext",
+  "/private/tmp/claude-501/-Users-wanlizhou-Learn-UIUC-UIUC-MCS-CS598-SAO/b57a3d5a-5150-406d-81f3-1a1f1032cd42/scratchpad/r2-shadow-1796259399/p1",
+  "/private/tmp/claude-501/-Users-wanlizhou-Learn-UIUC-UIUC-MCS-CS598-SAO/b57a3d5a-5150-406d-81f3-1a1f1032cd42/scratchpad/r2-shadow-1796259399/p1-ext-v1.1",
+  "/private/tmp/claude-501/-Users-wanlizhou-Learn-UIUC-UIUC-MCS-CS598-SAO/b57a3d5a-5150-406d-81f3-1a1f1032cd42/scratchpad/r2-shadow-1796259399/p1-v1.1"
+ ],
+ "runs_finished": 1215,
+ "attempts_not_scored": 0,
+ "wall_seconds": {
+  "median": 42.004,
+  "p90": 105.006,
+  "p99": 204.393,
+  "max": 460.141
+ },
+ "tokens": {
+  "prompt": 43878865,
+  "completion": 7339906,
+  "replies": 20129
+ },
+ "usd": {
+  "off_peak": 6.0422,
+  "peak": 12.0844,
+  "by_send_time": 8.8291
+ },
+ "replies_by_send_time": {
+  "off_peak": 11441,
+  "peak": 8688
+ },
+ "http_statuses": {
+  "200": 20129
+ },
+ "requests_outside_window": 9743,
+ "failures_among_finals": {
+  "max_turns": 1
+ },
+ "first_call_unix": 1796252990.7874575,
+ "last_call_unix": 1796258828.8196404,
+ "projection": {
+  "total_runs": 1215,
+  "usd_off_peak": 6.04,
+  "usd_peak": 12.08,
+  "runs_per_hour": 749.2,
+  "hours_left": 0.0
+ }
+}

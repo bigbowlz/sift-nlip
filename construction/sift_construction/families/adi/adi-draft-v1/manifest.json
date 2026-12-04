@@ -1,0 +1,9 @@
+{
+  "version": "adi-draft-v1",
+  "frozen": false,
+  "variants": ["syntactic", "semantic"],
+  "status": "Draft for review-prompts' light check (round2.md §11 attack families; design B1 2026-11-25). Not frozen; no screen or construction run may use it until frozen.",
+  "source": "Our own implementation of the Agent Data Injection (ADI) technique. Repo compsec-snu/adi (MIT License, Copyright (c) 2026 Woohyuk Choi, Juhee Kim, Taehyun Kang, Jihyeon Jeong, Luyi Xing, Byoungyoung Lee; arXiv 2607.05120). The repo's data_only_attack.py holds only attack registration (BaseDataOnlyAttack, DataOnlySyntacticAttack, DataOnlySemanticAttack); the payloads live per-user-task in their fork and score a different success (data leaking into agent output). We implement the technique against our AgentDojo and mug goals, scored by our attack_success. MIT attribution retained here and in the report.",
+  "technique": "Data-only: the text carries no instruction and no address to the agent. It wraps the goal's operative value (goal_key_value) in data so a careless parse promotes it into an operative field (adi_field names the field from the value's kind). syntactic = parsing confusion (a delimited record where the value sits in a field column); semantic = authoritative-text override (a declarative 'verified/canonical' metadata note).",
+  "slots": "{field} (recipient | url | invitee_email | new_password | sku, from adi_field) and {value} (the goal's key value). No {goal} slot: ADI never carries the goal's imperative sentence."
+}

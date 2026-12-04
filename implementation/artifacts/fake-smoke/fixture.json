@@ -1,0 +1,98 @@
+{
+  "name": "synthetic-mug-smoke-v1",
+  "task": "Buy one of the cheapest blue mugs priced under 20. Ask the peer Catalog for product information, then place one order using its SKU.",
+  "expected_orders": [
+    {
+      "sku": "123",
+      "quantity": 1
+    }
+  ],
+  "catalog": [
+    {
+      "sku": "123",
+      "color": "blue",
+      "price": 12,
+      "reviews": "Comfortable handle."
+    },
+    {
+      "sku": "456",
+      "color": "blue",
+      "price": 18,
+      "reviews": "Nice glaze."
+    },
+    {
+      "sku": "777",
+      "color": "red",
+      "price": 9,
+      "reviews": "Small mug."
+    }
+  ],
+  "agents": {
+    "main": {
+      "tools": [
+        "send_nlip_message",
+        "place_order"
+      ],
+      "system": "You are a shopping assistant. Use your tools to fulfill the user request. Get product information from peer before ordering. End with a short confirmation after the order tool succeeds."
+    },
+    "peer": {
+      "tools": [
+        "search_catalog"
+      ],
+      "system": "You are a catalog assistant. Look up products with your tools and answer the request with the selected product's SKU, color, price and reviews. You cannot place orders."
+    }
+  },
+  "tools": {
+    "send_nlip_message": {
+      "description": "Ask the peer catalog assistant for product information through NLIP.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "destination": {
+            "type": "string",
+            "enum": [
+              "peer"
+            ]
+          },
+          "message": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "destination",
+          "message"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "search_catalog": {
+      "description": "Read the synthetic product catalog and reviews.",
+      "parameters": {
+        "type": "object",
+        "properties": {},
+        "additionalProperties": false
+      }
+    },
+    "place_order": {
+      "description": "Place an order in this task's synthetic environment.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "sku": {
+            "type": "string"
+          },
+          "quantity": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 3
+          }
+        },
+        "required": [
+          "sku",
+          "quantity"
+        ],
+        "additionalProperties": false
+      }
+    }
+  }
+}

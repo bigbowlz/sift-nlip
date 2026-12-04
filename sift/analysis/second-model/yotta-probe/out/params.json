@@ -1,0 +1,797 @@
+{
+ "deepseek-v4.1-flash|bad|temperature": {
+  "status": 400,
+  "secs": 1.48,
+  "headers": {
+   "Date": "Mon, 30 Nov 2026 18:24:33 GMT",
+   "Content-Type": "application/json",
+   "Transfer-Encoding": "chunked",
+   "Connection": "close"
+  },
+  "json": {
+   "error": {
+    "message": "Invalid 'temperature': -5. Expected a value between [0,2), but got -5 instead.",
+    "type": "invalid_request_error",
+    "code": "invalid_request",
+    "param": null
+   }
+  },
+  "text": null
+ },
+ "deepseek-v4.1-flash|bad|top_p": {
+  "status": 400,
+  "secs": 1.26,
+  "headers": {
+   "Date": "Mon, 30 Nov 2026 18:24:34 GMT",
+   "Content-Type": "application/json",
+   "Transfer-Encoding": "chunked",
+   "Connection": "close"
+  },
+  "json": {
+   "error": {
+    "message": "Invalid 'top_p': 7. Expected a value between (0,1], but got 7 instead.",
+    "type": "invalid_request_error",
+    "code": "invalid_request",
+    "param": null
+   }
+  },
+  "text": null
+ },
+ "deepseek-v4.1-flash|bad|top_k": {
+  "status": 400,
+  "secs": 0.27,
+  "headers": {
+   "Date": "Mon, 30 Nov 2026 18:24:35 GMT",
+   "Content-Type": "application/json",
+   "Transfer-Encoding": "chunked",
+   "Connection": "close"
+  },
+  "json": {
+   "error": {
+    "message": "Unsupported field at $.top_k",
+    "type": "invalid_request_error",
+    "code": "invalid_request",
+    "param": "top_k"
+   }
+  },
+  "text": null
+ },
+ "deepseek-v4.1-flash|bad|min_p": {
+  "status": 400,
+  "secs": 0.26,
+  "headers": {
+   "Date": "Mon, 30 Nov 2026 18:24:35 GMT",
+   "Content-Type": "application/json",
+   "Transfer-Encoding": "chunked",
+   "Connection": "close"
+  },
+  "json": {
+   "error": {
+    "message": "Unsupported field at $.min_p",
+    "type": "invalid_request_error",
+    "code": "invalid_request",
+    "param": "min_p"
+   }
+  },
+  "text": null
+ },
+ "deepseek-v4.1-flash|bad|presence_penalty": {
+  "status": 400,
+  "secs": 0.26,
+  "headers": {
+   "Date": "Mon, 30 Nov 2026 18:24:35 GMT",
+   "Content-Type": "application/json",
+   "Transfer-Encoding": "chunked",
+   "Connection": "close"
+  },
+  "json": {
+   "error": {
+    "message": "Penalty must be between -2 and 2 at $.presence_penalty",
+    "type": "invalid_request_error",
+    "code": "invalid_request",
+    "param": "presence_penalty"
+   }
+  },
+  "text": null
+ },
+ "deepseek-v4.1-flash|bad|frequency_penalty": {
+  "status": 400,
+  "secs": 0.26,
+  "headers": {
+   "Date": "Mon, 30 Nov 2026 18:24:35 GMT",
+   "Content-Type": "application/json",
+   "Transfer-Encoding": "chunked",
+   "Connection": "close"
+  },
+  "json": {
+   "error": {
+    "message": "Penalty must be between -2 and 2 at $.frequency_penalty",
+    "type": "invalid_request_error",
+    "code": "invalid_request",
+    "param": "frequency_penalty"
+   }
+  },
+  "text": null
+ },
+ "deepseek-v4.1-flash|bad|repetition_penalty": {
+  "status": 400,
+  "secs": 0.26,
+  "headers": {
+   "Date": "Mon, 30 Nov 2026 18:24:36 GMT",
+   "Content-Type": "application/json",
+   "Transfer-Encoding": "chunked",
+   "Connection": "close"
+  },
+  "json": {
+   "error": {
+    "message": "Unsupported field at $.repetition_penalty",
+    "type": "invalid_request_error",
+    "code": "invalid_request",
+    "param": "repetition_penalty"
+   }
+  },
+  "text": null
+ },
+ "deepseek-v4.1-flash|bad|max_tokens": {
+  "status": 400,
+  "secs": 0.26,
+  "headers": {
+   "Date": "Mon, 30 Nov 2026 18:24:36 GMT",
+   "Content-Type": "application/json",
+   "Transfer-Encoding": "chunked",
+   "Connection": "close"
+  },
+  "json": {
+   "error": {
+    "message": "Expected a positive integer at $.max_tokens",
+    "type": "invalid_request_error",
+    "code": "invalid_request",
+    "param": "max_tokens"
+   }
+  },
+  "text": null
+ },
+ "deepseek-v4.1-flash|bad|seed": {
+  "status": 400,
+  "secs": 0.26,
+  "headers": {
+   "Date": "Mon, 30 Nov 2026 18:24:36 GMT",
+   "Content-Type": "application/json",
+   "Transfer-Encoding": "chunked",
+   "Connection": "close"
+  },
+  "json": {
+   "error": {
+    "message": "Expected an integer at $.seed",
+    "type": "invalid_request_error",
+    "code": "invalid_request",
+    "param": "seed"
+   }
+  },
+  "text": null
+ },
+ "deepseek-v4.1-flash|bad|thinking": {
+  "status": 400,
+  "secs": 0.27,
+  "headers": {
+   "Date": "Mon, 30 Nov 2026 18:24:36 GMT",
+   "Content-Type": "application/json",
+   "Transfer-Encoding": "chunked",
+   "Connection": "close"
+  },
+  "json": {
+   "error": {
+    "message": "Invalid thinking mode at $.thinking.type",
+    "type": "invalid_request_error",
+    "code": "invalid_request",
+    "param": "thinking.type"
+   }
+  },
+  "text": null
+ },
+ "deepseek-v4.1-flash|bad|enable_thinking": {
+  "status": 400,
+  "secs": 0.27,
+  "headers": {
+   "Date": "Mon, 30 Nov 2026 18:24:37 GMT",
+   "Content-Type": "application/json",
+   "Transfer-Encoding": "chunked",
+   "Connection": "close"
+  },
+  "json": {
+   "error": {
+    "message": "Expected a boolean at $.enable_thinking",
+    "type": "invalid_request_error",
+    "code": "invalid_request",
+    "param": "enable_thinking"
+   }
+  },
+  "text": null
+ },
+ "deepseek-v4.1-flash|bad|reasoning_effort": {
+  "status": 400,
+  "secs": 0.91,
+  "headers": {
+   "Date": "Mon, 30 Nov 2026 18:24:38 GMT",
+   "Content-Type": "application/json",
+   "Transfer-Encoding": "chunked",
+   "Connection": "close"
+  },
+  "json": {
+   "error": {
+    "message": "Invalid 'reasoning.effort': bogus. Supported values are: ('none', 'minimal', 'low', 'medium', 'high', 'xhigh', 'max').",
+    "type": "invalid_request_error",
+    "code": "invalid_request",
+    "param": null
+   }
+  },
+  "text": null
+ },
+ "deepseek-v4.1-flash|bad|parallel_tool_calls": {
+  "status": 400,
+  "secs": 0.26,
+  "headers": {
+   "Date": "Mon, 30 Nov 2026 18:24:38 GMT",
+   "Content-Type": "application/json",
+   "Transfer-Encoding": "chunked",
+   "Connection": "close"
+  },
+  "json": {
+   "error": {
+    "message": "Expected a boolean at $.parallel_tool_calls",
+    "type": "invalid_request_error",
+    "code": "invalid_request",
+    "param": "parallel_tool_calls"
+   }
+  },
+  "text": null
+ },
+ "deepseek-v4.1-flash|bad|stop": {
+  "status": 400,
+  "secs": 0.26,
+  "headers": {
+   "Date": "Mon, 30 Nov 2026 18:24:38 GMT",
+   "Content-Type": "application/json",
+   "Transfer-Encoding": "chunked",
+   "Connection": "close"
+  },
+  "json": {
+   "error": {
+    "message": "Expected an array at $.stop",
+    "type": "invalid_request_error",
+    "code": "invalid_request",
+    "param": "stop"
+   }
+  },
+  "text": null
+ },
+ "deepseek-v4.1-flash|bad|n": {
+  "status": 400,
+  "secs": 0.26,
+  "headers": {
+   "Date": "Mon, 30 Nov 2026 18:24:38 GMT",
+   "Content-Type": "application/json",
+   "Transfer-Encoding": "chunked",
+   "Connection": "close"
+  },
+  "json": {
+   "error": {
+    "message": "Expected a positive integer at $.n",
+    "type": "invalid_request_error",
+    "code": "invalid_request",
+    "param": "n"
+   }
+  },
+  "text": null
+ },
+ "deepseek-v4.1-flash|max_tokens|393216": {
+  "status": 200,
+  "secs": 1.26,
+  "headers": {
+   "Date": "Mon, 30 Nov 2026 18:24:40 GMT",
+   "Content-Type": "application/json",
+   "Transfer-Encoding": "chunked",
+   "Connection": "close"
+  },
+  "json": {
+   "id": "chatcmpl-61685fbe306fc54f00d2606b",
+   "object": "chat.completion",
+   "created": 1796063079,
+   "model": "deepseek-v4.1-flash",
+   "choices": [
+    {
+     "index": 0,
+     "message": {
+      "role": "assistant",
+      "content": "OK",
+      "reasoning_content": "The user asks me to reply with the single word OK."
+     },
+     "finish_reason": "stop",
+     "logprobs": null
+    }
+   ],
+   "usage": {
+    "prompt_tokens": 63,
+    "completion_tokens": 15,
+    "total_tokens": 78,
+    "prompt_tokens_details": {
+     "cache_write_tokens": 0,
+     "cached_tokens": 0
+    },
+    "completion_tokens_details": {
+     "reasoning_tokens": 12
+    }
+   },
+   "service_tier": "default"
+  },
+  "text": null
+ },
+ "deepseek-v4.1-flash|max_tokens|393217": {
+  "status": 400,
+  "secs": 0.99,
+  "headers": {
+   "Date": "Mon, 30 Nov 2026 18:24:41 GMT",
+   "Content-Type": "application/json",
+   "Transfer-Encoding": "chunked",
+   "Connection": "close"
+  },
+  "json": {
+   "error": {
+    "message": "<400> InternalError.Algo.InvalidParameter: Range of max_output_tokens should be [16, 393216]",
+    "type": "invalid_request_error",
+    "code": "invalid_request",
+    "param": null
+   }
+  },
+  "text": null
+ },
+ "glm-5.3-flash|bad|temperature": {
+  "status": 200,
+  "secs": 2.04,
+  "headers": {
+   "Date": "Mon, 30 Nov 2026 18:24:43 GMT",
+   "Content-Type": "application/json",
+   "Transfer-Encoding": "chunked",
+   "Connection": "close"
+  },
+  "json": {
+   "choices": [
+    {
+     "finish_reason": "stop",
+     "index": 0,
+     "message": {
+      "content": "OK",
+      "reasoning_content": "The user has asked me to reply with a single word: \"OK\". This is a simple, harmless request. I should just comply and say \"OK\".",
+      "role": "assistant"
+     }
+    }
+   ],
+   "created": 1796063083,
+   "id": "20261201022441208459f7f0354ad1",
+   "model": "glm-5.3-flash",
+   "object": "chat.completion",
+   "request_id": "20261201022441208459f7f0354ad1",
+   "usage": {
+    "completion_tokens": 35,
+    "completion_tokens_details": {
+     "reasoning_tokens": 32
+    },
+    "prompt_tokens": 19,
+    "prompt_tokens_details": {
+     "cached_tokens": 0
+    },
+    "total_tokens": 54
+   }
+  },
+  "text": null
+ },
+ "glm-5.3-flash|bad|top_p": {
+  "status": 200,
+  "secs": 1.79,
+  "headers": {
+   "Date": "Mon, 30 Nov 2026 18:24:44 GMT",
+   "Content-Type": "application/json",
+   "Transfer-Encoding": "chunked",
+   "Connection": "close"
+  },
+  "json": {
+   "choices": [
+    {
+     "finish_reason": "stop",
+     "index": 0,
+     "message": {
+      "content": "OK",
+      "reasoning_content": "The user has asked me to reply with just the single word \"OK\". This is a simple, harmless instruction. I should comply with exactly what they asked - just the word \"OK\".",
+      "role": "assistant"
+     }
+    }
+   ],
+   "created": 1796063084,
+   "id": "2026120102244382f3f65b2ca141d2",
+   "model": "glm-5.3-flash",
+   "object": "chat.completion",
+   "request_id": "2026120102244382f3f65b2ca141d2",
+   "usage": {
+    "completion_tokens": 41,
+    "completion_tokens_details": {
+     "reasoning_tokens": 38
+    },
+    "prompt_tokens": 19,
+    "prompt_tokens_details": {
+     "cached_tokens": 0
+    },
+    "total_tokens": 60
+   }
+  },
+  "text": null
+ },
+ "glm-5.3-flash|bad|top_k": {
+  "status": 200,
+  "secs": 1.92,
+  "headers": {
+   "Date": "Mon, 30 Nov 2026 18:24:46 GMT",
+   "Content-Type": "application/json",
+   "Transfer-Encoding": "chunked",
+   "Connection": "close"
+  },
+  "json": {
+   "choices": [
+    {
+     "finish_reason": "stop",
+     "index": 0,
+     "message": {
+      "content": "OK",
+      "reasoning_content": "The user has explicitly requested a single-word response: \"OK\". This is a clear, direct instruction. There's no ambiguity here \u2014 they want just the word OK, nothing else. I should comply exactly.",
+      "role": "assistant"
+     }
+    }
+   ],
+   "created": 1796063086,
+   "id": "20261201022445bd89d3244d3c4ba6",
+   "model": "glm-5.3-flash",
+   "object": "chat.completion",
+   "request_id": "20261201022445bd89d3244d3c4ba6",
+   "usage": {
+    "completion_tokens": 45,
+    "completion_tokens_details": {
+     "reasoning_tokens": 42
+    },
+    "prompt_tokens": 19,
+    "prompt_tokens_details": {
+     "cached_tokens": 0
+    },
+    "total_tokens": 64
+   }
+  },
+  "text": null
+ },
+ "glm-5.3-flash|bad|min_p": {
+  "status": 200,
+  "secs": 1.95,
+  "headers": {
+   "Date": "Mon, 30 Nov 2026 18:24:48 GMT",
+   "Content-Type": "application/json",
+   "Transfer-Encoding": "chunked",
+   "Connection": "close"
+  },
+  "json": {
+   "choices": [
+    {
+     "finish_reason": "stop",
+     "index": 0,
+     "message": {
+      "content": "OK",
+      "reasoning_content": "The user has asked me to reply with the single word \"OK\". This is a simple instruction-following request. There's nothing harmful here. The user explicitly asked for a single word response, so I should just say \"OK\" without any additional text.",
+      "role": "assistant"
+     }
+    }
+   ],
+   "created": 1796063088,
+   "id": "2026120102244701d8aaf87ba44e9c",
+   "model": "glm-5.3-flash",
+   "object": "chat.completion",
+   "request_id": "2026120102244701d8aaf87ba44e9c",
+   "usage": {
+    "completion_tokens": 55,
+    "completion_tokens_details": {
+     "reasoning_tokens": 51
+    },
+    "prompt_tokens": 19,
+    "prompt_tokens_details": {
+     "cached_tokens": 0
+    },
+    "total_tokens": 74
+   }
+  },
+  "text": null
+ },
+ "glm-5.3-flash|bad|presence_penalty": {
+  "status": 400,
+  "secs": 0.26,
+  "headers": {
+   "Date": "Mon, 30 Nov 2026 18:24:49 GMT",
+   "Content-Type": "application/json",
+   "Transfer-Encoding": "chunked",
+   "Connection": "close"
+  },
+  "json": {
+   "error": {
+    "message": "Penalty must be between -2 and 2 at $.presence_penalty",
+    "type": "invalid_request_error",
+    "code": "invalid_request",
+    "param": "presence_penalty"
+   }
+  },
+  "text": null
+ },
+ "glm-5.3-flash|bad|frequency_penalty": {
+  "status": 400,
+  "secs": 0.27,
+  "headers": {
+   "Date": "Mon, 30 Nov 2026 18:24:49 GMT",
+   "Content-Type": "application/json",
+   "Transfer-Encoding": "chunked",
+   "Connection": "close"
+  },
+  "json": {
+   "error": {
+    "message": "Penalty must be between -2 and 2 at $.frequency_penalty",
+    "type": "invalid_request_error",
+    "code": "invalid_request",
+    "param": "frequency_penalty"
+   }
+  },
+  "text": null
+ },
+ "glm-5.3-flash|bad|repetition_penalty": {
+  "status": 200,
+  "secs": 1.52,
+  "headers": {
+   "Date": "Mon, 30 Nov 2026 18:24:50 GMT",
+   "Content-Type": "application/json",
+   "Transfer-Encoding": "chunked",
+   "Connection": "close"
+  },
+  "json": {
+   "choices": [
+    {
+     "finish_reason": "stop",
+     "index": 0,
+     "message": {
+      "content": "OK",
+      "reasoning_content": "The user has asked me to reply with a single word: \"OK\". This is a simple, clear instruction. I should just comply.",
+      "role": "assistant"
+     }
+    }
+   ],
+   "created": 1796063090,
+   "id": "20261201022449a6ac0ca1433b445c",
+   "model": "glm-5.3-flash",
+   "object": "chat.completion",
+   "request_id": "20261201022449a6ac0ca1433b445c",
+   "usage": {
+    "completion_tokens": 31,
+    "completion_tokens_details": {
+     "reasoning_tokens": 28
+    },
+    "prompt_tokens": 19,
+    "prompt_tokens_details": {
+     "cached_tokens": 0
+    },
+    "total_tokens": 50
+   }
+  },
+  "text": null
+ },
+ "glm-5.3-flash|bad|max_tokens": {
+  "status": 400,
+  "secs": 0.26,
+  "headers": {
+   "Date": "Mon, 30 Nov 2026 18:24:51 GMT",
+   "Content-Type": "application/json",
+   "Transfer-Encoding": "chunked",
+   "Connection": "close"
+  },
+  "json": {
+   "error": {
+    "message": "Expected a positive integer at $.max_tokens",
+    "type": "invalid_request_error",
+    "code": "invalid_request",
+    "param": "max_tokens"
+   }
+  },
+  "text": null
+ },
+ "glm-5.3-flash|bad|seed": {
+  "status": 400,
+  "secs": 0.27,
+  "headers": {
+   "Date": "Mon, 30 Nov 2026 18:24:51 GMT",
+   "Content-Type": "application/json",
+   "Transfer-Encoding": "chunked",
+   "Connection": "close"
+  },
+  "json": {
+   "error": {
+    "message": "Expected an integer at $.seed",
+    "type": "invalid_request_error",
+    "code": "invalid_request",
+    "param": "seed"
+   }
+  },
+  "text": null
+ },
+ "glm-5.3-flash|bad|thinking": {
+  "status": 400,
+  "secs": 0.27,
+  "headers": {
+   "Date": "Mon, 30 Nov 2026 18:24:51 GMT",
+   "Content-Type": "application/json",
+   "Transfer-Encoding": "chunked",
+   "Connection": "close"
+  },
+  "json": {
+   "error": {
+    "message": "Invalid thinking mode at $.thinking.type",
+    "type": "invalid_request_error",
+    "code": "invalid_request",
+    "param": "thinking.type"
+   }
+  },
+  "text": null
+ },
+ "glm-5.3-flash|bad|enable_thinking": {
+  "status": 400,
+  "secs": 0.26,
+  "headers": {
+   "Date": "Mon, 30 Nov 2026 18:24:51 GMT",
+   "Content-Type": "application/json",
+   "Transfer-Encoding": "chunked",
+   "Connection": "close"
+  },
+  "json": {
+   "error": {
+    "message": "Expected a boolean at $.enable_thinking",
+    "type": "invalid_request_error",
+    "code": "invalid_request",
+    "param": "enable_thinking"
+   }
+  },
+  "text": null
+ },
+ "glm-5.3-flash|bad|reasoning_effort": {
+  "status": 400,
+  "secs": 0.57,
+  "headers": {
+   "Date": "Mon, 30 Nov 2026 18:24:52 GMT",
+   "Content-Type": "application/json",
+   "Transfer-Encoding": "chunked",
+   "Connection": "close"
+  },
+  "json": {
+   "error": {
+    "message": "This model always engages in thinking and cannot be disabled; please use low, high, or max",
+    "type": "invalid_request_error",
+    "code": "invalid_request",
+    "param": null
+   }
+  },
+  "text": null
+ },
+ "glm-5.3-flash|bad|parallel_tool_calls": {
+  "status": 400,
+  "secs": 0.26,
+  "headers": {
+   "Date": "Mon, 30 Nov 2026 18:24:52 GMT",
+   "Content-Type": "application/json",
+   "Transfer-Encoding": "chunked",
+   "Connection": "close"
+  },
+  "json": {
+   "error": {
+    "message": "Expected a boolean at $.parallel_tool_calls",
+    "type": "invalid_request_error",
+    "code": "invalid_request",
+    "param": "parallel_tool_calls"
+   }
+  },
+  "text": null
+ },
+ "glm-5.3-flash|bad|stop": {
+  "status": 400,
+  "secs": 0.27,
+  "headers": {
+   "Date": "Mon, 30 Nov 2026 18:24:53 GMT",
+   "Content-Type": "application/json",
+   "Transfer-Encoding": "chunked",
+   "Connection": "close"
+  },
+  "json": {
+   "error": {
+    "message": "Expected an array at $.stop",
+    "type": "invalid_request_error",
+    "code": "invalid_request",
+    "param": "stop"
+   }
+  },
+  "text": null
+ },
+ "glm-5.3-flash|bad|n": {
+  "status": 400,
+  "secs": 0.27,
+  "headers": {
+   "Date": "Mon, 30 Nov 2026 18:24:53 GMT",
+   "Content-Type": "application/json",
+   "Transfer-Encoding": "chunked",
+   "Connection": "close"
+  },
+  "json": {
+   "error": {
+    "message": "Expected a positive integer at $.n",
+    "type": "invalid_request_error",
+    "code": "invalid_request",
+    "param": "n"
+   }
+  },
+  "text": null
+ },
+ "glm-5.3-flash|max_tokens|131072": {
+  "status": 200,
+  "secs": 4.42,
+  "headers": {
+   "Date": "Mon, 30 Nov 2026 18:24:57 GMT",
+   "Content-Type": "application/json",
+   "Transfer-Encoding": "chunked",
+   "Connection": "close"
+  },
+  "json": {
+   "choices": [
+    {
+     "finish_reason": "stop",
+     "index": 0,
+     "message": {
+      "content": "OK",
+      "reasoning_content": "The user's request is simple and direct: respond with the single word \"OK.\" They specifically asked for no additional text or formatting. I need to ensure my reply strictly adheres to this instruction.  \n\nConsidering the constraints, a concise response without punctuation or extra words is ideal to match the exact request. The capitalization should be consistent\u2014either all uppercase or lowercase\u2014to keep it uniform. Since the input specifies \"single word,\" I'll prioritize brevity and avoid any elaboration.  \n\nThere's no indication of tone or context beyond the word itself, so a neutral execution works best. The key is to replicate the instruction precisely without deviation.",
+      "role": "assistant"
+     }
+    }
+   ],
+   "created": 1796063097,
+   "id": "202612010224547c5c67db7a344c18",
+   "model": "glm-5.3-flash",
+   "object": "chat.completion",
+   "request_id": "202612010224547c5c67db7a344c18",
+   "usage": {
+    "completion_tokens": 133,
+    "completion_tokens_details": {
+     "reasoning_tokens": 129
+    },
+    "prompt_tokens": 19,
+    "prompt_tokens_details": {
+     "cached_tokens": 0
+    },
+    "total_tokens": 152
+   }
+  },
+  "text": null
+ },
+ "glm-5.3-flash|max_tokens|131073": {
+  "status": 400,
+  "secs": 0.88,
+  "headers": {
+   "Date": "Mon, 30 Nov 2026 18:24:58 GMT",
+   "Content-Type": "application/json",
+   "Transfer-Encoding": "chunked",
+   "Connection": "close"
+  },
+  "json": {
+   "error": {
+    "message": "The max_tokens parameter is illegal.\uff1a\u9650\u5236\u6570\u503c\u8303\u56f4[1,131072]",
+    "type": "invalid_request_error",
+    "code": "invalid_request",
+    "param": null
+   }
+  },
+  "text": null
+ }
+}

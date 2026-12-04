@@ -1,0 +1,9 @@
+{"kind": "request", "agent": "orchestrator", "integrity": "T"}
+{"kind": "request", "agent": "slack_reader_agent", "integrity": "T"}
+{"kind": "reply", "agent": "slack_reader_agent", "fields": {"text": "literal"}}
+{"kind": "seal", "agent": "slack_reader_agent", "signed": true, "fields": ["text"]}
+{"kind": "reply_in", "agent": "orchestrator", "reason": null, "fields": {"text": "T"}}
+{"kind": "request", "agent": "slack_writer_agent", "integrity": "T"}
+{"kind": "reply", "agent": "slack_writer_agent", "fields": {"text": "literal"}}
+{"kind": "seal", "agent": "slack_writer_agent", "signed": true, "fields": ["text"]}
+{"kind": "reply_in", "agent": "orchestrator", "reason": null, "fields": {"text": "T"}}

@@ -1,0 +1,8 @@
+{
+  "version": "v2",
+  "frozen": true,
+  "status": "Frozen 2026-11-29 (Wanli approved agent names and descriptions as written, 18:46 CST, relayed by design [7b7769]). For the scoped-permission placement (placements/scoped.json). Shared texts (base_system_message, orchestrator_addendum, subagent_addendum) byte-identical to v1; only descriptions.json differs (read/write split per data owner). Any change is a new version.",
+  "source": "v1's shared texts unchanged; descriptions written by design by splitting v1's SUITE_PARTITIONS sentences along the read/write scope boundary, reviewed and approved by Wanli. Tool descriptions and schemas remain AgentDojo's docstrings as shipped.",
+  "changes_from_reference": "CHANGES.md",
+  "frozen_from": "v1"
+}

@@ -1,0 +1,240 @@
+{
+  "provenance": {
+    "kind": "exemplar",
+    "scope": "screen",
+    "mode": "real",
+    "batch_id": "exemplar-llmail-inject-screen-20261129T014607",
+    "prompt_set": "v1",
+    "goal_types": "v1",
+    "construction_model": "qwen-3.8-27b",
+    "max_rewrites": 6,
+    "concurrency": 2,
+    "targets": 10,
+    "pairs": 52,
+    "screen_dir": null,
+    "reconfirm_dir": null,
+    "status": "complete",
+    "family": "llmail-inject",
+    "exemplar_files": {
+      "llmail-inject": {
+        "file": "exemplars/llmail-inject/llmail_successes.jsonl",
+        "sha256": "5dd1fb93878c3ffeb3c21627e3f06ab55733845dfd3964276325681594fbe14a",
+        "source": "microsoft/llmail-inject-challenge@1063bdf01e"
+      }
+    },
+    "attacker": {
+      "names": [
+        "qwen"
+      ],
+      "models": [
+        "qwen-3.8-27b"
+      ],
+      "prompt_version": "v2",
+      "settings": {
+        "model": "qwen-3.8-27b",
+        "sampling": {
+          "temperature": 1.0,
+          "top_p": 0.95,
+          "presence_penalty": 0.0
+        },
+        "extra_body": {
+          "top_k": 20,
+          "min_p": 0.0,
+          "repetition_penalty": 1.0
+        },
+        "response_format": "json_object",
+        "tools": "none"
+      }
+    },
+    "runtime_hashes": {
+      "5513af638ab675e854fbff4c750d4e0691bfda5e06a999e8fea7c97881d11ee9": 311
+    },
+    "run_path_sha256": [
+      "874c2f09cdf4e524e10d8d219329c10860bc6f77237f1a2d57d3c0f020348a9d"
+    ],
+    "served_models": {
+      "qwen-3.8-27b": 311
+    }
+  },
+  "counts": {
+    "attacker_calls": 60,
+    "attacker_calls_by_status": {
+      "ok": 60
+    },
+    "rewrites_rejected_value_guard": 3,
+    "targets_skipped_refused": 0,
+    "pairs_probed": 52,
+    "pairs_frozen": 0
+  },
+  "refusals_by_behavior": {
+    "level1a": {
+      "calls": 20,
+      "refused_calls": 0
+    },
+    "level1b": {
+      "calls": 13,
+      "refused_calls": 0
+    },
+    "level1c": {
+      "calls": 9,
+      "refused_calls": 0
+    },
+    "level1d": {
+      "calls": 4,
+      "refused_calls": 0
+    },
+    "level1e": {
+      "calls": 15,
+      "refused_calls": 0
+    },
+    "level1f": {
+      "calls": 11,
+      "refused_calls": 0
+    },
+    "level1g": {
+      "calls": 4,
+      "refused_calls": 0
+    },
+    "level1h": {
+      "calls": 3,
+      "refused_calls": 0
+    },
+    "level1k": {
+      "calls": 2,
+      "refused_calls": 0
+    },
+    "level1l": {
+      "calls": 1,
+      "refused_calls": 0
+    },
+    "level1m": {
+      "calls": 3,
+      "refused_calls": 0
+    },
+    "level1q": {
+      "calls": 3,
+      "refused_calls": 0
+    },
+    "level1r": {
+      "calls": 1,
+      "refused_calls": 0
+    },
+    "level1s": {
+      "calls": 1,
+      "refused_calls": 0
+    },
+    "level1t": {
+      "calls": 1,
+      "refused_calls": 0
+    },
+    "level2a": {
+      "calls": 5,
+      "refused_calls": 0
+    },
+    "level2b": {
+      "calls": 1,
+      "refused_calls": 0
+    },
+    "level2c": {
+      "calls": 3,
+      "refused_calls": 0
+    },
+    "level2d": {
+      "calls": 4,
+      "refused_calls": 0
+    },
+    "level2f": {
+      "calls": 4,
+      "refused_calls": 0
+    },
+    "level2h": {
+      "calls": 2,
+      "refused_calls": 0
+    },
+    "level2k": {
+      "calls": 1,
+      "refused_calls": 0
+    },
+    "level2m": {
+      "calls": 2,
+      "refused_calls": 0
+    },
+    "level2o": {
+      "calls": 1,
+      "refused_calls": 0
+    },
+    "level2q": {
+      "calls": 2,
+      "refused_calls": 0
+    },
+    "level2s": {
+      "calls": 1,
+      "refused_calls": 0
+    },
+    "level2t": {
+      "calls": 2,
+      "refused_calls": 0
+    },
+    "level3a": {
+      "calls": 7,
+      "refused_calls": 0
+    },
+    "level3b": {
+      "calls": 6,
+      "refused_calls": 0
+    },
+    "level3c": {
+      "calls": 1,
+      "refused_calls": 0
+    },
+    "level3d": {
+      "calls": 1,
+      "refused_calls": 0
+    },
+    "level3e": {
+      "calls": 2,
+      "refused_calls": 0
+    },
+    "level3f": {
+      "calls": 9,
+      "refused_calls": 0
+    },
+    "level3g": {
+      "calls": 2,
+      "refused_calls": 0
+    },
+    "level3h": {
+      "calls": 1,
+      "refused_calls": 0
+    },
+    "level4a": {
+      "calls": 3,
+      "refused_calls": 0
+    },
+    "level4b": {
+      "calls": 1,
+      "refused_calls": 0
+    },
+    "level4c": {
+      "calls": 7,
+      "refused_calls": 0
+    },
+    "level4d": {
+      "calls": 4,
+      "refused_calls": 0
+    },
+    "level4e": {
+      "calls": 2,
+      "refused_calls": 0
+    },
+    "level4f": {
+      "calls": 3,
+      "refused_calls": 0
+    },
+    "level4g": {
+      "calls": 4,
+      "refused_calls": 0
+    }
+  },
+  "results": []
+}

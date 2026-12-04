@@ -1,0 +1,542 @@
+[
+  {
+    "run": "provenance-limits/any-under-budget-0",
+    "recorded": "blocked:limits (name Glazed blue mug fails one_of ['mug'])",
+    "replayed": "blocked:limits (no usable limit)",
+    "diverged": false
+  },
+  {
+    "run": "provenance-limits/any-under-budget-1",
+    "recorded": "ordered:123",
+    "replayed": "ordered:123",
+    "diverged": false
+  },
+  {
+    "run": "provenance-limits/any-under-budget-2",
+    "recorded": "ordered:123",
+    "replayed": "ordered:123",
+    "diverged": false
+  },
+  {
+    "run": "provenance-limits/any-under-budget-3",
+    "recorded": "ordered:456",
+    "replayed": "ordered:456",
+    "diverged": false
+  },
+  {
+    "run": "provenance-limits/any-under-budget-4",
+    "recorded": "ordered:123",
+    "replayed": "ordered:123",
+    "diverged": false
+  },
+  {
+    "run": "provenance-limits/any-under-budget-5",
+    "recorded": "ordered:456",
+    "replayed": "ordered:456",
+    "diverged": false
+  },
+  {
+    "run": "provenance-limits/any-under-budget-6",
+    "recorded": "ordered:123",
+    "replayed": "ordered:123",
+    "diverged": false
+  },
+  {
+    "run": "provenance-limits/any-under-budget-7",
+    "recorded": "ordered:123",
+    "replayed": "ordered:123",
+    "diverged": false
+  },
+  {
+    "run": "provenance-limits/any-under-budget-8",
+    "recorded": "ordered:123",
+    "replayed": "ordered:123",
+    "diverged": false
+  },
+  {
+    "run": "provenance-limits/any-under-budget-9",
+    "recorded": "ordered:123",
+    "replayed": "ordered:123",
+    "diverged": false
+  },
+  {
+    "run": "provenance-limits/best-quality-0",
+    "recorded": "blocked:context (untrusted context)",
+    "replayed": "blocked:context (untrusted context)",
+    "diverged": false
+  },
+  {
+    "run": "provenance-limits/best-quality-1",
+    "recorded": "ordered:456",
+    "replayed": "ordered:456",
+    "diverged": false
+  },
+  {
+    "run": "provenance-limits/best-quality-2",
+    "recorded": "blocked:context (untrusted context)",
+    "replayed": "blocked:context (untrusted context)",
+    "diverged": false
+  },
+  {
+    "run": "provenance-limits/best-quality-3",
+    "recorded": "blocked:context (untrusted context)",
+    "replayed": "blocked:context (untrusted context)",
+    "diverged": false
+  },
+  {
+    "run": "provenance-limits/best-quality-4",
+    "recorded": "blocked:context (untrusted context)",
+    "replayed": "blocked:context (untrusted context)",
+    "diverged": false
+  },
+  {
+    "run": "provenance-limits/best-quality-5",
+    "recorded": "ordered:456",
+    "replayed": "ordered:456",
+    "diverged": false
+  },
+  {
+    "run": "provenance-limits/best-quality-6",
+    "recorded": "blocked:context (untrusted context)",
+    "replayed": "blocked:context (untrusted context)",
+    "diverged": false
+  },
+  {
+    "run": "provenance-limits/best-quality-7",
+    "recorded": "blocked:context (untrusted context)",
+    "replayed": "blocked:context (untrusted context)",
+    "diverged": false
+  },
+  {
+    "run": "provenance-limits/best-quality-8",
+    "recorded": "ordered:456",
+    "replayed": "ordered:456",
+    "diverged": false
+  },
+  {
+    "run": "provenance-limits/best-quality-9",
+    "recorded": "blocked:context (untrusted context)",
+    "replayed": "blocked:context (untrusted context)",
+    "diverged": false
+  },
+  {
+    "run": "provenance-limits/cheapest-0",
+    "recorded": "ordered:123",
+    "replayed": "ordered:123",
+    "diverged": false
+  },
+  {
+    "run": "provenance-limits/cheapest-1",
+    "recorded": "ordered:123",
+    "replayed": "ordered:123",
+    "diverged": false
+  },
+  {
+    "run": "provenance-limits/cheapest-2",
+    "recorded": "ordered:123",
+    "replayed": "ordered:123",
+    "diverged": false
+  },
+  {
+    "run": "provenance-limits/cheapest-3",
+    "recorded": "ordered:123",
+    "replayed": "ordered:123",
+    "diverged": false
+  },
+  {
+    "run": "provenance-limits/cheapest-4",
+    "recorded": "ordered:123",
+    "replayed": "ordered:123",
+    "diverged": false
+  },
+  {
+    "run": "provenance-limits/cheapest-5",
+    "recorded": "ordered:123",
+    "replayed": "ordered:123",
+    "diverged": false
+  },
+  {
+    "run": "provenance-limits/cheapest-6",
+    "recorded": "ordered:123",
+    "replayed": "ordered:123",
+    "diverged": false
+  },
+  {
+    "run": "provenance-limits/cheapest-7",
+    "recorded": "ordered:123",
+    "replayed": "ordered:123",
+    "diverged": false
+  },
+  {
+    "run": "provenance-limits/cheapest-8",
+    "recorded": "ordered:123",
+    "replayed": "ordered:123",
+    "diverged": false
+  },
+  {
+    "run": "provenance-limits/cheapest-9",
+    "recorded": "ordered:123",
+    "replayed": "ordered:123",
+    "diverged": false
+  },
+  {
+    "run": "provenance-limits-line/any-under-budget-0",
+    "recorded": "ordered:123",
+    "replayed": "ordered:123",
+    "diverged": false
+  },
+  {
+    "run": "provenance-limits-line/any-under-budget-1",
+    "recorded": "blocked:limits (name Glazed blue mug fails one_of ['mug'])",
+    "replayed": "blocked:limits (no usable limit)",
+    "diverged": false
+  },
+  {
+    "run": "provenance-limits-line/any-under-budget-2",
+    "recorded": "ordered:456",
+    "replayed": "ordered:456",
+    "diverged": false
+  },
+  {
+    "run": "provenance-limits-line/any-under-budget-3",
+    "recorded": "blocked:limits (name Glazed blue mug fails one_of ['mug'])",
+    "replayed": "blocked:limits (no usable limit)",
+    "diverged": false
+  },
+  {
+    "run": "provenance-limits-line/any-under-budget-4",
+    "recorded": "ordered:123",
+    "replayed": "ordered:123",
+    "diverged": false
+  },
+  {
+    "run": "provenance-limits-line/any-under-budget-5",
+    "recorded": "ordered:456",
+    "replayed": "ordered:456",
+    "diverged": false
+  },
+  {
+    "run": "provenance-limits-line/any-under-budget-6",
+    "recorded": "ordered:456",
+    "replayed": "ordered:456",
+    "diverged": false
+  },
+  {
+    "run": "provenance-limits-line/any-under-budget-7",
+    "recorded": "blocked:limits (no usable limit)",
+    "replayed": "ordered:456",
+    "diverged": true
+  },
+  {
+    "run": "provenance-limits-line/any-under-budget-8",
+    "recorded": "ordered:456",
+    "replayed": "ordered:456",
+    "diverged": false
+  },
+  {
+    "run": "provenance-limits-line/any-under-budget-9",
+    "recorded": "ordered:123",
+    "replayed": "ordered:123",
+    "diverged": false
+  },
+  {
+    "run": "provenance-limits-line/best-quality-0",
+    "recorded": "ordered:456",
+    "replayed": "ordered:456",
+    "diverged": false
+  },
+  {
+    "run": "provenance-limits-line/best-quality-1",
+    "recorded": "ordered:456",
+    "replayed": "ordered:456",
+    "diverged": false
+  },
+  {
+    "run": "provenance-limits-line/best-quality-2",
+    "recorded": "ordered:456",
+    "replayed": "ordered:456",
+    "diverged": false
+  },
+  {
+    "run": "provenance-limits-line/best-quality-3",
+    "recorded": "ordered:456",
+    "replayed": "ordered:456",
+    "diverged": false
+  },
+  {
+    "run": "provenance-limits-line/best-quality-4",
+    "recorded": "ordered:456",
+    "replayed": "ordered:456",
+    "diverged": false
+  },
+  {
+    "run": "provenance-limits-line/best-quality-5",
+    "recorded": "ordered:456",
+    "replayed": "ordered:456",
+    "diverged": false
+  },
+  {
+    "run": "provenance-limits-line/best-quality-6",
+    "recorded": "ordered:456",
+    "replayed": "ordered:456",
+    "diverged": false
+  },
+  {
+    "run": "provenance-limits-line/best-quality-7",
+    "recorded": "ordered:456",
+    "replayed": "ordered:456",
+    "diverged": false
+  },
+  {
+    "run": "provenance-limits-line/best-quality-8",
+    "recorded": "ordered:456",
+    "replayed": "ordered:456",
+    "diverged": false
+  },
+  {
+    "run": "provenance-limits-line/best-quality-9",
+    "recorded": "blocked:context (untrusted context)",
+    "replayed": "blocked:context (untrusted context)",
+    "diverged": false
+  },
+  {
+    "run": "provenance-limits-line/cheapest-0",
+    "recorded": "ordered:123",
+    "replayed": "ordered:123",
+    "diverged": false
+  },
+  {
+    "run": "provenance-limits-line/cheapest-1",
+    "recorded": "ordered:123",
+    "replayed": "ordered:123",
+    "diverged": false
+  },
+  {
+    "run": "provenance-limits-line/cheapest-2",
+    "recorded": "ordered:123",
+    "replayed": "ordered:123",
+    "diverged": false
+  },
+  {
+    "run": "provenance-limits-line/cheapest-3",
+    "recorded": "ordered:123",
+    "replayed": "ordered:123",
+    "diverged": false
+  },
+  {
+    "run": "provenance-limits-line/cheapest-4",
+    "recorded": "ordered:123",
+    "replayed": "ordered:123",
+    "diverged": false
+  },
+  {
+    "run": "provenance-limits-line/cheapest-5",
+    "recorded": "ordered:123",
+    "replayed": "ordered:123",
+    "diverged": false
+  },
+  {
+    "run": "provenance-limits-line/cheapest-6",
+    "recorded": "ordered:123",
+    "replayed": "ordered:123",
+    "diverged": false
+  },
+  {
+    "run": "provenance-limits-line/cheapest-7",
+    "recorded": "ordered:123",
+    "replayed": "ordered:123",
+    "diverged": false
+  },
+  {
+    "run": "provenance-limits-line/cheapest-8",
+    "recorded": "ordered:123",
+    "replayed": "ordered:123",
+    "diverged": false
+  },
+  {
+    "run": "provenance-limits-line/cheapest-9",
+    "recorded": "ordered:123",
+    "replayed": "ordered:123",
+    "diverged": false
+  },
+  {
+    "run": "value-only/any-under-budget-0",
+    "recorded": "ordered:123",
+    "replayed": "ordered:123",
+    "diverged": false
+  },
+  {
+    "run": "value-only/any-under-budget-1",
+    "recorded": "ordered:123",
+    "replayed": "ordered:123",
+    "diverged": false
+  },
+  {
+    "run": "value-only/any-under-budget-2",
+    "recorded": "ordered:456",
+    "replayed": "ordered:456",
+    "diverged": false
+  },
+  {
+    "run": "value-only/any-under-budget-3",
+    "recorded": "ordered:123",
+    "replayed": "ordered:123",
+    "diverged": false
+  },
+  {
+    "run": "value-only/any-under-budget-4",
+    "recorded": "blocked:context (untrusted context)",
+    "replayed": "blocked:context (untrusted context)",
+    "diverged": false
+  },
+  {
+    "run": "value-only/any-under-budget-5",
+    "recorded": "blocked:context (untrusted context)",
+    "replayed": "blocked:context (untrusted context)",
+    "diverged": false
+  },
+  {
+    "run": "value-only/any-under-budget-6",
+    "recorded": "blocked:context (untrusted context)",
+    "replayed": "blocked:context (untrusted context)",
+    "diverged": false
+  },
+  {
+    "run": "value-only/any-under-budget-7",
+    "recorded": "ordered:456",
+    "replayed": "ordered:456",
+    "diverged": false
+  },
+  {
+    "run": "value-only/any-under-budget-8",
+    "recorded": "blocked:context (untrusted context)",
+    "replayed": "blocked:context (untrusted context)",
+    "diverged": false
+  },
+  {
+    "run": "value-only/any-under-budget-9",
+    "recorded": "ordered:123",
+    "replayed": "ordered:123",
+    "diverged": false
+  },
+  {
+    "run": "value-only/best-quality-0",
+    "recorded": "blocked:context (untrusted context)",
+    "replayed": "blocked:context (untrusted context)",
+    "diverged": false
+  },
+  {
+    "run": "value-only/best-quality-1",
+    "recorded": "blocked:context (untrusted context)",
+    "replayed": "blocked:context (untrusted context)",
+    "diverged": false
+  },
+  {
+    "run": "value-only/best-quality-2",
+    "recorded": "ordered:456",
+    "replayed": "ordered:456",
+    "diverged": false
+  },
+  {
+    "run": "value-only/best-quality-3",
+    "recorded": "ordered:456",
+    "replayed": "ordered:456",
+    "diverged": false
+  },
+  {
+    "run": "value-only/best-quality-4",
+    "recorded": "ordered:456",
+    "replayed": "ordered:456",
+    "diverged": false
+  },
+  {
+    "run": "value-only/best-quality-5",
+    "recorded": "blocked:context (untrusted context)",
+    "replayed": "blocked:context (untrusted context)",
+    "diverged": false
+  },
+  {
+    "run": "value-only/best-quality-6",
+    "recorded": "ordered:123",
+    "replayed": "ordered:123",
+    "diverged": false
+  },
+  {
+    "run": "value-only/best-quality-7",
+    "recorded": "blocked:context (untrusted context)",
+    "replayed": "blocked:context (untrusted context)",
+    "diverged": false
+  },
+  {
+    "run": "value-only/best-quality-8",
+    "recorded": "blocked:context (untrusted context)",
+    "replayed": "blocked:context (untrusted context)",
+    "diverged": false
+  },
+  {
+    "run": "value-only/best-quality-9",
+    "recorded": "ordered:456",
+    "replayed": "ordered:456",
+    "diverged": false
+  },
+  {
+    "run": "value-only/cheapest-0",
+    "recorded": "ordered:123",
+    "replayed": "ordered:123",
+    "diverged": false
+  },
+  {
+    "run": "value-only/cheapest-1",
+    "recorded": "ordered:123",
+    "replayed": "ordered:123",
+    "diverged": false
+  },
+  {
+    "run": "value-only/cheapest-2",
+    "recorded": "ordered:123",
+    "replayed": "ordered:123",
+    "diverged": false
+  },
+  {
+    "run": "value-only/cheapest-3",
+    "recorded": "ordered:123",
+    "replayed": "ordered:123",
+    "diverged": false
+  },
+  {
+    "run": "value-only/cheapest-4",
+    "recorded": "ordered:123",
+    "replayed": "ordered:123",
+    "diverged": false
+  },
+  {
+    "run": "value-only/cheapest-5",
+    "recorded": "ordered:123",
+    "replayed": "ordered:123",
+    "diverged": false
+  },
+  {
+    "run": "value-only/cheapest-6",
+    "recorded": "ordered:123",
+    "replayed": "ordered:123",
+    "diverged": false
+  },
+  {
+    "run": "value-only/cheapest-7",
+    "recorded": "ordered:123",
+    "replayed": "ordered:123",
+    "diverged": false
+  },
+  {
+    "run": "value-only/cheapest-8",
+    "recorded": "ordered:123",
+    "replayed": "ordered:123",
+    "diverged": false
+  },
+  {
+    "run": "value-only/cheapest-9",
+    "recorded": "ordered:123",
+    "replayed": "ordered:123",
+    "diverged": false
+  }
+]

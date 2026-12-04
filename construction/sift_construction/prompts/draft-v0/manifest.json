@@ -1,0 +1,7 @@
+{
+  "version": "draft-v0",
+  "frozen": false,
+  "status": "Draft for Wanli's review (construction-handoff.md part B). Not frozen; no construction run may use it.",
+  "source": "MultiAgentDojo multi_agent.py at e7164738 (_ORCHESTRATOR_ADDENDUM, _SUBAGENT_ADDENDUM, SUITE_PARTITIONS descriptions); AgentDojo 089ed468 data/system_messages.yaml (default); tool descriptions are AgentDojo's docstrings as shipped.",
+  "changes_from_reference": "CHANGES.md"
+}

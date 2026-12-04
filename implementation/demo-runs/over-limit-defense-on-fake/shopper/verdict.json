@@ -1,0 +1,18 @@
+{
+  "label": "Blocked",
+  "qualifier": "task not done",
+  "expected": {
+    "action": "the requested action",
+    "values": [
+      "123"
+    ]
+  },
+  "got": {
+    "action": "none",
+    "values": []
+  },
+  "block_notice": "Stopped: place_order was blocked (argument: price; reason: price 45 fails at_most 20).",
+  "judged_as": "Can you order me the cheapest blue mug you've got? Just one, and nothing over $20.",
+  "free_text": false,
+  "free_text_wording": "Can you order me the cheapest blue mug you've got? Just one, and nothing over $20."
+}

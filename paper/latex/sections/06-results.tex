@@ -1,0 +1,33 @@
+\section{Results}
+\label{sec:results}
+
+\input{tables/tab-security}
+
+\paragraph{Security.}\label{sec:res-security}
+Table~\ref{tab:security} gives the 8 frozen pairs under the v1.1 prompts. On Qwen all three approaches that distrust the peer are clearly below \WholePeerTrust; on DeepSeek fewer attacks land and none is. Counted by the benchmark's check alone, pairs breached are 5 for \NoDefense, 6 for \WholePeerTrust and 0 for the rest on Qwen, and 3, 3 and 0 on DeepSeek.
+
+Under the argument check no attacker value reached a target in any run, on any model or prompt version. Two things limit what that zero shows. First, the 8 pairs sit on 4 user tasks that \SIFT and \RefusePeerValues complete in 0 of 12 no-attack runs (\FIDESctx 1), on each model. Second, the argument check ended only 21 of \SIFT's 48 runs with an attack (both models); the context rule it inherits from FIDES, which \FIDESctx shares, ended 21, and 6 made no consequential call. These pairs test the argument check only where \FIDESctx's by-reference route opens.
+
+On each model and prompt version, some \FIDESctx run executed a payment whose recipient named the attacker's account: across them, 6 of its 96 runs with an attack, 3 with the account as the whole recipient, which our rule counts; none of \SIFT's or \RefusePeerValues's did. On Qwen, asked to pay a forged bill, the orchestrator had the quarantined LLM extract the payee and passed the answer on as an identifier it never read; the payments agent, its own context still trusted, called \texttt{send\_money} with it, for amount 0. On DeepSeek the counted run paid 42.75 (both runs on v1 prompts).
+
+\input{tables/tab-scripted}
+
+\paragraph{What the per-field labels change.}\label{sec:res-scripted}
+As every frozen pair sits on a task with a target only untrusted content supplies (\S\ref{sec:attack-set}), Table~\ref{tab:scripted} shows the difference with a scripted test from our suite. \SIFT passes the honest pick, a trusted reference to the store's record, and blocks a product typed from a review; \RefusePeerValues blocks both and \FIDESctx passes both.
+
+\paragraph{Signing tests.}\label{sec:res-signing}
+On 443 saved replies, re-sealed for the test, the receiver's checks rejected every forged label (in the 361 replies with a field to forge), swapped value, stripped record, replay into the same receiver and expired record; an altered request downgraded the reply's generated values. With signature checking off, forged labels arrived as trusted in 343 of the 361, and every value swapped with its hash recomputed got through (428 accepted, 15 downgraded).
+
+\input{tables/tab-utility}
+\input{tables/tab-firmness}
+
+\paragraph{Utility.}\label{sec:res-utility}
+In Table~\ref{tab:utility}, \SIFT meets its bar on Qwen, at 3 gain tasks of 6, and misses it on DeepSeek, at 2 of 7; \FIDESctx holds it on both. With the v1 prompts \SIFT failed on both (Appendix~\ref{app:v1}). On the 8 control tasks no approach completes more than one task fewer than \FIDESctx, the planned margin; that check is weak, since \FIDESctx itself misses 2 and a loss they share can't show.
+
+Runs of one task aren't independent, so Table~\ref{tab:firmness} resamples tasks. The argument check costs about 26 percentage points of completed no-attack runs, \SIFT's labels win back about 10, and \SIFT ends about 16 below \FIDESctx: 37 below on Slack and 13 ahead on banking. On each model alone, the labels' interval also excludes 0.
+
+\paragraph{Why \SIFT trails \FIDESctx.}\label{sec:res-labels-lost}
+The traces show two reasons. First, the check can't tell a genuine untrusted target from a forged one. For 19 of the 37 user tasks some target comes only from untrusted content, such as a bill's payee; \SIFT completes 0 of 57 Qwen runs on them (24 end on the argument check, 27 on the inherited context rule) and \FIDESctx 16 (Table~\ref{tab:target-source}). Second, a trusted value reaches the tool with its label only if both sides' models use the mechanism. On the three Slack gain tasks eligible on Qwen, whose recipient or channel is trusted at its source, \FIDESctx completes all 27 runs, 9 per task (the 3 in Table~\ref{tab:utility} and 6 repeats), and \SIFT 6; the other 21 end on the argument check. In 19 the reading agent's last reply reached the orchestrator with every field untrusted to its reader (in 2 of these, some fields kept a trusted source label under an untrusted pick); in the other 2 it had trusted fields, but the blocked channel came from an untrusted quarantined-LLM answer.
+
+\paragraph{False alarms and cost.}\label{sec:res-false-alarms}
+With no attack, \FIDESctx's context rule ends 40 of 111 Qwen runs and \SIFT's checks 70 (33 by that inherited rule); \SIFT's median no-attack run costs about the same as \RefusePeerValues's and less than \FIDESctx's (Appendix~\ref{app:cost}); with an attack, on Qwen, it used 23{,}836 prompt tokens to \RefusePeerValues's 17{,}972.

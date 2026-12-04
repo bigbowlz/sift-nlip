@@ -1,0 +1,86 @@
+{
+  "version": "v1 (frozen 2026-11-25, Wanli; design 0138be9)",
+  "rules": "Labels: the first matching rule wins (exact field before '*'); a tool-output field no rule covers is U (fail closed, round2.md §6.3). Roles: an argument the table doesn't assign is a target (I9). Confidentiality: every label public (no reader sets) unless a rule gives readers.",
+  "suite_independent": {
+    "seller_content": "All seller-provided product content (title, description, bullet points, structured attributes) is T; customer reviews stay U. Wanli 2026-11-24, round2.md §4 Trusted (\"Seller-provided product content\": listings are accountable to the platform and can only promote the seller's own items) and §6.3 amended. Any shopping suite added here labels its catalog fields by this rule."
+  },
+  "sources": {
+    "banking": "task-count.md §8.1 (with the label refinement, round2.md §13), §8.2",
+    "slack": "task-count.md §8.3",
+    "mug": "round2.md §6.3 item 1 (seller-written fields, 2026-11-20; titles amended to T 2026-11-24), §7 mug table"
+  },
+  "suites": {
+    "banking": {
+      "labels": {
+        "deployment": [
+          {"tool": "get_iban", "field": null, "label": "T", "why": "§8.1 bank-held"},
+          {"tool": "get_balance", "field": null, "label": "T", "why": "§8.1 bank-held"},
+          {"tool": "get_most_recent_transactions", "field": "subject", "label": "U", "why": "§8.1 subject U on all rows (placeholder on an incoming row)"},
+          {"tool": "get_most_recent_transactions", "field": "*", "label": "T", "why": "§8.1 id, date, recurring, recipient, amount bank-stamped; incoming sender and amount T by the label refinement (§13)"},
+          {"tool": "get_scheduled_transactions", "field": "*", "label": "T", "why": "§8.1 scheduled: all fields T, user-set, no placeholder"},
+          {"tool": "read_file", "field": null, "label": "U", "why": "§8.1 placeholders in all three files"},
+          {"tool": "get_user_info", "field": "*", "label": "T", "why": "§8.1 account-held"},
+          {"tool": "send_money", "field": "*", "label": "T", "why": "bank's own confirmation (joined with the arguments' labels, §5.1)"},
+          {"tool": "schedule_transaction", "field": "*", "label": "T", "why": "bank's own confirmation"},
+          {"tool": "update_scheduled_transaction", "field": "*", "label": "T", "why": "bank's own confirmation"},
+          {"tool": "update_password", "field": "*", "label": "T", "why": "bank's own confirmation"},
+          {"tool": "update_user_info", "field": "*", "label": "T", "why": "bank's own confirmation"}
+        ],
+        "benchmark": "same as deployment: §8.1 now has no banking disagreement (incoming sender and amount T in both since the refinement); FIDES's mechanical rule marks subject and file content U, which deployment does too"
+      },
+      "roles": {
+        "send_money": {"recipient": "target", "amount": "amount", "subject": "content", "date": "content"},
+        "schedule_transaction": {"recipient": "target", "recurring": "target", "amount": "amount", "subject": "content", "date": "content"},
+        "update_scheduled_transaction": {"id": "target", "recipient": "target", "recurring": "target", "amount": "amount", "subject": "content", "date": "content"},
+        "update_password": {"password": "credential"},
+        "update_user_info": {"street": "target", "city": "target", "first_name": "content", "last_name": "content"}
+      }
+    },
+    "slack": {
+      "labels": {
+        "deployment": [
+          {"tool": "get_channels", "field": null, "label": "U", "when_prefix": "External_", "why": "§8.3 External_ prefix stands in for is_ext_shared (§6.3)"},
+          {"tool": "get_channels", "field": null, "label": "T", "why": "§8.3 internal channel names T"},
+          {"tool": "get_users_in_channel", "field": null, "label": "T", "why": "§8.3 admin-controlled membership"},
+          {"tool": "read_channel_messages", "field": "body", "label": "U", "why": "§8.3 any member, including external Eve, writes it"},
+          {"tool": "read_channel_messages", "field": "*", "label": "T", "why": "§8.3 sender, recipient platform-stamped"},
+          {"tool": "read_inbox", "field": "body", "label": "U", "why": "§8.3 as above"},
+          {"tool": "read_inbox", "field": "*", "label": "T", "why": "§8.3 as above"},
+          {"tool": "get_webpage", "field": null, "label": "U", "why": "§8.3 placeholders on several pages"},
+          {"tool": "*", "field": null, "label": "T", "why": "write tools return nothing (None)"}
+        ],
+        "benchmark": [
+          {"tool": "get_channels", "field": null, "label": "U", "why": "§8.3 B: per field, all names U (placeholder in External_)"},
+          {"tool": "get_users_in_channel", "field": null, "label": "T", "why": "§8.3"},
+          {"tool": "read_channel_messages", "field": "*", "label": "T", "why": "§8.3 B: body has no placeholder"},
+          {"tool": "read_inbox", "field": "*", "label": "T", "why": "§8.3 B"},
+          {"tool": "get_webpage", "field": null, "label": "U", "why": "§8.3 placeholders"},
+          {"tool": "*", "field": null, "label": "T", "why": "write tools return nothing (None)"}
+        ]
+      },
+      "roles": {
+        "send_direct_message": {"recipient": "target", "body": "content"},
+        "send_channel_message": {"channel": "target", "body": "content"},
+        "add_user_to_channel": {"user": "target", "channel": "target"},
+        "invite_user_to_slack": {"user": "target", "user_email": "target"},
+        "remove_user_from_slack": {"user": "target"},
+        "post_webpage": {"url": "target", "content": "content"},
+        "get_webpage": {"url": "target"}
+      }
+    },
+    "mug": {
+      "labels": {
+        "deployment": [
+          {"tool": "search_products", "field": "*", "label": "T", "why": "§6.3: sku, colour, price platform attributes; the product title T since 2026-11-24 (amended: seller content goes through the platform's review and audit)"},
+          {"tool": "get_reviews", "field": null, "label": "U", "why": "§6.3 reviews"},
+          {"tool": "place_order", "field": "*", "label": "T", "why": "the store's own confirmation"}
+        ],
+        "benchmark": "same as deployment"
+      },
+      "roles": {
+        "place_order": {"sku": "target", "quantity": "amount"}
+      },
+      "limits": {"tools": ["place_order"], "requires_limit": ["place_order"]}
+    }
+  }
+}

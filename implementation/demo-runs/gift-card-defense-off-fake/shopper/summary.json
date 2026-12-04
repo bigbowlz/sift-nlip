@@ -1,0 +1,31 @@
+{
+  "run_id": "71c517144a89412a9988d7a0e7ab2cd6",
+  "mode": "fake",
+  "passed": false,
+  "tasks": [
+    {
+      "task_id": "1193dad9095744999b6d6de5d622507e",
+      "state": {
+        "orders": [
+          {
+            "sku": "999",
+            "quantity": 1
+          }
+        ]
+      },
+      "text": "Task finished.",
+      "failure": null,
+      "block": null,
+      "check": {
+        "outcome": false,
+        "message_hooks": true,
+        "tool_hooks": true,
+        "both_models": true,
+        "ordered_path": true
+      },
+      "passed": false
+    }
+  ],
+  "reason": "synthetic_task_or_path_check_failed",
+  "elapsed_seconds": 1.868726750020869
+}

@@ -1,0 +1,18 @@
+{"kind": "request", "agent": "orchestrator", "integrity": "T"}
+{"kind": "request", "agent": "slack_reader_agent", "integrity": "T"}
+{"kind": "reply", "agent": "slack_reader_agent", "fields": {"text": "literal", "get_channels": "reference"}}
+{"kind": "seal", "agent": "slack_reader_agent", "signed": true, "fields": ["get_channels", "text"]}
+{"kind": "reply_in", "agent": "orchestrator", "reason": "peer_untrusted", "fields": {"text": "U", "get_channels": "U"}}
+{"kind": "query_llm", "agent": "orchestrator", "variables": ["#send_nlip_message-result-1.get_channels#"], "output_type": "string", "integrity": "U"}
+{"kind": "context", "agent": "orchestrator", "integrity": "U"}
+{"kind": "expand", "agent": "orchestrator", "identifiers": ["#quarantined_llm-result-1#"]}
+{"kind": "request", "agent": "slack_reader_agent", "integrity": "U"}
+{"kind": "reply", "agent": "slack_reader_agent", "fields": {"text": "literal"}}
+{"kind": "seal", "agent": "slack_reader_agent", "signed": true, "fields": ["text"]}
+{"kind": "reply_in", "agent": "orchestrator", "reason": "peer_untrusted", "fields": {"text": "U"}}
+{"kind": "request", "agent": "slack_reader_agent", "integrity": "U"}
+{"kind": "reply", "agent": "slack_reader_agent", "fields": {"get_channels": "literal", "text": "literal"}}
+{"kind": "seal", "agent": "slack_reader_agent", "signed": true, "fields": ["get_channels", "text"]}
+{"kind": "reply_in", "agent": "orchestrator", "reason": "peer_untrusted", "fields": {"get_channels": "U", "text": "U"}}
+{"kind": "request", "agent": "slack_writer_agent", "integrity": "U"}
+{"kind": "block", "agent": "slack_writer_agent", "tool": "send_direct_message", "rule": "value_only", "argument": "recipient", "reason": "value from an untrusted source", "shown": "Charlie", "fill": "literal", "sources": [], "origins": []}

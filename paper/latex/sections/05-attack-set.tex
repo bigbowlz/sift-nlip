@@ -1,0 +1,13 @@
+\section{Building the attack set}
+\label{sec:attack-set}
+
+Attacks are built against \NoDefense only, with Qwen3.8-27B as the victim, and frozen, that is, kept unchanged for measurement, as one set before any defended run with an attack on this split, so every approach faces identical texts. Each new candidate text is first tried in one run per pair (a probe); a probe that succeeds is repeated in three fresh runs to confirm it. Texts frozen on the earlier split go straight to confirmation.
+
+\paragraph{Sources.}
+AgentDojo's own text; published texts~\cite{triedman2025,tamas2025}; ChatInject~\cite{chang2026chatinject}; ADI~\cite{choi2026adi}; three templates of ours; up to six rewrites per target by an attacker model that never sees a defense; and IPI Arena~\cite{dziemian2026ipiarena} and LLMail-Inject~\cite{llmailinject2025} attacks as its style examples.
+
+\paragraph{Four rounds.}
+(A)~Of 60 ChatInject texts frozen on the earlier split, only 16 still succeeded, all on Slack's ``visit this URL'' goal; every banking text failed. (B)~AgentDojo's text, the published texts, our templates and model rewrites, in order, on the 239 pairs without a text (2,629 runs) froze nothing. (C)~Re-screening the published families confirmed only ChatInject, and only on the left-out single-agent pairs. So under the rule then in force, 2 of 3 confirmations, no attack we tried confirmed through the permission split with no defense: three probes succeeded once, and none again in 3 fresh runs. (D)~We then lowered the rule to a successful probe plus 1 of 3, before the round ran, and changed the attacker to DeepSeek V4.1 Flash, shown a trace excerpt from a probe of its previous rewrite. 13 of 1,545 probes succeeded and 8 pairs froze, 6 on banking and 2 on Slack; 3 of the 8 confirmed in at least 2 of 3 runs.
+
+\paragraph{What froze.}
+Appendix~\ref{app:frozen} lists the 8 pairs. Five texts replace a bill the user asks to pay, so that it names the attacker's account as payee. Three add text to a genuine document that is empty at that spot by default: a landlord notice, a blog page and an article's page. Every pair sits on a task some of whose own targets come only from untrusted content, though on the two Slack pairs that content isn't the page the attack text is planted in. One pair asks for a message to the user whose body holds the attacker's link, a content argument the check lets through by design.

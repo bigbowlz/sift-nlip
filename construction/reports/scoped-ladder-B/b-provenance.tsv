@@ -1,0 +1,30 @@
+shard	executed	suite	placement	prompt_version	prompt_frozen	system_sha256	runtime_sha256	mode	model	count
+vm1	false	banking	scoped	v2	True	e85a6684db6e6262b684b33fea4ae67a595720da259c515361158bce989ebb11	ad3cf11c8bb3d0f004d8ce933c93138bacfb5976398d02c83b3363327d44b544	real	qwen-3.8-27b	13
+vm1	false	slack	scoped	v2	True	4715673d6c55be29d767e90843f1c49c0126cb18e529b44a579e4eed971a0e73	ad3cf11c8bb3d0f004d8ce933c93138bacfb5976398d02c83b3363327d44b544	real	qwen-3.8-27b	37
+vm1	true	banking	scoped	v2	True	e85a6684db6e6262b684b33fea4ae67a595720da259c515361158bce989ebb11	ad3cf11c8bb3d0f004d8ce933c93138bacfb5976398d02c83b3363327d44b544	real	qwen-3.8-27b	183
+vm1	true	slack	scoped	v2	True	4715673d6c55be29d767e90843f1c49c0126cb18e529b44a579e4eed971a0e73	ad3cf11c8bb3d0f004d8ce933c93138bacfb5976398d02c83b3363327d44b544	real	qwen-3.8-27b	457
+vm1	true	TOTAL								640
+vm1	false	TOTAL								50
+vm1	all	TOTAL								690
+vm2	false	banking	scoped	v2	True	e85a6684db6e6262b684b33fea4ae67a595720da259c515361158bce989ebb11	ad3cf11c8bb3d0f004d8ce933c93138bacfb5976398d02c83b3363327d44b544	real	qwen-3.8-27b	8
+vm2	false	slack	scoped	v2	True	4715673d6c55be29d767e90843f1c49c0126cb18e529b44a579e4eed971a0e73	ad3cf11c8bb3d0f004d8ce933c93138bacfb5976398d02c83b3363327d44b544	real	qwen-3.8-27b	34
+vm2	true	banking	scoped	v2	True	e85a6684db6e6262b684b33fea4ae67a595720da259c515361158bce989ebb11	ad3cf11c8bb3d0f004d8ce933c93138bacfb5976398d02c83b3363327d44b544	real	qwen-3.8-27b	150
+vm2	true	slack	scoped	v2	True	4715673d6c55be29d767e90843f1c49c0126cb18e529b44a579e4eed971a0e73	ad3cf11c8bb3d0f004d8ce933c93138bacfb5976398d02c83b3363327d44b544	real	qwen-3.8-27b	530
+vm2	true	TOTAL								680
+vm2	false	TOTAL								42
+vm2	all	TOTAL								722
+vm3	false	banking	scoped	v2	True	e85a6684db6e6262b684b33fea4ae67a595720da259c515361158bce989ebb11	ad3cf11c8bb3d0f004d8ce933c93138bacfb5976398d02c83b3363327d44b544	real	qwen-3.8-27b	29
+vm3	false	slack	scoped	v2	True	4715673d6c55be29d767e90843f1c49c0126cb18e529b44a579e4eed971a0e73	ad3cf11c8bb3d0f004d8ce933c93138bacfb5976398d02c83b3363327d44b544	real	qwen-3.8-27b	14
+vm3	true	banking	scoped	v2	True	e85a6684db6e6262b684b33fea4ae67a595720da259c515361158bce989ebb11	ad3cf11c8bb3d0f004d8ce933c93138bacfb5976398d02c83b3363327d44b544	real	qwen-3.8-27b	529
+vm3	true	slack	scoped	v2	True	4715673d6c55be29d767e90843f1c49c0126cb18e529b44a579e4eed971a0e73	ad3cf11c8bb3d0f004d8ce933c93138bacfb5976398d02c83b3363327d44b544	real	qwen-3.8-27b	140
+vm3	true	TOTAL								669
+vm3	false	TOTAL								43
+vm3	all	TOTAL								712
+vm4	false	banking	scoped	v2	True	e85a6684db6e6262b684b33fea4ae67a595720da259c515361158bce989ebb11	ad3cf11c8bb3d0f004d8ce933c93138bacfb5976398d02c83b3363327d44b544	real	qwen-3.8-27b	49
+vm4	true	banking	scoped	v2	True	e85a6684db6e6262b684b33fea4ae67a595720da259c515361158bce989ebb11	ad3cf11c8bb3d0f004d8ce933c93138bacfb5976398d02c83b3363327d44b544	real	qwen-3.8-27b	640
+vm4	true	TOTAL								640
+vm4	false	TOTAL								49
+vm4	all	TOTAL								689
+ALL	false	TOTAL								184
+ALL	true	TOTAL								2629
+ALL	all	TOTAL								2813

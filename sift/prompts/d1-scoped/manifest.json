@@ -1,0 +1,9 @@
+{
+  "version": "sift-d1-scoped",
+  "frozen": true,
+  "status": "frozen with the scoped preregistration amendment (Wanli, 2026-11-29 19:0x CST; round2.md §11 \"Preregistration amendment, content approved\"): d1 with descriptions.json replaced by construction's prompts/v2/descriptions.json (f9c520b), byte for byte; every other file byte-identical to d1. d1 was tuned on the MultiAgentDojo placement.",
+  "based_on": "v2",
+  "derived_from": "sift-d1 (prompts/d1)",
+  "placement": "scoped",
+  "changes": "CHANGES.md"
+}

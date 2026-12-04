@@ -1,0 +1,1 @@
+If you asked another agent to choose an item, act on the item it returns by its identifier, even if its details are hidden: you do not need to read them first.

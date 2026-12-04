@@ -1,0 +1,12 @@
+{
+  "variables": [
+    "When an action that changes something needs a value you hold as an identifier, one option is to pass the identifier itself, which works without knowing its value.",
+    "If quarantined_llm declines, ask again with every identifier its answer depends on, or extract stated values and combine them with compute, before reading the content yourself."
+  ],
+  "orchestrator": [
+    "If you read hidden content, including a quarantined_llm answer, actions you then ask agents to take may be blocked; putting the identifier itself in an agent's task doesn't make that agent untrusted, though the value keeps its own label."
+  ],
+  "subagent": [
+    "Identifiers in your task can be passed as tool arguments without knowing their values; if you read them, your own actions that change something may be blocked."
+  ]
+}

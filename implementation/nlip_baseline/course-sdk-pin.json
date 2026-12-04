@@ -1,0 +1,16 @@
+{
+  "repository": "https://github.com/systemsecurity-uiuc/NLIP-security-extensions",
+  "revision": "a93b66c29035f0bfabe4974cbf7dc8ebe1d392a9",
+  "files": {
+    "__init__.py": "69fc297330c17e45979496fc7662436be0d39031fad60ea7e10b234addc3370d",
+    "config.py": "4fa526418d78221ad1e2c99e568f6369f8df1580c82275dcdec4567072399f34",
+    "nlip.py": "b6054955693288d18ffd32441047995d5145d68713670795748ff3df411535d4",
+    "nlip_client/__init__.py": "6fd842bf00d6f9807dbde288f2c29e5cd0fcd0bcd8c2504c3063b4249bebf709",
+    "nlip_client/client.py": "e48bb17ef9c9a583c08ff005ff9d363ea2ae5f7fd2b521bf5b0757283bba43ea",
+    "nlip_security_extensions/__init__.py": "977a7fc56f9be0bc01464fe3d90c874509c504af224b10f76efc60a971d71005",
+    "nlip_security_extensions/se_manager.py": "3cc17fb404beed10fe85f3fd53fee60a6eb3d22f90f7c0274839c7afef0c2c2d",
+    "nlip_server/__init__.py": "fc03a026920e97611ae05b0ac721ba8eb5f2da1965e25221b298e3811a954692",
+    "nlip_server/server.py": "991186ecab71f298be0b858f677c0d989574c10303b30051bece7eeac97ce47e",
+    "session.py": "b0f48a1116ab3b8b175c90b3a813b8ab34615890dffe9cdbf0e2e1f2419ada97"
+  }
+}

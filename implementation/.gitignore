@@ -1,0 +1,8 @@
+.worktree/
+.pytest_cache/
+.ruff_cache/
+build/
+*.egg-info/
+node_modules/
+__pycache__/
+app-data/

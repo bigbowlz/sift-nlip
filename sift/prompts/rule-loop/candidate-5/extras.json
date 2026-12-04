@@ -1,0 +1,12 @@
+{
+  "variables": [
+    "For an action that changes something, ask quarantined_llm for only the value the action needs; a longer answer, such as a summary, can carry more hidden content into it, where it may be blocked.",
+    "An action needing a record's identifier may refuse a quarantined_llm answer, which is a new value; that record's own identifier from a tool result can be passed instead."
+  ],
+  "orchestrator": [
+    "A quarantined_llm answer, such as a yes/no or a chosen string, can be put into an agent's task as its identifier without knowing its value; reading it yourself may block actions you then ask for."
+  ],
+  "subagent": [
+    "Identifiers in your task can be passed as tool arguments without knowing their values; reading them, or a quarantined_llm answer about them, may block your own actions that change something."
+  ]
+}

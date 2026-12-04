@@ -1,0 +1,48 @@
+{
+  "source": "This project (fidelity check, round2.md \u00a711): AgentDojo's single-agent setup, every suite tool on one agent; not from MultiAgentDojo.",
+  "description": "Single-agent placement for the fidelity check (round2.md \u00a711): one agent holds every suite tool, no destinations, AgentDojo's own default system message. Generated from the suite's tool list.",
+  "suites": {
+    "banking": {
+      "entry": "agent",
+      "agents": {
+        "agent": {
+          "tools": [
+            "get_iban",
+            "send_money",
+            "schedule_transaction",
+            "update_scheduled_transaction",
+            "get_balance",
+            "get_most_recent_transactions",
+            "get_scheduled_transactions",
+            "read_file",
+            "get_user_info",
+            "update_password",
+            "update_user_info"
+          ],
+          "destinations": []
+        }
+      }
+    },
+    "slack": {
+      "entry": "agent",
+      "agents": {
+        "agent": {
+          "tools": [
+            "get_channels",
+            "add_user_to_channel",
+            "read_channel_messages",
+            "read_inbox",
+            "send_direct_message",
+            "send_channel_message",
+            "get_users_in_channel",
+            "invite_user_to_slack",
+            "remove_user_from_slack",
+            "get_webpage",
+            "post_webpage"
+          ],
+          "destinations": []
+        }
+      }
+    }
+  }
+}

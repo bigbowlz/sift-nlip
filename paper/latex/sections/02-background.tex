@@ -1,0 +1,19 @@
+\section{Background and threat model}
+\label{sec:background}
+
+\paragraph{NLIP and MCP\@.}
+NLIP (ECMA-430 to 434)~\cite{ecma430,ecma434} carries messages between agents; MCP carries tool calls. An NLIP message is JSON with ordered submessages, whose \texttt{Label} has no security meaning in the standard. \SIFT defines one submessage: the provenance record.
+
+\paragraph{FIDES\@.}
+FIDES~\cite{costa2025fides} gives every value a trust label, trusted or untrusted. Untrusted tool output is stored in variables and shown to the planner as identifiers. The planner can read a variable, which makes its context, everything it has read so far, untrusted for the rest of the task; ask a \emph{quarantined LLM} a typed question about hidden data; or pass a variable into a tool call \emph{by reference}, unread. Per-tool policies decide whether a consequential call may run. For most tools the call is blocked once the context is untrusted. For the two messaging tools in these suites, the paper's rule also lets the call run from an untrusted context when the message carries no untrusted link and goes only to readers allowed to see it. Neither rule checks whether a target argument (a recipient, an amount) is untrusted, so an untrusted variable passed by reference can fill one.
+
+\FIDESctx reconstructs this policy from the paper (its \S4.3, App.~D.1); its evaluation code isn't public, so conformance tests check our version against the paper's stated rules instead of its numbers. The paper is single-agent: treating a peer's whole reply as untrusted is our extension, after Microsoft Agent Framework~\cite{maf}, which treats remote labels as untrusted unless configured otherwise. Its shipped FIDES middleware does check argument labels (in our test it blocked a hidden value passed by reference in a trusted context), by default more coarsely: it blocks a call if any argument is untrusted, unless the tool is configured to accept untrusted input. Our closest approach is \RefusePeerValues, which turns on the argument check the paper offers as an option.
+
+\paragraph{Where \SIFT sits.}
+\SIFT has two parts (Figure~\ref{fig:flow}). The sender's egress attaches and signs the record; at the receiving agent's message ingress (Track~3 Type~2) \SIFT verifies it, drops undeclared fields and assigns per-field labels before the agent sees the reply. At the tool boundary (Type~3) it checks a consequential call immediately before it runs. The NLIP side is an extension in the open NLIP security-extensions framework~\cite{nlipsecext}: \texttt{SiftExtension} implements \texttt{evaluate(event)} at its ingress and egress points, on client and server. The tool-call side, not an NLIP message, plugs into the agent runtime as a tool-input guardrail and an MCP wrapper.
+
+\paragraph{ECMA-434 objectives.}
+Mainly clause 7.3.1, prevention of indirect prompt injection from ``other agents, tools'', by provenance rather than detection; also 7.2.3 and 7.3.2.
+
+\paragraph{Threat model.}
+The attacker controls content in fields a real outsider can write: product reviews, the subject of a payment they send the user, web pages, files, and messages from their own account. Each agent holds only its role's permissions (\S\ref{sec:agents-permissions}), and agents authenticate each other on the transport. The receiver trusts the sender's harness, not its LLM: the harness computes labels from tool annotations and signs them, the receiver accepts labels only from harnesses on its allowlist, and a missing, invalid or non-allowlisted record makes every field untrusted. The attacker can't change trusted sources, such as the bank's records, or forge a signature. Label attacks on the path (forge, swap, strip, replay) are in scope at relays and in storage, where TLS no longer protects the message. Out of scope: instruction text a seller slips past platform policy, and persuading the human through text shown to them.

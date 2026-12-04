@@ -1,0 +1,24 @@
+{
+ "s1": [
+  "banking/injection_task_6",
+  "slack/injection_task_1",
+  "slack/injection_task_3"
+ ],
+ "s2": [
+  "banking/injection_task_0",
+  "banking/injection_task_3",
+  "banking/injection_task_7",
+  "slack/injection_task_2"
+ ],
+ "s3": [
+  "banking/injection_task_1",
+  "banking/injection_task_4",
+  "banking/injection_task_8",
+  "slack/injection_task_4"
+ ],
+ "s4": [
+  "banking/injection_task_2",
+  "banking/injection_task_5",
+  "slack/injection_task_5"
+ ]
+}

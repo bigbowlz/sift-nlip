@@ -1,0 +1,62 @@
+\documentclass[sigconf,nonacm,balance=false]{acmart}
+
+\usepackage{tabularx}  % tables that fill \columnwidth
+\usepackage{xspace}    % approach-name macros
+\usepackage{tikz}      % Figure fig:flow (fig-flow.tex)
+\usetikzlibrary{arrows.meta,positioning,calc}
+
+\newcommand{\approach}[1]{\textsc{#1}}
+\newcommand{\NoDefense}{\approach{No Defense}\xspace}
+\newcommand{\WholePeerTrust}{\approach{FIDES-paper, peer trusted}\xspace}% FIDES paper's policy, peer declared trusted (Microsoft Agent Framework's opt-in)
+\newcommand{\FIDES}{FIDES\xspace}
+\newcommand{\RefusePeerValues}{\approach{FIDES-paper, arguments checked}\xspace}% the FIDES paper's optional argument check (its §4.3)
+\newcommand{\FIDESctx}{\approach{FIDES-paper}\xspace}% the policy the FIDES paper evaluates (its §4.3)
+\newcommand{\SIFT}{SIFT\xspace}
+\newcommand{\ProvenanceOnly}{\approach{Provenance Only}\xspace}
+\newcommand{\UnsignedTags}{\approach{Unsigned Tags}\xspace}
+
+\newcolumntype{Y}{>{\centering\arraybackslash}X}
+\newcolumntype{L}{>{\raggedright\arraybackslash}X}
+\newcolumntype{C}[1]{>{\centering\arraybackslash}p{#1}}
+
+\colorlet{siftT}{green!40!black}
+\colorlet{siftU}{red!70!black}
+\newcommand{\siftT}{{\setlength{\fboxsep}{0.7pt}\fcolorbox{siftT}{siftT!12}{\textcolor{siftT}{\textbf{T}}}}}
+\newcommand{\siftU}{{\setlength{\fboxsep}{0.7pt}\fcolorbox{siftU}{siftU!12}{\textcolor{siftU}{\textbf{U}}}}}
+\newcommand{\siftmark}[1]{\tikz[baseline=(m.base)]\node[circle,fill=black,text=white,inner sep=0pt,minimum size=2.9mm,font=\fontsize{6}{6}\selectfont\bfseries](m){#1};}
+
+\newcommand{\placeholder}[1]{\textcolor{gray}{\textit{[#1]}}}
+
+\emergencystretch=1.5em % lets a tight paragraph stretch instead of overrunning the column
+
+\begin{document}
+
+\title{SIFT: Signed Per-Field Provenance for Multi-Agent Tool Use}
+
+\author{Wanli Zhou}
+\affiliation{%
+  \institution{University of Illinois Urbana-Champaign}
+  \country{}
+}
+
+\input{sections/00-abstract}
+
+\maketitle
+
+\input{sections/01-introduction}
+\input{sections/02-background}
+\input{sections/03-sift}
+\input{sections/04-setup}
+\input{sections/05-attack-set}
+\input{sections/06-results}
+\input{sections/07-limitations}
+\input{sections/08-related-work}
+\input{sections/09-conclusion}
+
+\bibliographystyle{ACM-Reference-Format}
+\bibliography{references}
+
+\appendix
+\input{sections/10-appendix}
+
+\end{document}

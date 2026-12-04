@@ -1,0 +1,1 @@
+The system checks the user's stated limits, recorded with set_limits, when you order, so you don't need to read hidden values to verify them.

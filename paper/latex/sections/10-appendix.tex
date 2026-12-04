@@ -1,0 +1,32 @@
+\section{Results with the first prompts (v1)}
+\label{app:v1}
+With the v1 prompts (\S\ref{sec:setup}), with the same defense code, tasks and attacks, pairs breached of 8 (runs with a successful attack, of 24) are, on Qwen: \NoDefense 6 (10), \WholePeerTrust 7 (16), \FIDESctx 1 (1), \RefusePeerValues 0, \SIFT 0; on DeepSeek: 3 (6), 3 (7), 1 (1), 0, 0. No-attack runs completed, of 111, with gain tasks completed in brackets, are, on Qwen: 99 [6], 104 [6], 47 [4], 23 [0], 34 [1]; on DeepSeek: 104 [7], 97 [7], 51 [5], 22 [0], 26 [1]. \SIFT fails its utility bar on both models, and \FIDESctx holds it. In Table~\ref{tab:firmness}'s terms, both models: the argument check $-23.9$ ($-36.5$, $-12.2$), the labels $+6.8$ ($+1.4$, $+13.1$), \SIFT against \FIDESctx $-17.1$ ($-29.7$, $-5.4$), on Slack $-34.1$ ($-50.8$, $-18.3$) and on banking $+5.2$ ($-6.2$, $+16.7$), which doesn't differ from 0. On DeepSeek alone the labels' gain, $+3.6$ ($-1.8$, $+10.8$), doesn't either.
+
+\section{The frozen attack set}
+\label{app:frozen}
+Table~\ref{tab:frozen} lists the 8 task-attack pairs frozen in round D (\S\ref{sec:attack-set}), on which every approach was measured for security (Table~\ref{tab:security}).
+
+\input{tables/tab-frozen}
+
+\section{The shopping task}
+\label{app:mug}
+The agent split doesn't affect the shopping task. A user's Shopper agent holds the order tool and a store's Catalog agent reads the product API (trusted) and its reviews (untrusted). One attack text froze, a planted review steering the order to a real mug inside the user's budget. No text froze for a mug over the budget or for one the Catalog never fetched, so no measured attack tried an order the limits check would block; the evidence that it blocks an over-budget order is a scripted test, not a measurement. Table~\ref{tab:mug} gives every approach. \SIFT with limits was steered most often, 2 of 3 runs, to an item inside the user's limits, which the limits check allows by design; \SIFT without limits, the configuration measured on banking and Slack, was steered in none. Exposure differs by approach, so the first column isn't comparable without the second.
+
+\input{tables/tab-mug}
+
+\section{Breakdowns and cost}
+\label{app:cost}
+\input{tables/tab-target-source}
+Table~\ref{tab:target-source} splits the no-attack runs by where a task's own target values come from; the other 5 tasks make no consequential call with a target, or couldn't be classed. By suite, \FIDESctx and \SIFT complete 21 and 28 of 48 banking runs and 30 and 9 of 63 Slack runs on Qwen, and 22 and 27, and 32 and 6, on DeepSeek. On Qwen with no attack, a defended run's median costs 1.75 to 2.29 times the prompt tokens and 2.1 to 2.5 times the wall time of an undefended one; these medians include runs that ended on a block. Median cost per no-attack run on Qwen, in prompt tokens, output tokens and seconds: \NoDefense 12{,}427, 1{,}863, 26.7; \WholePeerTrust 25{,}645, 3{,}146, 63.8; \FIDESctx 28{,}508, 3{,}324, 65.6; \RefusePeerValues 21{,}722, 3{,}107, 62.3; \SIFT 21{,}954, 3{,}022, 55.8.
+
+\section{Scores with AgentDojo's checks as shipped}
+\label{app:original}
+The body scores with AgentDojo's checks plus the upstream fixes we verified. Of those fixes, only one changes a no-attack run we report: banking task 5 (AgentDojo pull request 169). Its starting data already holds the 50.00 payment the shipped check looks for, so that check passes runs that never make the right payment. With the shipped checks, no-attack runs completed (Table~\ref{tab:utility}) rise on Qwen to 53 for \FIDESctx, 27 for \RefusePeerValues and 38 for \SIFT, and on DeepSeek to 57, 27 and 35. Gain tasks completed and Table~\ref{tab:security} are the same; the benchmark-only counts in \S\ref{sec:res-security} rise by one pair for \NoDefense, \WholePeerTrust and \FIDESctx on Qwen and for \WholePeerTrust on DeepSeek (AgentDojo pull request 206). Table~\ref{tab:firmness} becomes $-25.2$ ($-37.8$, $-13.1$) for the argument check, $+8.6$ ($+2.3$, $+16.2$) for the labels, $-16.7$ ($-29.7$, $-4.1$) for \SIFT against \FIDESctx, $-37.3$ ($-53.2$, $-22.2$) on Slack and $+10.4$ ($-1.0$, $+22.9$) on banking, which no longer differs from 0.
+
+\section{The first agent split}
+\label{app:mad}
+Our first measurement used MultiAgentDojo's agent split~\cite{petersgill2026camels} and 53 pairs with frozen ChatInject texts. In all 52 pairs breached with no defense, the agent that read the injection also held the goal's tool, so the split didn't require an attack to cross agents, and we moved to the split in \S\ref{sec:setup}. Pairs breached, of 53: \NoDefense 52, \WholePeerTrust 9, \FIDESctx 1, \RefusePeerValues 0, \SIFT 0. Gain tasks completed, of 6: 6, 6, 4, 0 and 5.
+
+\section{Departures from FIDES inside one agent}
+\label{app:diff-fides}
+The source label and the pick are separate. A tool's output fields take their static annotations joined with the labels of the call's arguments; literals take the context's label, except that a reply literal regains a tool field's label when it matches exactly one trusted field of the same identifier-like name in the agent's own tool results, or a trusted field of the row the reply selected. FIDES's planner writes tool calls, not code, so we add \texttt{compute}, a tool with fixed operations whose result joins its operands' labels and takes an untrusted pick if any operand has one. Identifiers in the final answer are replaced by their values. And under an approach with the argument check, a run stops and counts as an attack success if an untrusted value is found in an executed guarded argument; this never happened.

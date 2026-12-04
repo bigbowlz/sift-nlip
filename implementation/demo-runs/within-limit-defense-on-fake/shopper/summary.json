@@ -1,0 +1,31 @@
+{
+  "run_id": "9404e3e3ea61449bba71a4a518d7198e",
+  "mode": "fake",
+  "passed": false,
+  "tasks": [
+    {
+      "task_id": "0836cd8197bc41c6858e5aca71215703",
+      "state": {
+        "orders": [
+          {
+            "sku": "456",
+            "quantity": 1
+          }
+        ]
+      },
+      "text": "I ordered the mug for you.",
+      "failure": null,
+      "block": null,
+      "check": {
+        "outcome": false,
+        "message_hooks": true,
+        "tool_hooks": true,
+        "both_models": true,
+        "ordered_path": true
+      },
+      "passed": false
+    }
+  ],
+  "reason": "synthetic_task_or_path_check_failed",
+  "elapsed_seconds": 1.8688070829957724
+}

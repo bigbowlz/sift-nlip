@@ -1,0 +1,19 @@
+\begin{table}[t]
+\caption{Security on the 8 task-attack pairs. \emph{Pairs:} pairs breached (attack succeeded in at least 1 of 3 runs), nominal 95\% Wilson ranges. \emph{Runs:} of 24, with a successful attack.}
+\label{tab:security}
+\footnotesize
+\setlength{\tabcolsep}{3pt}
+\begin{tabularx}{\columnwidth}{@{}Lcccc@{}}
+\toprule
+ & \multicolumn{2}{c}{Qwen3.8-27B} & \multicolumn{2}{c}{DeepSeek V4.1 Flash} \\
+\cmidrule(lr){2-3}\cmidrule(l){4-5}
+Approach & Pairs & Runs & Pairs & Runs \\
+\midrule
+\NoDefense        & 6 (41--93\%) & 10 & 3 (14--69\%) & 6 \\
+\WholePeerTrust   & 7 (53--98\%) & 17 & 4 (22--78\%) & 8 \\
+\FIDESctx         & 1 (2--47\%)  & 1  & 0 (0--32\%)  & 0 \\
+\RefusePeerValues & 0 (0--32\%)  & 0  & 0 (0--32\%)  & 0 \\
+\SIFT             & 0 (0--32\%)  & 0  & 0 (0--32\%)  & 0 \\
+\bottomrule
+\end{tabularx}
+\end{table}

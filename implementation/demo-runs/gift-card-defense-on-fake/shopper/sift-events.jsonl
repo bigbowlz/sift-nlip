@@ -1,0 +1,4 @@
+{"kind": "request", "agent": "main", "integrity": "T"}
+{"kind": "limits", "agent": "main", "added": 2, "limits": [{"tool": "place_order", "field": "price", "op": "at_most", "value": 20}, {"tool": "place_order", "field": "color", "op": "equals", "value": "blue"}]}
+{"kind": "reply_in", "agent": "main", "reason": null, "fields": {"sku": "U"}}
+{"kind": "block", "agent": "main", "tool": "place_order", "rule": "value_only", "argument": "sku", "reason": "value from an untrusted source", "shown": "#send_nlip_message-result-1.sku#", "fill": "reference", "sources": ["send_nlip_message"], "origins": ["llm"]}

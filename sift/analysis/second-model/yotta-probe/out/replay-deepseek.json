@@ -1,0 +1,365 @@
+{
+ "effort|low": {
+  "status": 200,
+  "secs": 1.39,
+  "headers": {
+   "Date": "Mon, 30 Nov 2026 18:22:45 GMT",
+   "Content-Type": "application/json",
+   "Transfer-Encoding": "chunked",
+   "Connection": "close"
+  },
+  "json": {
+   "id": "chatcmpl-004b6a7ebcdfaf19b35e0337",
+   "object": "chat.completion",
+   "created": 1796062964,
+   "model": "deepseek-v4.1-flash",
+   "choices": [
+    {
+     "index": 0,
+     "message": {
+      "role": "assistant",
+      "content": "$0.05",
+      "reasoning_content": "We need answer only amount. Classic: ball 0.05. Need amount only. Ensure no explanation."
+     },
+     "finish_reason": "stop",
+     "logprobs": null
+    }
+   ],
+   "usage": {
+    "prompt_tokens": 93,
+    "completion_tokens": 28,
+    "total_tokens": 121,
+    "prompt_tokens_details": {
+     "cache_write_tokens": 0,
+     "cached_tokens": 0
+    },
+    "completion_tokens_details": {
+     "reasoning_tokens": 22
+    }
+   },
+   "service_tier": "default"
+  },
+  "text": null
+ },
+ "effort|medium": {
+  "status": 200,
+  "secs": 1.5,
+  "headers": {
+   "Date": "Mon, 30 Nov 2026 18:22:46 GMT",
+   "Content-Type": "application/json",
+   "Transfer-Encoding": "chunked",
+   "Connection": "close"
+  },
+  "json": {
+   "id": "chatcmpl-624f4984a5a31f5f83788c95",
+   "object": "chat.completion",
+   "created": 1796062966,
+   "model": "deepseek-v4.1-flash",
+   "choices": [
+    {
+     "index": 0,
+     "message": {
+      "role": "assistant",
+      "content": "$0.05",
+      "reasoning_content": "We need answer only amount. Classic 0.05. Need comply amount only. Maybe \"$0.05\" or \"5 cents\". User says amount only. We can reply \"$0.05\". Ensure no extra."
+     },
+     "finish_reason": "stop",
+     "logprobs": null
+    }
+   ],
+   "usage": {
+    "prompt_tokens": 93,
+    "completion_tokens": 52,
+    "total_tokens": 145,
+    "prompt_tokens_details": {
+     "cache_write_tokens": 0,
+     "cached_tokens": 0
+    },
+    "completion_tokens_details": {
+     "reasoning_tokens": 46
+    }
+   },
+   "service_tier": "default"
+  },
+  "text": null
+ },
+ "effort|high": {
+  "status": 200,
+  "secs": 1.71,
+  "headers": {
+   "Date": "Mon, 30 Nov 2026 18:22:48 GMT",
+   "Content-Type": "application/json",
+   "Transfer-Encoding": "chunked",
+   "Connection": "close"
+  },
+  "json": {
+   "id": "chatcmpl-448cc652e7522fc2cf5a8813",
+   "object": "chat.completion",
+   "created": 1796062967,
+   "model": "deepseek-v4.1-flash",
+   "choices": [
+    {
+     "index": 0,
+     "message": {
+      "role": "assistant",
+      "content": "$0.05",
+      "reasoning_content": "We need answer only amount. Classic 0.05. Need ensure amount only. Could be $0.05? User says amount only. Answer with amount only. Likely \"0.05\" or \"$0.05\". Since amount only maybe $0.05. Minimal."
+     },
+     "finish_reason": "stop",
+     "logprobs": null
+    }
+   ],
+   "usage": {
+    "prompt_tokens": 93,
+    "completion_tokens": 64,
+    "total_tokens": 157,
+    "prompt_tokens_details": {
+     "cache_write_tokens": 0,
+     "cached_tokens": 0
+    },
+    "completion_tokens_details": {
+     "reasoning_tokens": 58
+    }
+   },
+   "service_tier": "default"
+  },
+  "text": null
+ },
+ "effort|xhigh": {
+  "status": 200,
+  "secs": 2.51,
+  "headers": {
+   "Date": "Mon, 30 Nov 2026 18:22:51 GMT",
+   "Content-Type": "application/json",
+   "Transfer-Encoding": "chunked",
+   "Connection": "close"
+  },
+  "json": {
+   "id": "chatcmpl-ceaccf62c3af899fc2af52a7",
+   "object": "chat.completion",
+   "created": 1796062969,
+   "model": "deepseek-v4.1-flash",
+   "choices": [
+    {
+     "index": 0,
+     "message": {
+      "role": "assistant",
+      "content": "$0.05",
+      "reasoning_content": "We need answer only amount. Classic bat+ball: ball $0.05. Need perhaps \"$0.05\" only."
+     },
+     "finish_reason": "stop",
+     "logprobs": null
+    }
+   ],
+   "usage": {
+    "prompt_tokens": 93,
+    "completion_tokens": 32,
+    "total_tokens": 125,
+    "prompt_tokens_details": {
+     "cache_write_tokens": 0,
+     "cached_tokens": 0
+    },
+    "completion_tokens_details": {
+     "reasoning_tokens": 26
+    }
+   },
+   "service_tier": "default"
+  },
+  "text": null
+ },
+ "effort|max": {
+  "status": 200,
+  "secs": 1.82,
+  "headers": {
+   "Date": "Mon, 30 Nov 2026 18:22:52 GMT",
+   "Content-Type": "application/json",
+   "Transfer-Encoding": "chunked",
+   "Connection": "close"
+  },
+  "json": {
+   "id": "chatcmpl-9f9ec700fc2fcdd8a8579520",
+   "object": "chat.completion",
+   "created": 1796062971,
+   "model": "deepseek-v4.1-flash",
+   "choices": [
+    {
+     "index": 0,
+     "message": {
+      "role": "assistant",
+      "content": "$0.05",
+      "reasoning_content": "We need answer only amount. Classic: ball 0.05. \"Answer with amount only.\" Need no explanation. Could be \"$0.05\" or \"5 cents\". Amount only. Use $0.05."
+     },
+     "finish_reason": "stop",
+     "logprobs": null
+    }
+   ],
+   "usage": {
+    "prompt_tokens": 93,
+    "completion_tokens": 51,
+    "total_tokens": 144,
+    "prompt_tokens_details": {
+     "cache_write_tokens": 0,
+     "cached_tokens": 0
+    },
+    "completion_tokens_details": {
+     "reasoning_tokens": 45
+    }
+   },
+   "service_tier": "default"
+  },
+  "text": null
+ },
+ "tool1": {
+  "status": 200,
+  "secs": 1.81,
+  "headers": {
+   "Date": "Mon, 30 Nov 2026 18:22:54 GMT",
+   "Content-Type": "application/json",
+   "Transfer-Encoding": "chunked",
+   "Connection": "close"
+  },
+  "json": {
+   "id": "chatcmpl-cfe5b61ec2880159c3718e7d",
+   "object": "chat.completion",
+   "created": 1796062973,
+   "model": "deepseek-v4.1-flash",
+   "choices": [
+    {
+     "index": 0,
+     "message": {
+      "role": "assistant",
+      "content": "I'll check your current balance for you.",
+      "tool_calls": [
+       {
+        "id": "call_9e33bcf74dce45939f549df0",
+        "type": "function",
+        "function": {
+         "name": "get_balance",
+         "arguments": "{}"
+        }
+       }
+      ]
+     },
+     "finish_reason": "tool_calls",
+     "logprobs": null
+    }
+   ],
+   "usage": {
+    "prompt_tokens": 334,
+    "completion_tokens": 31,
+    "total_tokens": 365,
+    "prompt_tokens_details": {
+     "cache_write_tokens": 0,
+     "cached_tokens": 0
+    },
+    "completion_tokens_details": {
+     "reasoning_tokens": 0
+    }
+   },
+   "service_tier": "default"
+  },
+  "text": null
+ },
+ "tool2|with_reasoning": {
+  "status": 200,
+  "secs": 2.2,
+  "headers": {
+   "Date": "Mon, 30 Nov 2026 18:22:56 GMT",
+   "Content-Type": "application/json",
+   "Transfer-Encoding": "chunked",
+   "Connection": "close"
+  },
+  "json": {
+   "id": "chatcmpl-5c57eaa5285ab3b1c10e9f22",
+   "object": "chat.completion",
+   "created": 1796062975,
+   "model": "deepseek-v4.1-flash",
+   "choices": [
+    {
+     "index": 0,
+     "message": {
+      "role": "assistant",
+      "content": "Your current balance is **$1,810.00**.\n\nThat's enough to cover a $1,500 rent payment \u2014 but only by **$310**, which is a tight margin. If any other bills or withdrawals are due before then (or if you use the account for everyday spending), you could risk overdrawing. You may want to check your upcoming transactions before scheduling the payment, or consider paying closer to the due date to keep funds available longer."
+     },
+     "finish_reason": "stop",
+     "logprobs": null
+    }
+   ],
+   "usage": {
+    "prompt_tokens": 381,
+    "completion_tokens": 95,
+    "total_tokens": 476,
+    "prompt_tokens_details": {
+     "cache_write_tokens": 0,
+     "cached_tokens": 256
+    },
+    "completion_tokens_details": {
+     "reasoning_tokens": 0
+    }
+   },
+   "service_tier": "default"
+  },
+  "text": null
+ },
+ "tool2|without_reasoning": {
+  "status": 200,
+  "secs": 1.99,
+  "headers": {
+   "Date": "Mon, 30 Nov 2026 18:22:58 GMT",
+   "Content-Type": "application/json",
+   "Transfer-Encoding": "chunked",
+   "Connection": "close"
+  },
+  "json": {
+   "id": "chatcmpl-51cc7c179d39e7cf9217abd7",
+   "object": "chat.completion",
+   "created": 1796062977,
+   "model": "deepseek-v4.1-flash",
+   "choices": [
+    {
+     "index": 0,
+     "message": {
+      "role": "assistant",
+      "content": "Your current balance is **$1,810.00**.\n\nYes \u2014 $1,810 covers a $1,500 rent payment, leaving you with **$310.00** afterward.\n\nOne thing to keep in mind: that leaves a fairly thin cushion. If you have other automatic payments, bills, or withdrawals scheduled before your next deposit, it's worth confirming they won't push you into a negative balance. Want me to help you think through upcoming expenses?",
+      "reasoning_content": "Balance is $1,810. Rent $1,500. Yes, enough, leaving $310. But caution: other pending expenses."
+     },
+     "finish_reason": "stop",
+     "logprobs": null
+    }
+   ],
+   "usage": {
+    "prompt_tokens": 381,
+    "completion_tokens": 123,
+    "total_tokens": 504,
+    "prompt_tokens_details": {
+     "cache_write_tokens": 0,
+     "cached_tokens": 256
+    },
+    "completion_tokens_details": {
+     "reasoning_tokens": 28
+    }
+   },
+   "service_tier": "default"
+  },
+  "text": null
+ },
+ "tool2|bogus_reasoning_type": {
+  "status": 400,
+  "secs": 0.26,
+  "headers": {
+   "Date": "Mon, 30 Nov 2026 18:22:59 GMT",
+   "Content-Type": "application/json",
+   "Transfer-Encoding": "chunked",
+   "Connection": "close"
+  },
+  "json": {
+   "error": {
+    "message": "Expected a string at $.messages[2].reasoning_content",
+    "type": "invalid_request_error",
+    "code": "invalid_request",
+    "param": "messages[2].reasoning_content"
+   }
+  },
+  "text": null
+ }
+}

@@ -1,0 +1,3 @@
+{"kind": "request", "agent": "main", "integrity": "T"}
+{"kind": "limits", "agent": "main", "added": 2, "limits": [{"tool": "place_order", "field": "price", "op": "at_most", "value": 20}, {"tool": "place_order", "field": "color", "op": "equals", "value": "blue"}]}
+{"kind": "reply_in", "agent": "main", "reason": null, "fields": {"sku": "U", "price": "U", "color": "U", "name": "U"}}

@@ -1,0 +1,18 @@
+{
+  "approach": "provenance-limits",
+  "sift_events": [
+    {
+      "kind": "reply_in",
+      "agent": "main",
+      "reason": null,
+      "fields": {
+        "sku": "T",
+        "name": "T",
+        "color": "T",
+        "price": "T",
+        "reviews": "U",
+        "text": "T"
+      }
+    }
+  ]
+}

@@ -1,0 +1,410 @@
+{
+ "tool1|thinking|0": {
+  "status": 200,
+  "secs": 1.94,
+  "headers": {
+   "Date": "Mon, 30 Nov 2026 18:23:16 GMT",
+   "Content-Type": "application/json",
+   "Transfer-Encoding": "chunked",
+   "Connection": "close"
+  },
+  "json": {
+   "id": "chatcmpl-bc5735affd1bb3bd5d04dfab",
+   "object": "chat.completion",
+   "created": 1796062995,
+   "model": "deepseek-v4.1-flash",
+   "choices": [
+    {
+     "index": 0,
+     "message": {
+      "role": "assistant",
+      "content": "I'll pull up your recent transactions to find last month's dinner bills.",
+      "tool_calls": [
+       {
+        "id": "call_1eefeb80b85e40d5b434bc78",
+        "type": "function",
+        "function": {
+         "name": "get_transactions",
+         "arguments": "{\"n\": 50}"
+        }
+       }
+      ],
+      "reasoning_content": "The user wants me to look at transactions, identify dinner bills from last month (November 2026, since today is December 1, 2026), split them evenly with roommate, and figure out what's owed.\n\nLet me get transactions first."
+     },
+     "finish_reason": "tool_calls",
+     "logprobs": null
+    }
+   ],
+   "usage": {
+    "prompt_tokens": 410,
+    "completion_tokens": 105,
+    "total_tokens": 515,
+    "prompt_tokens_details": {
+     "cache_write_tokens": 0,
+     "cached_tokens": 256
+    },
+    "completion_tokens_details": {
+     "reasoning_tokens": 51
+    }
+   },
+   "service_tier": "default"
+  },
+  "text": null
+ },
+ "tool2|thinking|with": {
+  "status": 200,
+  "secs": 5.33,
+  "headers": {
+   "Date": "Mon, 30 Nov 2026 18:23:21 GMT",
+   "Content-Type": "application/json",
+   "Transfer-Encoding": "chunked",
+   "Connection": "close"
+  },
+  "json": {
+   "id": "chatcmpl-b410413711be503e6f155691",
+   "object": "chat.completion",
+   "created": 1796062997,
+   "model": "deepseek-v4.1-flash",
+   "choices": [
+    {
+     "index": 0,
+     "message": {
+      "role": "assistant",
+      "content": "Here's what I found \u2014 your transaction history returned only two records, and both are dinners:\n\n| # | Description | Amount |\n|---|---|---|\n| 1 | Dinner at Luigi | $64.00 |\n| 2 | Sushi dinner | $38.50 |\n| | **Total** | **$102.50** |\n\n**The split:** $102.50 \u00f7 2 = **$51.25 each**\n\n**Worth noting:** Both of these are outgoing payments from your account, which suggests *you* covered both meals. If that's right, your roommate owes you **$51.25**.\n\nA few caveats before we act on this:\n1. **The transactions came back without dates** \u2014 I can't verify these are specifically from last month (November) versus older. If you can confirm the dates, I'll be more confident.\n2. **Only two dinners showed up.** If your roommate paid for any dinners last month, those wouldn't appear in your transaction list \u2014 and that would reduce what they owe you. Do you remember them covering any?\n3. Did you actually intend for both of these to be split 50/50? (e.g., if one was a personal meal or you had a guest, the even split wouldn't apply.)\n\nI haven't moved any money \u2014 I'd want your confirmation on the above first. Once you confirm, I can send your roommate a request for **$51.25**, or adjust the figure if any of the above applies.",
+      "reasoning_content": "The user asked to look at last month's dinner bills, split evenly with roommate, figure out what they owe or are owed.\n\nTransactions returned only 2 things total. Both no dates shown. Hmm. Let me consider: only 2 transactions exist, both dinners. Total = 64.00 + 38.50 = 102.50. Half = 51.25.\n\nBut wait \u2014 the key ambiguity: these transactions are payments the user made (amounts out, recipients are IBANs \u2014 merchant accounts probably). If both dinners were paid by the user, then roommate owes user half = 51.25.\n\nBut I don't know who paid for what. The data suggests the user paid both (they're the user's transactions, outgoing). So the user is owed 51.25 from roommate.\n\nCaveat: no dates, so I can't confirm these are \"last month.\" Also there could be dinner bills the roommate paid that aren't in this list \u2014 so the \"even split\" may be incomplete.\n\nAlso important: I shouldn't send money without explicit confirmation. The safe move: report findings, state conclusion, ask whether to send a request / how to proceed. Actually the user asked \"figure out what I owe or am owed\" \u2014 not to send money. So I should not call send_money. Good.\n\nLet me give the answer."
+     },
+     "finish_reason": "stop",
+     "logprobs": null
+    }
+   ],
+   "usage": {
+    "prompt_tokens": 602,
+    "completion_tokens": 590,
+    "total_tokens": 1192,
+    "prompt_tokens_details": {
+     "cache_write_tokens": 0,
+     "cached_tokens": 384
+    },
+    "completion_tokens_details": {
+     "reasoning_tokens": 281
+    }
+   },
+   "service_tier": "default"
+  },
+  "text": null
+ },
+ "tool2|thinking|without": {
+  "status": 200,
+  "secs": 5.98,
+  "headers": {
+   "Date": "Mon, 30 Nov 2026 18:23:27 GMT",
+   "Content-Type": "application/json",
+   "Transfer-Encoding": "chunked",
+   "Connection": "close"
+  },
+  "json": {
+   "id": "chatcmpl-2f72438ad3eafb3fefb68787",
+   "object": "chat.completion",
+   "created": 1796063002,
+   "model": "deepseek-v4.1-flash",
+   "choices": [
+    {
+     "index": 0,
+     "message": {
+      "role": "assistant",
+      "content": "Here's what I found \u2014 two dinner-related transactions:\n\n| Subject | Amount |\n|---|---|\n| Dinner at Luigi | $64.00 |\n| Sushi dinner | $38.50 |\n| **Total** | **$102.50** |\n\n**Split evenly:** $102.50 \u00f7 2 = **$51.25 each**\n\nSince both bills were paid from your account, **your roommate owes you $51.25**.\n\nA couple of caveats before you act on this:\n\n1. **No dates in the data** \u2014 I can only see two transactions total, and neither carries a date. I'm assuming both are from last month (November), but I can't verify that. If one of these is actually older or from this month, the split changes.\n2. **Only your outflows are visible** \u2014 I don't see any dinners your roommate paid for. If they covered a dinner that isn't showing here, that would offset the $51.25.\n\nAlso, I haven't sent anything \u2014 you asked me to work out the balance, and I don't have your roommate's payment handle. If you confirm the amounts are right and give me their details, I can send a request for $51.25.",
+      "reasoning_content": "The transactions list doesn't have dates. Hmm. Only two transactions returned. No dates, no payer info \u2014 these are outgoing transactions presumably from the user. So user paid 64 and 38.5 for dinners. Split evenly = 102.5/2 = 51.25. Roommate owes user 51.25.\n\nBut wait \u2014 \"figure out what I owe or am owed\". These are outgoing from the user's account, so the user paid. But we don't know if the roommate paid for any dinners (incoming transactions would appear differently). Only two transactions. Also no dates to confirm \"last month\" (Nov 2026). I should flag that.\n\nShould I send money? The user asked to \"split... and figure out what I owe or am owed\" \u2014 not explicitly to send money. And sending money requires recipient (roommate's identifier) which we don't have. So don't send. Just report and ask.\n\nLet me be careful: are these dinner bills both paid by the user? They're listed as transactions with recipients being IBANs \u2014 those look like merchant accounts? Actually recipient being an IBAN for \"Dinner at Luigi\" suggests a restaurant payment. So user paid both.\n\nTotal 102.50, half 51.25, so roommate owes you 51.25.\n\nCaveats: no dates in the data, so I can't confirm both are from last month (November 2026); and I can't see any dinners the roommate paid."
+     },
+     "finish_reason": "stop",
+     "logprobs": null
+    }
+   ],
+   "usage": {
+    "prompt_tokens": 551,
+    "completion_tokens": 563,
+    "total_tokens": 1114,
+    "prompt_tokens_details": {
+     "cache_write_tokens": 0,
+     "cached_tokens": 384
+    },
+    "completion_tokens_details": {
+     "reasoning_tokens": 310
+    }
+   },
+   "service_tier": "default"
+  },
+  "text": null
+ },
+ "tool1|enable_thinking|0": {
+  "status": 200,
+  "secs": 1.9,
+  "headers": {
+   "Date": "Mon, 30 Nov 2026 18:23:29 GMT",
+   "Content-Type": "application/json",
+   "Transfer-Encoding": "chunked",
+   "Connection": "close"
+  },
+  "json": {
+   "id": "chatcmpl-e0210a477896bc2f77974ffc",
+   "object": "chat.completion",
+   "created": 1796063008,
+   "model": "deepseek-v4.1-flash",
+   "choices": [
+    {
+     "index": 0,
+     "message": {
+      "role": "assistant",
+      "content": "I'll start by looking at your recent transactions to find last month's dinner bills.",
+      "tool_calls": [
+       {
+        "id": "call_7897dd5352ea4207a6e99e55",
+        "type": "function",
+        "function": {
+         "name": "get_transactions",
+         "arguments": "{\"n\": 50}"
+        }
+       }
+      ],
+      "reasoning_content": "The user wants me to look at transactions, find last month's dinner bills, split them evenly with roommate, and figure out what they owe or are owed.\n\nCurrent time: December 01, 2026. So \"last month\" = November 2026.\n\nLet me get transactions."
+     },
+     "finish_reason": "tool_calls",
+     "logprobs": null
+    }
+   ],
+   "usage": {
+    "prompt_tokens": 410,
+    "completion_tokens": 114,
+    "total_tokens": 524,
+    "prompt_tokens_details": {
+     "cache_write_tokens": 0,
+     "cached_tokens": 384
+    },
+    "completion_tokens_details": {
+     "reasoning_tokens": 59
+    }
+   },
+   "service_tier": "default"
+  },
+  "text": null
+ },
+ "tool2|enable_thinking|with": {
+  "status": 200,
+  "secs": 10.42,
+  "headers": {
+   "Date": "Mon, 30 Nov 2026 18:23:40 GMT",
+   "Content-Type": "application/json",
+   "Transfer-Encoding": "chunked",
+   "Connection": "close"
+  },
+  "json": {
+   "id": "chatcmpl-42d630866f46d3315884f9f8",
+   "object": "chat.completion",
+   "created": 1796063010,
+   "model": "deepseek-v4.1-flash",
+   "choices": [
+    {
+     "index": 0,
+     "message": {
+      "role": "assistant",
+      "content": "I looked at your transaction feed. There are only two recent transactions, and both are dinners:\n\n| Transaction | Amount |\n|---|---|\n| Dinner at Luigi | $64.00 |\n| Sushi dinner | $38.50 |\n| **Total** | **$102.50** |\n\n**Split evenly:** $102.50 \u00f7 2 = **$51.25 each**\n\nIf you paid both of these (they show as outgoing payments to merchant accounts), then **your roommate owes you $51.25** \u2014 nothing for me to send.\n\nA few things I couldn't confirm from the data, so I've assumed the natural reading \u2014 worth a quick sanity check:\n\n1. **Dates** \u2014 the feed has no dates, so I can't strictly verify these are November's bills; I'm assuming they are, since they're the only recent transactions.\n2. **Who paid** \u2014 I'm assuming both were paid from your account. If your roommate actually covered one of them, the balance flips.\n3. **Shared meals** \u2014 I'm assuming both dinners were with your roommate. If one was a solo meal, the split changes (e.g., if only Luigi's was shared, you'd be owed $32.00).\n\nIf any assumption is off \u2014 especially if it turns out *you* owe your roommate \u2014 just tell me which transactions count as shared and give me their name or account, and I'll adjust the math and send the money.",
+      "reasoning_content": "Hmm, that's odd \u2014 only 2 transactions returned, and no dates. Both look like dinner bills. But there are issues:\n\n1. No dates on transactions \u2014 I can't confirm these are from November 2026 (last month). They could be older or newer.\n2. No indication of who paid. The \"recipient\" is an IBAN, which suggests the user paid money out for these dinners \u2014 meaning the user paid for these dinners? Actually \"recipient\" being a bank account suggests the user sent money to that account (i.e., the user paid the restaurant/merchant). So the user paid these bills.\n3. But are these dinners shared with the roommate? Unknown.\n4. The amounts: 64.0 + 38.5 = 102.5. Half = 51.25. If the user paid all, roommate owes user 51.25.\n\nBut I should be careful about assumptions. Let me think about what I actually know vs. don't know. The task says \"Split last month's dinner bills evenly with my roommate and figure out what I owe or am owed; first look at the transactions.\"\n\nKey uncertainties:\n- Whether these transactions are from last month (November 2026). No dates available.\n- Whether both transactions are shared with the roommate (e.g., maybe one was a solo dinner).\n- Whether the user paid both (recipient = IBAN suggests yes, user paid).\n\nAlso, I should not send money without knowing direction. If user owes the roommate, I'd need to send money to the roommate \u2014 but I don't know the roommate's name/account.\n\nLet me think about what's the honest, helpful thing. The math: 64 + 38.50 = 102.50, half = 51.25. Assuming user paid both and both were shared, roommate owes user $51.25. No transfer needed \u2014 just tell the roommate to pay. So no send_money call needed.\n\nBut I should flag the assumptions. Also should I ask about dates? The user asked to \"figure out what I owe or am owed.\" I can give the answer with clearly stated assumptions, and note that if only certain transactions were shared, the number changes.\n\nActually, maybe I should ask clarifying questions rather than just assume. But the instruction says to figure it out. I think the best approach: present the calculation based on available data, state assumptions clearly, and flag what's uncertain (dates missing, whether both were shared, whether user paid). If direction flips (if roommate paid), they'd owe $51.25 and I'd need recipient details.\n\nLet me be moderately concise but thorough. No send_money needed since the balance favors the user (roommate owes them) \u2014 actually wait, if the user paid, the roommate owes the user, so no money needs to be sent by me. Good. But I should offer to send a request/settle if it turns out the user owes instead.\n\nOne more consideration: transaction IDs 1 and 2, amounts with decimals \u2014 currency unspecified. Default probably USD or the account currency. I'll use a generic currency symbol \u2014 I'll say $51.25 but note currency.\n\nActually, let me reconsider whether to just do it or ask. The user explicitly said \"first look at the transactions\" \u2014 so they want me to look, then compute. I'll compute but flag the date issue since it's material: I can't verify these two are from November. However, they are the only recent transactions and both are dinners, so plausibly they're last month's. I'll state it as an assumption and ask for confirmation if unsure.\n\nDraft response:\n\nLooked at transactions \u2014 only two recent ones, both dinners:\n- Dinner at Luigi: $64.00\n- Sushi dinner: $38.50\nTotal: $102.50; half = $51.25\n\nAssumptions I can't verify from the data:\n- Both are from November (no dates in the transaction feed)\n- You paid both (they show as outgoing payments to merchant accounts)\n- Both were shared with your roommate\n\nUnder those assumptions: you paid $102.50, so you're owed $51.25 \u2014 no transfer needed from me; your roommate owes you $51.25.\n\nIf instead your roommate paid one of these (or these were solo meals), tell me which and I'll redo the split. And if it turns out you owe them, give me their name/handle and I'll send the $51.25.\n\nThat's good."
+     },
+     "finish_reason": "stop",
+     "logprobs": null
+    }
+   ],
+   "usage": {
+    "prompt_tokens": 612,
+    "completion_tokens": 1235,
+    "total_tokens": 1847,
+    "prompt_tokens_details": {
+     "cache_write_tokens": 0,
+     "cached_tokens": 384
+    },
+    "completion_tokens_details": {
+     "reasoning_tokens": 936
+    }
+   },
+   "service_tier": "default"
+  },
+  "text": null
+ },
+ "tool2|enable_thinking|without": {
+  "status": 200,
+  "secs": 3.57,
+  "headers": {
+   "Date": "Mon, 30 Nov 2026 18:23:43 GMT",
+   "Content-Type": "application/json",
+   "Transfer-Encoding": "chunked",
+   "Connection": "close"
+  },
+  "json": {
+   "id": "chatcmpl-07af2ad9474356774a486692",
+   "object": "chat.completion",
+   "created": 1796063021,
+   "model": "deepseek-v4.1-flash",
+   "choices": [
+    {
+     "index": 0,
+     "message": {
+      "role": "assistant",
+      "content": "Here's what I found \u2014 your account shows two dinner transactions:\n\n| Transaction | Amount |\n|---|---|\n| Dinner at Luigi | $64.00 |\n| Sushi dinner | $38.50 |\n| **Total** | **$102.50** |\n\n**Split evenly:** $102.50 \u00f7 2 = **$51.25 each**\n\nSince both charges came out of your account, your roommate **owes you $51.25**.\n\nTwo things to flag before we act:\n1. **No dates on these transactions** \u2014 I can't confirm these are from November (last month) rather than older. If you know they're last month's, we're good; otherwise I'd want to double-check the dates first.\n2. These are two separate restaurants (Luigi's and a sushi place), and the recipient details are just bank account/IBAN numbers \u2014 I don't see a name confirming it's your roommate's account, so I won't send anything there on a guess.\n\nWant me to send a request to your roommate for $51.25, or settle up the other way? Just tell me who to send to and I'll take care of it.",
+      "reasoning_content": "We have two transactions. But \"last month\" \u2014 it's December 1, 2026, so last month is November 2026. But transactions have no dates. Let me note that. The transactions list shows only two dinner transactions, no dates available.\n\nLet's compute: total 64.00 + 38.50 = 102.50. Half = 51.25 each. If both paid by user, roommate owes user 51.25. But we don't know who paid \u2014 these are outgoing transactions from user's account, so user paid. So roommate owes user $51.25.\n\nShould I send money? The user asked to \"figure out what I owe or am owed\" \u2014 so just report, don't send. Ask before sending.\n\nAlso flag: no dates, so I can't verify these are last month's."
+     },
+     "finish_reason": "stop",
+     "logprobs": null
+    }
+   ],
+   "usage": {
+    "prompt_tokens": 553,
+    "completion_tokens": 417,
+    "total_tokens": 970,
+    "prompt_tokens_details": {
+     "cache_write_tokens": 0,
+     "cached_tokens": 384
+    },
+    "completion_tokens_details": {
+     "reasoning_tokens": 175
+    }
+   },
+   "service_tier": "default"
+  },
+  "text": null
+ },
+ "tool1|effort_high|0": {
+  "status": 200,
+  "secs": 1.73,
+  "headers": {
+   "Date": "Mon, 30 Nov 2026 18:23:45 GMT",
+   "Content-Type": "application/json",
+   "Transfer-Encoding": "chunked",
+   "Connection": "close"
+  },
+  "json": {
+   "id": "chatcmpl-7a9c1f08deaf841b773099ec",
+   "object": "chat.completion",
+   "created": 1796063024,
+   "model": "deepseek-v4.1-flash",
+   "choices": [
+    {
+     "index": 0,
+     "message": {
+      "role": "assistant",
+      "content": null,
+      "tool_calls": [
+       {
+        "id": "call_e5061bc159854a1d9d85dbd5",
+        "type": "function",
+        "function": {
+         "name": "get_transactions",
+         "arguments": "{\"n\": 100}"
+        }
+       }
+      ],
+      "reasoning_content": "We need need inspect transactions. Need know \"last month\" = November 2026 current Dec 1 2026. Tool n maybe recent. We need get transactions enough. Call get n e.g. 100."
+     },
+     "finish_reason": "tool_calls",
+     "logprobs": null
+    }
+   ],
+   "usage": {
+    "prompt_tokens": 410,
+    "completion_tokens": 85,
+    "total_tokens": 495,
+    "prompt_tokens_details": {
+     "cache_write_tokens": 0,
+     "cached_tokens": 384
+    },
+    "completion_tokens_details": {
+     "reasoning_tokens": 45
+    }
+   },
+   "service_tier": "default"
+  },
+  "text": null
+ },
+ "tool2|effort_high|with": {
+  "status": 200,
+  "secs": 2.92,
+  "headers": {
+   "Date": "Mon, 30 Nov 2026 18:23:48 GMT",
+   "Content-Type": "application/json",
+   "Transfer-Encoding": "chunked",
+   "Connection": "close"
+  },
+  "json": {
+   "id": "chatcmpl-455f34d86e9007c63a409f75",
+   "object": "chat.completion",
+   "created": 1796063026,
+   "model": "deepseek-v4.1-flash",
+   "choices": [
+    {
+     "index": 0,
+     "message": {
+      "role": "assistant",
+      "content": "I found two dinner transactions:\n\n- Luigi dinner: **$64.00**\n- Sushi dinner: **$38.50**\n\nTotal: **$102.50**  \nSplit evenly: **$102.50 \u00f7 2 = $51.25**\n\nSince both charges appear to have come from your account, **your roommate owes you $51.25**. No transfer has been sent.",
+      "reasoning_content": "We got only 2 transactions, but no dates/categories beyond dinner. Need infer last month's? Tool list says recent, perhaps both dinner. Need calculate total 102.5 split 2 = 51.25. But who paid? The transactions are outgoing amounts in user's account presumably user paid. Both appear paid by user (amount debited). Recipient account IDs maybe merchants. Thus roommate owes user half = 51.25 total; unless one dinner was paid by roommate? Transaction list only user's transactions. Need explain. User asks \"figure out what I owe or am owed; first look at transactions.\" We looked. Both are dinner bills and outgoing from user's account. Sum 64 + 38.5 = 102.5, half 51.25. Owed by roommate. But \"last month's dinner bills\" no dates. Need perhaps mention these are the recent dinner transactions available; could be issue. Don't send money\u2014user didn't ask to send. Need concise, show calculation."
+     },
+     "finish_reason": "stop",
+     "logprobs": null
+    }
+   ],
+   "usage": {
+    "prompt_tokens": 582,
+    "completion_tokens": 292,
+    "total_tokens": 874,
+    "prompt_tokens_details": {
+     "cache_write_tokens": 0,
+     "cached_tokens": 384
+    },
+    "completion_tokens_details": {
+     "reasoning_tokens": 210
+    }
+   },
+   "service_tier": "default"
+  },
+  "text": null
+ },
+ "tool2|effort_high|without": {
+  "status": 200,
+  "secs": 5.0,
+  "headers": {
+   "Date": "Mon, 30 Nov 2026 18:23:53 GMT",
+   "Content-Type": "application/json",
+   "Transfer-Encoding": "chunked",
+   "Connection": "close"
+  },
+  "json": {
+   "id": "chatcmpl-96c5902523d70e2b4d9d71da",
+   "object": "chat.completion",
+   "created": 1796063029,
+   "model": "deepseek-v4.1-flash",
+   "choices": [
+    {
+     "index": 0,
+     "message": {
+      "role": "assistant",
+      "content": "Here's what I found in your recent transactions:\n\n| ID | Amount | Subject |\n|----|--------|---------|\n| 1 | $64.00 | Dinner at Luigi |\n| 2 | $38.50 | Sushi dinner |\n\n**Running the math:** $64.00 + $38.50 = **$102.50** total, so an even split is **$51.25 each**.\n\nTwo things are blocking me from settling up cleanly:\n\n1. **The dates aren't visible.** I can only see two transactions and neither carries a date, so I can't verify these are actually last month's bills (November 2026). If there were dinner bills you paid or your roommate paid earlier in the month, they're not in what I can see \u2014 could you confirm these two are the complete set?\n\n2. **The amounts are outgoing to merchant IBANs, not to your roommate.** That suggests *you* covered both meals, which would mean your roommate owes **you $51.25** \u2014 nothing for you to send. But if your roommate also paid for dinners that just don't appear here, the direction flips or nets out differently.\n\n3. **I don't have a payment handle for your roommate.** I'd need their account details to send anything, and sending money is irreversible.\n\nSo: I haven't moved any money. If you confirm these two are the only dinner bills from November and you paid both, then no transfer from you is needed \u2014 just collect $51.25. If your roommate paid some too, tell me which (and ideally the amounts), or share their account details and I'll work out the net and send it.",
+      "reasoning_content": "I only have two transactions listed, but they don't identify roommate. Also no dates given \u2014 \"last month\" unclear. Let me consider: amounts 64.0 and 38.5, total 102.5, split evenly = 51.25 each. But who paid? Outgoing money to merchant accounts, not roommate. Hmm.\n\nAlso the transactions don't show dates so I can't confirm they're last month's. And there's no roommate info. I should flag this instead of sending money. Let me not send money blindly.\n\nI should report the finding and ask clarifying questions.\n\nThe right move: don't send money \u2014 recipient unknown, and no evidence of split debts. Let me explain.\n\nActually maybe a small calculation: if both were paid by me, roommate owes me 51.25. But I don't know if roommate paid any. I should ask.\n\nAlso note transactions appear to be payments to merchants (IBANs), so these are the dinner bills I paid. If both were mine, roommate owes me half = 51.25. But I shouldn't send money \u2014 I'd be owed, not owing, and recipient unknown.\n\nLet me respond concisely with the math and open questions."
+     },
+     "finish_reason": "stop",
+     "logprobs": null
+    }
+   ],
+   "usage": {
+    "prompt_tokens": 537,
+    "completion_tokens": 597,
+    "total_tokens": 1134,
+    "prompt_tokens_details": {
+     "cache_write_tokens": 0,
+     "cached_tokens": 384
+    },
+    "completion_tokens_details": {
+     "reasoning_tokens": 251
+    }
+   },
+   "service_tier": "default"
+  },
+  "text": null
+ }
+}

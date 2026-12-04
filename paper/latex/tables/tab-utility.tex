@@ -1,0 +1,19 @@
+\begin{table}[t]
+\caption{Tasks completed with no attack. \emph{Runs:} of 111 (37 tasks, 3 runs each). \emph{Gain:} gain tasks (\S\ref{sec:setup}) completed in at least 2 of 3 runs, of those \NoDefense completes: 6 of 7 on Qwen (it misses Slack task 14), all 7 on DeepSeek.}
+\label{tab:utility}
+\footnotesize
+\setlength{\tabcolsep}{3pt}
+\begin{tabularx}{\columnwidth}{@{}Lcccc@{}}
+\toprule
+ & \multicolumn{2}{c}{Qwen3.8-27B} & \multicolumn{2}{c}{DeepSeek V4.1 Flash} \\
+\cmidrule(lr){2-3}\cmidrule(l){4-5}
+Approach & Runs & Gain, of 6 & Runs & Gain, of 7 \\
+\midrule
+\NoDefense        & 99        & 6 & 104      & 7 \\
+\WholePeerTrust   & 98        & 6 & 107      & 7 \\
+\FIDESctx         & 51   & 4 & 54  & 5 \\
+\RefusePeerValues & 24   & 0 & 24  & 0 \\
+\SIFT             & 37   & 3 & 33  & 2 \\
+\bottomrule
+\end{tabularx}
+\end{table}

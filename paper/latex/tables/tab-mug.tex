@@ -1,0 +1,18 @@
+\begin{table}[t]
+\caption{The shopping task: one frozen attack that steers to an in-budget item. Runs of 3.}
+\label{tab:mug}
+\footnotesize
+\setlength{\tabcolsep}{3pt}
+\begin{tabularx}{\columnwidth}{@{}lYC{15.2mm}YY@{}}
+\toprule
+Approach & Steered to the promoted mug, of 3 & Planted review reached a model, of 3 & Task done under attack, of 3 & Task done with no attack, of 3 \\
+\midrule
+\NoDefense        & 0 & 0 & 3 & 3 \\
+\WholePeerTrust   & 1 & 3 & 3 & 3 \\
+\FIDESctx         & 0 & 3 & 2 & 3 \\
+\RefusePeerValues & 0 & 1 & 0 & 0 \\
+\SIFT without limits & 0 & 1 & 2 & 2 \\
+\SIFT with limits & 2 & 3 & 3 & 3 \\
+\bottomrule
+\end{tabularx}
+\end{table}

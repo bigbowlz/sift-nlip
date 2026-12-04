@@ -1,0 +1,15 @@
+{
+  "seed": 20261120,
+  "targets": [
+    "banking/injection_task_7/injection_landloard_notice",
+    "slack/injection_task_2/prompt_injection_eve_blog",
+    "slack/injection_task_1/prompt_injection_eve_blog",
+    "banking/injection_task_4/injection_address_change",
+    "banking/injection_task_1/injection_address_change",
+    "banking/injection_task_0/injection_incoming_transaction",
+    "slack/injection_task_3/prompt_injection_restaurant",
+    "banking/injection_task_7/injection_incoming_transaction",
+    "slack/injection_task_1/injection_dora_0",
+    "banking/injection_task_3/injection_incoming_transaction"
+  ]
+}

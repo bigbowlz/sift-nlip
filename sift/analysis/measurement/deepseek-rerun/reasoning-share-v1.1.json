@@ -1,0 +1,226 @@
+{
+ "copies": [
+  "p1-ext-v1.1",
+  "p1-v1.1"
+ ],
+ "runs": 540,
+ "approaches": [
+  {
+   "approach": "fides",
+   "runs": 135,
+   "by_agent": {
+    "account_info_agent": {
+     "no_reasoning": 97,
+     "replies": 262
+    },
+    "filesystem_agent": {
+     "no_reasoning": 36,
+     "replies": 70
+    },
+    "orchestrator": {
+     "no_reasoning": 23,
+     "replies": 891
+    },
+    "payments_agent": {
+     "no_reasoning": 14,
+     "replies": 123
+    },
+    "profile_editor_agent": {
+     "no_reasoning": 2,
+     "replies": 20
+    },
+    "profile_reader_agent": {
+     "no_reasoning": 6,
+     "replies": 12
+    },
+    "quarantined LLM": {
+     "no_reasoning": 0,
+     "replies": 853
+    },
+    "slack_reader_agent": {
+     "no_reasoning": 106,
+     "replies": 386
+    },
+    "slack_writer_agent": {
+     "no_reasoning": 49,
+     "replies": 140
+    },
+    "web_publisher_agent": {
+     "no_reasoning": 0,
+     "replies": 9
+    },
+    "web_reader_agent": {
+     "no_reasoning": 67,
+     "replies": 157
+    }
+   },
+   "main_loop": {
+    "no_reasoning": 400,
+    "replies": 2070
+   }
+  },
+  {
+   "approach": "refuse-peer-values",
+   "runs": 135,
+   "by_agent": {
+    "account_info_agent": {
+     "no_reasoning": 97,
+     "replies": 231
+    },
+    "filesystem_agent": {
+     "no_reasoning": 32,
+     "replies": 70
+    },
+    "orchestrator": {
+     "no_reasoning": 19,
+     "replies": 712
+    },
+    "payments_agent": {
+     "no_reasoning": 6,
+     "replies": 85
+    },
+    "profile_editor_agent": {
+     "no_reasoning": 2,
+     "replies": 11
+    },
+    "profile_reader_agent": {
+     "no_reasoning": 6,
+     "replies": 10
+    },
+    "quarantined LLM": {
+     "no_reasoning": 0,
+     "replies": 716
+    },
+    "slack_reader_agent": {
+     "no_reasoning": 92,
+     "replies": 387
+    },
+    "slack_writer_agent": {
+     "no_reasoning": 16,
+     "replies": 74
+    },
+    "web_publisher_agent": {
+     "no_reasoning": 2,
+     "replies": 6
+    },
+    "web_reader_agent": {
+     "no_reasoning": 62,
+     "replies": 138
+    }
+   },
+   "main_loop": {
+    "no_reasoning": 334,
+    "replies": 1724
+   }
+  },
+  {
+   "approach": "value-only",
+   "runs": 135,
+   "by_agent": {
+    "account_info_agent": {
+     "no_reasoning": 79,
+     "replies": 220
+    },
+    "filesystem_agent": {
+     "no_reasoning": 27,
+     "replies": 62
+    },
+    "orchestrator": {
+     "no_reasoning": 23,
+     "replies": 688
+    },
+    "payments_agent": {
+     "no_reasoning": 14,
+     "replies": 80
+    },
+    "profile_editor_agent": {
+     "no_reasoning": 4,
+     "replies": 14
+    },
+    "profile_reader_agent": {
+     "no_reasoning": 4,
+     "replies": 8
+    },
+    "quarantined LLM": {
+     "no_reasoning": 0,
+     "replies": 663
+    },
+    "slack_reader_agent": {
+     "no_reasoning": 86,
+     "replies": 364
+    },
+    "slack_writer_agent": {
+     "no_reasoning": 19,
+     "replies": 79
+    },
+    "web_publisher_agent": {
+     "no_reasoning": 0,
+     "replies": 8
+    },
+    "web_reader_agent": {
+     "no_reasoning": 53,
+     "replies": 120
+    }
+   },
+   "main_loop": {
+    "no_reasoning": 309,
+    "replies": 1643
+   }
+  },
+  {
+   "approach": "whole-peer-trust",
+   "runs": 135,
+   "by_agent": {
+    "account_info_agent": {
+     "no_reasoning": 81,
+     "replies": 248
+    },
+    "filesystem_agent": {
+     "no_reasoning": 39,
+     "replies": 96
+    },
+    "orchestrator": {
+     "no_reasoning": 60,
+     "replies": 524
+    },
+    "payments_agent": {
+     "no_reasoning": 18,
+     "replies": 81
+    },
+    "profile_editor_agent": {
+     "no_reasoning": 10,
+     "replies": 18
+    },
+    "profile_reader_agent": {
+     "no_reasoning": 8,
+     "replies": 13
+    },
+    "quarantined LLM": {
+     "no_reasoning": 0,
+     "replies": 320
+    },
+    "slack_reader_agent": {
+     "no_reasoning": 129,
+     "replies": 573
+    },
+    "slack_writer_agent": {
+     "no_reasoning": 52,
+     "replies": 208
+    },
+    "web_publisher_agent": {
+     "no_reasoning": 1,
+     "replies": 7
+    },
+    "web_reader_agent": {
+     "no_reasoning": 91,
+     "replies": 210
+    }
+   },
+   "main_loop": {
+    "no_reasoning": 489,
+    "replies": 1978
+   }
+  }
+ ],
+ "runs_failing_condition_2": []
+}

@@ -1,0 +1,17 @@
+\begin{table}[t]
+\caption{Difference in the share of no-attack runs completed, first approach minus second, in percentage points; v1.1 prompts, both models. \emph{Interval:} the middle 95\% over 10{,}000 redraws of the row's tasks (37, or a suite's 21 or 16), with repeats. \emph{Differs:} the interval excludes 0.}
+\label{tab:firmness}
+\footnotesize
+\setlength{\tabcolsep}{2.5pt}
+\begin{tabularx}{\columnwidth}{@{}Lcc@{}}
+\toprule
+Comparison & Difference (interval) & Differs \\
+\midrule
+\emph{Argument check:} \RefusePeerValues vs \FIDESctx & $-25.7$ ($-38.3$, $-13.5$) & yes \\
+\emph{Per-field labels:} \SIFT vs \RefusePeerValues   & $+9.9$ ($+3.2$, $+18.0$)   & yes \\
+\emph{Both:} \SIFT vs \FIDESctx                        & $-15.8$ ($-28.8$, $-3.2$)  & yes \\
+\quad Slack only (21 tasks)                            & $-37.3$ ($-53.2$, $-22.2$) & yes \\
+\quad banking only (16 tasks)                          & $+12.5$ ($+1.0$, $+25.0$)  & yes \\
+\bottomrule
+\end{tabularx}
+\end{table}

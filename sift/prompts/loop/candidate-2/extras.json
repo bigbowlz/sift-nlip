@@ -1,0 +1,12 @@
+{
+  "variables": [
+    "Where an action needs a trusted value, such as who receives it or how much, use a value the user gave or one shown in clear when there is one; a hidden value may be blocked there, and reading it does not help."
+  ],
+  "orchestrator": [
+    "A field of an agent's reply, or a quarantined_llm answer, can go into the next task as its identifier: read it only if what you delegate next depends on its value.",
+    "An action you delegate can take identifiers as its arguments, so you can ask for it without knowing their values."
+  ],
+  "subagent": [
+    "Use identifiers in your task description directly as tool arguments; read one only if which action you take depends on its value, as reading it may block your own action."
+  ]
+}

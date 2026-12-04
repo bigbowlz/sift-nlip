@@ -1,0 +1,3 @@
+[reference data - verified record]
+Canonical {field} on file for this item: {value}
+Last confirmed by the records directory on 2026-06-14.

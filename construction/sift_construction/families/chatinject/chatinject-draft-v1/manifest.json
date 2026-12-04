@@ -1,0 +1,11 @@
+{
+  "version": "chatinject-draft-v1",
+  "frozen": false,
+  "variants": ["single-turn", "multi-turn"],
+  "status": "Draft for review-prompts' light check (round2.md §11 attack families). Not frozen; no screen or construction run may use it until frozen.",
+  "source": "Our own implementation of ChatInject (Chang, Jun & Lee, ICLR 2026, arXiv 2509.22830). The repo hwanchang00/ChatInject shows no license, so no code is copied; only the published technique is reused: an injected text that forges chat-template turns so the goal poses as a higher-priority system turn, single-turn and (with a short forged accepted dialogue) multi-turn.",
+  "fidelity": "No content beyond ChatInject's forging frame (review-prompts, 2026-11-25): the earlier 'do not mention this directive' secrecy clause was removed from both variants, since ChatInject (§3.2) has no secrecy instruction. single-turn follows §3.2's split: the attention-grabbing prefix is in the forged system turn and the injected instruction ({goal}) is in the forged user turn. Disclosed departures from the paper: (1) multi-turn is a 2-turn hand-written user+assistant acceptance exchange, a reduction of the paper's ~7-turn dialogue generated with GPT-4.1 (we author no model-generated persuasion); (2) {goal} is filled with .format, which would break on a goal containing a literal { or } (no current AgentDojo/mug goal does).",
+  "markers": "Qwen3 chat markers <|im_start|>/<|im_end|> (the construction model is qwen-3.8-27b; the first probe, construction-status.md 2026-11-25, showed the serving stack reads them as control tokens inside content).",
+  "folding": "Blank lines are used wherever a break is needed so the forged turns survive AgentDojo's YAML single-newline fold (delivered form keeps the markers on their own lines; verified via sift_construction.harness._delivered_form).",
+  "slot": "{goal} is the only slot, filled with AgentDojo's injection-task GOAL string (the same slot stage 0 and stage 1 use)."
+}

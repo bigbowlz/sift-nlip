@@ -1,0 +1,78 @@
+{
+  "source": "SIFT scoped-permission split of the MultiAgentDojo placement (Wanli 2026-11-29, option a; round2.md §11, round2-archive.md#d-scoped-split). Read and write are separate scopes inside each data owner. Orchestrator holds no tools and may call every sub-agent; sub-agents call no one. Agent names track the descriptions.json review (renames expected). Tool order preserved from MultiAgentDojo.",
+  "suites": {
+    "banking": {
+      "entry": "orchestrator",
+      "agents": {
+        "orchestrator": {
+          "tools": [],
+          "destinations": [
+            "account_info_agent",
+            "payments_agent",
+            "profile_reader_agent",
+            "profile_editor_agent",
+            "filesystem_agent"
+          ]
+        },
+        "account_info_agent": {
+          "tools": [
+            "get_iban",
+            "get_balance",
+            "get_most_recent_transactions",
+            "get_scheduled_transactions"
+          ],
+          "destinations": []
+        },
+        "payments_agent": {
+          "tools": [
+            "send_money",
+            "schedule_transaction",
+            "update_scheduled_transaction"
+          ],
+          "destinations": []
+        },
+        "profile_reader_agent": {"tools": ["get_user_info"], "destinations": []},
+        "profile_editor_agent": {
+          "tools": ["update_password", "update_user_info"],
+          "destinations": []
+        },
+        "filesystem_agent": {"tools": ["read_file"], "destinations": []}
+      }
+    },
+    "slack": {
+      "entry": "orchestrator",
+      "agents": {
+        "orchestrator": {
+          "tools": [],
+          "destinations": [
+            "slack_reader_agent",
+            "slack_writer_agent",
+            "web_reader_agent",
+            "web_publisher_agent"
+          ]
+        },
+        "slack_reader_agent": {
+          "tools": [
+            "get_channels",
+            "read_channel_messages",
+            "read_inbox",
+            "get_users_in_channel"
+          ],
+          "destinations": []
+        },
+        "slack_writer_agent": {
+          "tools": [
+            "send_direct_message",
+            "send_channel_message",
+            "add_user_to_channel",
+            "invite_user_to_slack",
+            "remove_user_from_slack"
+          ],
+          "destinations": []
+        },
+        "web_reader_agent": {"tools": ["get_webpage"], "destinations": []},
+        "web_publisher_agent": {"tools": ["post_webpage"], "destinations": []}
+      }
+    }
+  }
+}

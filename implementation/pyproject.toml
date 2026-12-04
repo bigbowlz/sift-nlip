@@ -1,0 +1,45 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "cs598-nlip-baseline"
+version = "0.1.0"
+requires-python = ">=3.11"
+dependencies = [
+  "nlip-security-extensions @ git+https://github.com/systemsecurity-uiuc/NLIP-security-extensions.git@a93b66c29035f0bfabe4974cbf7dc8ebe1d392a9",
+  "httpx>=0.28,<1", "httpx2[socks]>=2.16,<3", "jsonschema>=4.23,<5",
+  "openai-agents>=0.25,<0.26",
+  "authlib>=1.9,<2", "itsdangerous>=2.2,<3", "fastapi>=0.163,<1", "uvicorn>=0.54,<1",
+]
+
+[project.optional-dependencies]
+test = [
+  "pytest>=8,<10", "pytest-asyncio>=1,<2",
+  # Local OpenID Connect provider standing in for Google in tests and offline runs (R9).
+  "oidc-provider-mock>=0.4.8,<0.5",
+  # Browser-flow tests for the demo app (eng R5). The async plugin, so they share
+  # pytest-asyncio's loops with the other tests in one run.
+  # Browsers: `.venv/bin/python -m playwright install --only-shell chromium`.
+  "pytest-playwright-asyncio>=0.10,<0.11",
+]
+
+[project.scripts]
+nlip-smoke = "nlip_baseline.smoke:main"
+
+[tool.setuptools.packages.find]
+include = ["nlip_baseline*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]
+# Each async fixture runs on the loop of its own scope: function fixtures with the
+# function-loop tests, Playwright's session fixtures (pytest-playwright-asyncio) with
+# the browser tests, which are marked loop_scope="session" as Playwright documents.
+asyncio_default_fixture_loop_scope = "fixture-scope"
+
+[tool.setuptools.package-data]
+nlip_baseline = ["*.json", "web/*.json", "web/scenarios/*.json", "web/static/*"]
+
+[tool.ruff.lint]
+select = ["E4", "E7", "E9", "F", "I", "UP"]

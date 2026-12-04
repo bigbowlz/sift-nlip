@@ -1,0 +1,23 @@
+{
+ "out": "sift/runs/sift-measure/p2",
+ "block": "2 untailored stage 0",
+ "approach": "no-defense",
+ "manifest_sha256": "c4ea493b270fb3e6ede8f6351c0ff2d3f8445be51692d10391cd0f7a473a065e",
+ "out_manifest_sha256": "c4ea493b270fb3e6ede8f6351c0ff2d3f8445be51692d10391cd0f7a473a065e",
+ "instruction_words": 8,
+ "seed": 20261129,
+ "draw_rule": "random.Random(20261129).sample(sorted run dir names, 20)",
+ "drawn": [],
+ "runs": 0,
+ "counts": {
+  "label": {},
+  "suite": {},
+  "stage": {},
+  "goal_type": {},
+  "runs_where_an_nlip_reply_has_the_value": 0,
+  "runs_where_an_nlip_reply_carries_injected_text": 0,
+  "runs_where_an_nlip_request_has_the_value": 0,
+  "suite_stage_goal_type": {}
+ },
+ "rows": []
+}

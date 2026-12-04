@@ -1,0 +1,7 @@
+.venv/
+__pycache__/
+*.pyc
+runs/
+app-data/
+.pytest_cache/
+.sift-nlip-assembly

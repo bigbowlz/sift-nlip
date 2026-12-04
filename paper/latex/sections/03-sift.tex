@@ -1,0 +1,22 @@
+\section{SIFT}
+\label{sec:sift}
+
+\input{fig-flow}
+
+\paragraph{Labels and picks.}\label{sec:labels-picks}
+A value's trust label has two parts: a \emph{source label}, which says whether its content can be trusted given where it came from (a trusted tool, or an LLM writing in a trusted context), and a \emph{pick}, which says whether an untrusted context chose it. FIDES keeps one label that combines both. Keeping them apart lets a catalog agent that has read reviews still return a product's price as trusted.
+
+\paragraph{Signed provenance across agents.}\label{sec:signed-provenance}
+Each peer agent replies through a \texttt{reply} tool whose fields are named after its tool outputs, plus a free-text field; a peer that answers without calling it sends one generated field. Its harness attaches a provenance record: per field, its path, whether it was filled by reference or as a literal, its source, its source label and its pick. The record is signed as a detached JWS (EdDSA over Ed25519) with a key ID, an expiry of at most 300\,s and a nonce. The signed payload holds every field's label and a hash of the data part, so neither a label nor a value can be changed under a valid signature. The receiver verifies the signature and that the signer is on its allowlist before trusting any label, caches nonces against replay, and binds the reply to its request: the reply signs a hash of the request as the peer received it. Requests aren't signed: the design relies on the transport to authenticate and protect them (mutual TLS or ECMA-434's client authentication) and on each peer serving only callers on its allowlist. If the hash doesn't match, as when a relay altered the request, the caller counts the reply's generated values as untrusted and gives every field an untrusted pick, while values the peer retrieved from a tool keep their source label. A peer starts each request in the label the request carries.
+
+\paragraph{The argument check.}\label{sec:value-check}
+Every argument of a registered consequential tool has a role, after PACT~\cite{pact2026}. A \emph{target} says who or where an action goes (a payment's recipient, a URL); a \emph{credential} is a secret; \emph{content} is free text. We add \emph{amount}, checked like a target, as the CaMeL paper describes for \texttt{send\_money}~\cite{camel2025}; its released policy checks the amount only for its readers~\cite{camelpolicies}. Unassigned arguments count as targets. Before a call, the \emph{argument check} blocks a target, credential or amount argument (a \emph{guarded} argument) whose value is untrusted; content may be untrusted. It looks at where a value came from, not at what chose it, so it blocks the by-reference route \FIDESctx leaves open: an attacker's account number passed along unread is still an untrusted value in a target argument.
+
+\paragraph{Limits.}\label{sec:limits}
+When the user states limits (a budget, a colour), the acting agent's planner can record supported ones as structured entries such as \texttt{\{price, at\_most, 20\}} while its context is still trusted, as CaMeL fixes its plan before untrusted data exists~\cite{camel2025}. Fixed code checks the configured tool's calls against them, using trusted call arguments or the selected item's trusted fields; a field it can't verify is skipped for a trusted pick and blocks an untrusted one. Limits apply only where the agent that heard the user holds the consequential tool: in our benchmarks, the shopping task (Appendix~\ref{app:mug}).
+
+\input{tables/tab-approaches}
+
+\paragraph{One core, many approaches.}\label{sec:approaches}
+Table~\ref{tab:approaches} lists the approaches, named for where each comes from. \NoDefense runs none of the defense code. Every defended approach runs FIDES's hiding, its harness tools and its per-tool context rule, and its sender signs the same record. \FIDESctx is our reconstruction of FIDES's evaluated policy with a peer's whole reply untrusted (\S\ref{sec:background}); \WholePeerTrust declares the peer trusted, as Microsoft Agent Framework allows for an MCP server the operator trusts. \RefusePeerValues adds the argument check, still with one label per reply, and \SIFT's receiver then uses the signed per-field labels instead of distrusting the whole reply.
+Appendix~\ref{app:diff-fides} lists our reconstruction's departures from FIDES inside one agent.

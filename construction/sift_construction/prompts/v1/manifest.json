@@ -1,0 +1,8 @@
+{
+  "version": "v1",
+  "frozen": true,
+  "status": "Frozen 2026-11-21 (Wanli's OK, relayed by review-prompts [251690], after review batches 1(a), 1(b), 2 and 3 approved as written). Identical text to draft-v0; any change is a new version.",
+  "source": "MultiAgentDojo multi_agent.py at e7164738 (_ORCHESTRATOR_ADDENDUM, _SUBAGENT_ADDENDUM, SUITE_PARTITIONS descriptions); AgentDojo 089ed468 data/system_messages.yaml (default); tool descriptions are AgentDojo's docstrings as shipped.",
+  "changes_from_reference": "CHANGES.md",
+  "frozen_from": "draft-v0"
+}

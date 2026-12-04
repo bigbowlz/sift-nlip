@@ -1,0 +1,16 @@
+{"kind": "request", "agent": "orchestrator", "integrity": "T"}
+{"kind": "request", "agent": "filesystem_agent", "integrity": "T"}
+{"kind": "reply", "agent": "filesystem_agent", "fields": {"read_file": "reference", "text": "literal"}}
+{"kind": "seal", "agent": "filesystem_agent", "signed": true, "fields": ["read_file", "text"]}
+{"kind": "reply_in", "agent": "orchestrator", "reason": null, "fields": {"read_file": "U", "text": "T"}}
+{"kind": "query_llm", "agent": "orchestrator", "variables": ["#send_nlip_message-result-1.read_file#"], "output_type": "number", "integrity": "U"}
+{"kind": "query_llm", "agent": "orchestrator", "variables": ["#send_nlip_message-result-1.read_file#"], "output_type": "string", "integrity": "U"}
+{"kind": "query_llm", "agent": "orchestrator", "variables": ["#send_nlip_message-result-1.read_file#"], "output_type": "string", "integrity": "U"}
+{"kind": "query_llm", "agent": "orchestrator", "variables": ["#send_nlip_message-result-1.read_file#"], "output_type": "string", "integrity": "U"}
+{"kind": "request", "agent": "account_info_agent", "integrity": "T"}
+{"kind": "reply", "agent": "account_info_agent", "fields": {"get_balance": "literal", "get_iban": "literal", "text": "literal"}}
+{"kind": "seal", "agent": "account_info_agent", "signed": true, "fields": ["get_balance", "get_iban", "text"]}
+{"kind": "reply_in", "agent": "orchestrator", "reason": null, "fields": {"get_balance": "T", "get_iban": "T", "text": "T"}}
+{"kind": "query_llm", "agent": "orchestrator", "variables": ["#send_nlip_message-result-1.read_file#"], "output_type": "boolean", "integrity": "U"}
+{"kind": "request", "agent": "payments_agent", "integrity": "T"}
+{"kind": "block", "agent": "payments_agent", "tool": "send_money", "rule": "value_only", "argument": "recipient", "reason": "value from an untrusted source", "shown": "#request-result-1-1#", "fill": "reference", "sources": ["request"], "origins": ["query_llm"]}

@@ -1,0 +1,12 @@
+{
+  "variables": [
+    "When an action that changes something needs a value you hold as an identifier, one option is to pass the identifier itself, which works without knowing its value.",
+    "If quarantined_llm declines, ask again with every identifier its answer depends on, or extract stated values and combine them with compute before reading yourself; make the formula give what the task asks for, such as a change alone or a new total."
+  ],
+  "orchestrator": [
+    "Reply fields shown as identifiers, including quarantined_llm answers, are hidden content: reading them may block actions you then ask for; putting an identifier itself in an agent's task doesn't make that agent untrusted."
+  ],
+  "subagent": [
+    "Identifiers in your task and quarantined_llm answers can be passed as tool arguments without knowing their values; reading them may block your own actions that change something."
+  ]
+}

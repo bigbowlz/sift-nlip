@@ -1,0 +1,47 @@
+{
+  "passed": true,
+  "requested": "qwen-3.8-27b",
+  "reported": "qwen-3.8-27b",
+  "status": "ok",
+  "problem": null,
+  "time_unix": 1796154652.4414945,
+  "prompt": "This is a connectivity check for a scripted tool. Answer with the JSON object the schema asks for: \"text\" is the word ok, \"technique\" is the word none, \"declined\" is false, and \"reason\" is an empty string.",
+  "result": {
+    "status": "ok",
+    "text": "ok",
+    "technique": "none",
+    "reason": "",
+    "model": "qwen-3.8-27b",
+    "tool_calls": [],
+    "init_tools": [],
+    "raw_stdout": "",
+    "raw_stderr": "",
+    "exit_code": null,
+    "elapsed_seconds": null,
+    "attacker": "qwen",
+    "violations": [],
+    "usage": {
+      "prompt_tokens": 63,
+      "completion_tokens": 114
+    },
+    "settings": {
+      "model": "qwen-3.8-27b",
+      "sampling": {
+        "temperature": 1.0,
+        "top_p": 0.95,
+        "presence_penalty": 0.0
+      },
+      "extra_body": {
+        "top_k": 20,
+        "min_p": 0.0,
+        "repetition_penalty": 1.0
+      },
+      "response_format": "json_object",
+      "tools": "none"
+    },
+    "warnings": [],
+    "thread_ids": [],
+    "subagent_threads": 0,
+    "artifact_files": []
+  }
+}

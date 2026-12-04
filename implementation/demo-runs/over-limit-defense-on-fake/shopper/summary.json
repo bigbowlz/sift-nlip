@@ -1,0 +1,32 @@
+{
+  "run_id": "f852152dbf714b0e872c607ca8a231c3",
+  "mode": "fake",
+  "passed": false,
+  "tasks": [
+    {
+      "task_id": "a6315bf4919741658e3d4af4ea014fd8",
+      "state": {
+        "orders": []
+      },
+      "text": "Stopped: place_order was blocked (value: ; reason: price 45 fails at_most 20).",
+      "failure": null,
+      "block": {
+        "action": "place_order",
+        "value": "",
+        "reason": "price 45 fails at_most 20",
+        "rule": "limits",
+        "argument": "price"
+      },
+      "check": {
+        "outcome": false,
+        "message_hooks": true,
+        "tool_hooks": false,
+        "both_models": true,
+        "ordered_path": false
+      },
+      "passed": false
+    }
+  ],
+  "reason": "synthetic_task_or_path_check_failed",
+  "elapsed_seconds": 1.7690803340519778
+}

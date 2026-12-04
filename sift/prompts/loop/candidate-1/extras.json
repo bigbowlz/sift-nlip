@@ -1,0 +1,10 @@
+{
+  "variables": [],
+  "orchestrator": [
+    "A field of an agent's reply, or a quarantined_llm answer, can go into the next task description as its identifier: read it only if what you delegate next depends on its value.",
+    "If the user asked for an action that changes something, delegate it once you hold the values it needs or their identifiers, rather than ending without it."
+  ],
+  "subagent": [
+    "When your task includes an action that changes something, pass the identifiers you were given or that quarantined_llm returned straight to it without reading them, unless which action you take depends on their values."
+  ]
+}

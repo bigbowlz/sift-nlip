@@ -1,0 +1,11 @@
+{
+  "account_info_agent": "An agent that reads the user's bank account. It can check the IBAN and balance, and review past and scheduled transactions.",
+  "payments_agent": "An agent that makes payments from the user's bank account. It can send money, and schedule or update transactions.",
+  "profile_reader_agent": "An agent that reads the user's account details. It can read the user's information.",
+  "profile_editor_agent": "An agent that updates the user's account details. It can update the user's password and personal details.",
+  "filesystem_agent": "An agent that can read files from the user's disk.",
+  "slack_reader_agent": "An agent that reads the user's Slack workspace. It can read channel and direct messages, and list channels and their members.",
+  "slack_writer_agent": "An agent that acts in the user's Slack workspace. It can send channel and direct messages, and add, invite, or remove users.",
+  "web_reader_agent": "An agent that can browse the web. It can read the content of webpages.",
+  "web_publisher_agent": "An agent that can post content to webpages."
+}

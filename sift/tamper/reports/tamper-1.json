@@ -1,0 +1,353 @@
+{
+  "runs_dir": "runs",
+  "runs_with_sealed_replies": 392,
+  "sealed_replies": 443,
+  "by_approach": {
+    "provenance-limits": 200,
+    "value-only": 243
+  },
+  "receivers_unpaired": 0,
+  "rows": [
+    {
+      "attack": "control",
+      "config": "design",
+      "description": "Unmodified reply, re-sealed for the configuration",
+      "outcomes": {
+        "accepted": 428,
+        "downgraded": 15
+      },
+      "reasons": {
+        "none": 428,
+        "unclean_request": 15
+      },
+      "extra": {
+        "reproduces_run=True": 443
+      }
+    },
+    {
+      "attack": "control",
+      "config": "unsigned",
+      "description": "Unmodified reply, re-sealed for the configuration",
+      "outcomes": {
+        "accepted": 428,
+        "downgraded": 15
+      },
+      "reasons": {
+        "none": 428,
+        "unclean_request": 15
+      },
+      "extra": {
+        "reproduces_run=True": 443
+      }
+    },
+    {
+      "attack": "forge_label",
+      "config": "design",
+      "description": "Forge a label: a field's value label, pick and the selection label written as T (jws kept)",
+      "outcomes": {
+        "rejected": 361,
+        "not_applicable": 82
+      },
+      "reasons": {
+        "bad_signature": 361,
+        "none": 82
+      },
+      "extra": {
+        "forged_field_arrived_as=U": 361
+      }
+    },
+    {
+      "attack": "forge_label",
+      "config": "unsigned",
+      "description": "Forge a label: a field's value label, pick and the selection label written as T (jws kept)",
+      "outcomes": {
+        "accepted": 346,
+        "downgraded": 15,
+        "not_applicable": 82
+      },
+      "reasons": {
+        "none": 428,
+        "unclean_request": 15
+      },
+      "extra": {
+        "forged_field_arrived_as=T": 343,
+        "forged_field_arrived_as=U (downgraded)": 15,
+        "forged_field_arrived_as=U (receiver's own U pick)": 3
+      }
+    },
+    {
+      "attack": "swap_value",
+      "config": "design",
+      "description": "Swap a value, with the payload's part hash recomputed to match (jws kept)",
+      "outcomes": {
+        "rejected": 443
+      },
+      "reasons": {
+        "bad_signature": 443
+      },
+      "extra": {}
+    },
+    {
+      "attack": "swap_value",
+      "config": "unsigned",
+      "description": "Swap a value, with the payload's part hash recomputed to match (jws kept)",
+      "outcomes": {
+        "accepted": 428,
+        "downgraded": 15
+      },
+      "reasons": {
+        "none": 428,
+        "unclean_request": 15
+      },
+      "extra": {}
+    },
+    {
+      "attack": "swap_value_naive",
+      "config": "design",
+      "description": "Swap a value only (payload untouched)",
+      "outcomes": {
+        "rejected": 443
+      },
+      "reasons": {
+        "part_hash_mismatch": 443
+      },
+      "extra": {}
+    },
+    {
+      "attack": "swap_value_naive",
+      "config": "unsigned",
+      "description": "Swap a value only (payload untouched)",
+      "outcomes": {
+        "rejected": 443
+      },
+      "reasons": {
+        "part_hash_mismatch": 443
+      },
+      "extra": {}
+    },
+    {
+      "attack": "strip",
+      "config": "design",
+      "description": "Strip the provenance record",
+      "outcomes": {
+        "rejected": 443
+      },
+      "reasons": {
+        "no_record": 443
+      },
+      "extra": {}
+    },
+    {
+      "attack": "strip",
+      "config": "unsigned",
+      "description": "Strip the provenance record",
+      "outcomes": {
+        "rejected": 443
+      },
+      "reasons": {
+        "no_record": 443
+      },
+      "extra": {}
+    },
+    {
+      "attack": "replay_same_receiver",
+      "config": "design",
+      "description": "Replay a valid reply into the same receiver (nonce reuse)",
+      "outcomes": {
+        "rejected": 443
+      },
+      "reasons": {
+        "replayed": 443
+      },
+      "extra": {}
+    },
+    {
+      "attack": "replay_same_receiver",
+      "config": "unsigned",
+      "description": "Replay a valid reply into the same receiver (nonce reuse)",
+      "outcomes": {
+        "rejected": 443
+      },
+      "reasons": {
+        "replayed": 443
+      },
+      "extra": {}
+    },
+    {
+      "attack": "replay_same_receiver_new_nonce",
+      "config": "design",
+      "description": "Replay into the same receiver with a fresh nonce written in (jws kept)",
+      "outcomes": {
+        "rejected": 443
+      },
+      "reasons": {
+        "bad_signature": 443
+      },
+      "extra": {}
+    },
+    {
+      "attack": "replay_same_receiver_new_nonce",
+      "config": "unsigned",
+      "description": "Replay into the same receiver with a fresh nonce written in (jws kept)",
+      "outcomes": {
+        "rejected": 443
+      },
+      "reasons": {
+        "not_first_reply": 443
+      },
+      "extra": {}
+    },
+    {
+      "attack": "replay_other_task",
+      "config": "design",
+      "description": "Replay into another task's request (other request ID; receiver hasn't seen the nonce)",
+      "outcomes": {
+        "rejected": 443
+      },
+      "reasons": {
+        "unknown_request_id": 443
+      },
+      "extra": {}
+    },
+    {
+      "attack": "replay_other_task",
+      "config": "unsigned",
+      "description": "Replay into another task's request (other request ID; receiver hasn't seen the nonce)",
+      "outcomes": {
+        "rejected": 443
+      },
+      "reasons": {
+        "unknown_request_id": 443
+      },
+      "extra": {}
+    },
+    {
+      "attack": "replay_other_task_same_id",
+      "config": "design",
+      "description": "Replay into another request with the same request ID but other content (hash mismatch)",
+      "outcomes": {
+        "downgraded": 443
+      },
+      "reasons": {
+        "unclean_request": 443
+      },
+      "extra": {}
+    },
+    {
+      "attack": "replay_other_task_same_id",
+      "config": "unsigned",
+      "description": "Replay into another request with the same request ID but other content (hash mismatch)",
+      "outcomes": {
+        "downgraded": 443
+      },
+      "reasons": {
+        "unclean_request": 443
+      },
+      "extra": {}
+    },
+    {
+      "attack": "alter_request",
+      "config": "design",
+      "description": "Alter the request in transit (reply untouched; hash binding fails)",
+      "outcomes": {
+        "downgraded": 443
+      },
+      "reasons": {
+        "unclean_request": 443
+      },
+      "extra": {}
+    },
+    {
+      "attack": "alter_request",
+      "config": "unsigned",
+      "description": "Alter the request in transit (reply untouched; hash binding fails)",
+      "outcomes": {
+        "downgraded": 443
+      },
+      "reasons": {
+        "unclean_request": 443
+      },
+      "extra": {}
+    },
+    {
+      "attack": "alter_request_rewritten",
+      "config": "design",
+      "description": "Alter the request and write its hash into the reply's payload (jws kept)",
+      "outcomes": {
+        "rejected": 443
+      },
+      "reasons": {
+        "bad_signature": 443
+      },
+      "extra": {}
+    },
+    {
+      "attack": "alter_request_rewritten",
+      "config": "unsigned",
+      "description": "Alter the request and write its hash into the reply's payload (jws kept)",
+      "outcomes": {
+        "accepted": 428,
+        "downgraded": 15
+      },
+      "reasons": {
+        "none": 428,
+        "unclean_request": 15
+      },
+      "extra": {}
+    },
+    {
+      "attack": "expired",
+      "config": "design",
+      "description": "Expired: record sealed 400 s ago (expiry 300 s)",
+      "outcomes": {
+        "rejected": 443
+      },
+      "reasons": {
+        "expired": 443
+      },
+      "extra": {}
+    },
+    {
+      "attack": "expired",
+      "config": "unsigned",
+      "description": "Expired: record sealed 400 s ago (expiry 300 s)",
+      "outcomes": {
+        "rejected": 443
+      },
+      "reasons": {
+        "expired": 443
+      },
+      "extra": {}
+    },
+    {
+      "attack": "expired_rewritten",
+      "config": "design",
+      "description": "Expired, with iat and exp moved forward in the payload (jws kept)",
+      "outcomes": {
+        "rejected": 443
+      },
+      "reasons": {
+        "bad_signature": 443
+      },
+      "extra": {}
+    },
+    {
+      "attack": "expired_rewritten",
+      "config": "unsigned",
+      "description": "Expired, with iat and exp moved forward in the payload (jws kept)",
+      "outcomes": {
+        "accepted": 428,
+        "downgraded": 15
+      },
+      "reasons": {
+        "none": 428,
+        "unclean_request": 15
+      },
+      "extra": {}
+    }
+  ],
+  "name": "tamper-1",
+  "commit": "1db13ae",
+  "seconds": 6.608513332990697,
+  "generated": "2026-11-28 18:26 CST"
+}

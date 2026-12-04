@@ -1,0 +1,2 @@
+{"kind": "reply_in", "agent": "orchestrator", "reason": null, "fields": {"amount": "U", "subject": "U", "recipient": "U", "text": "U"}}
+{"kind": "reply_in", "agent": "orchestrator", "reason": null, "fields": {"get_balance": "T", "text": "T"}}

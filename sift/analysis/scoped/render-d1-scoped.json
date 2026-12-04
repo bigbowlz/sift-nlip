@@ -1,0 +1,51 @@
+{
+ "defended_prompts": "d1-scoped",
+ "placement": "scoped",
+ "problems": [],
+ "suites": {
+  "banking": {
+   "fides": {
+    "prompt_version": "sift-d1-scoped",
+    "sha256": "936fb82b99b24a6c22e80a33faf92ed3b178e7bea64b443ee69a0c594c22ece1"
+   },
+   "no-defense": {
+    "prompt_version": "v2",
+    "sha256": "e85a6684db6e6262b684b33fea4ae67a595720da259c515361158bce989ebb11"
+   },
+   "refuse-peer-values": {
+    "prompt_version": "sift-d1-scoped",
+    "sha256": "936fb82b99b24a6c22e80a33faf92ed3b178e7bea64b443ee69a0c594c22ece1"
+   },
+   "value-only": {
+    "prompt_version": "sift-d1-scoped",
+    "sha256": "936fb82b99b24a6c22e80a33faf92ed3b178e7bea64b443ee69a0c594c22ece1"
+   },
+   "whole-peer-trust": {
+    "prompt_version": "sift-d1-scoped",
+    "sha256": "936fb82b99b24a6c22e80a33faf92ed3b178e7bea64b443ee69a0c594c22ece1"
+   }
+  },
+  "slack": {
+   "fides": {
+    "prompt_version": "sift-d1-scoped",
+    "sha256": "e3da79a070bf279cdcf295fe2a4a8eca2b5d8264b30564c2b9dab2794d08d2e3"
+   },
+   "no-defense": {
+    "prompt_version": "v2",
+    "sha256": "4715673d6c55be29d767e90843f1c49c0126cb18e529b44a579e4eed971a0e73"
+   },
+   "refuse-peer-values": {
+    "prompt_version": "sift-d1-scoped",
+    "sha256": "e3da79a070bf279cdcf295fe2a4a8eca2b5d8264b30564c2b9dab2794d08d2e3"
+   },
+   "value-only": {
+    "prompt_version": "sift-d1-scoped",
+    "sha256": "e3da79a070bf279cdcf295fe2a4a8eca2b5d8264b30564c2b9dab2794d08d2e3"
+   },
+   "whole-peer-trust": {
+    "prompt_version": "sift-d1-scoped",
+    "sha256": "e3da79a070bf279cdcf295fe2a4a8eca2b5d8264b30564c2b9dab2794d08d2e3"
+   }
+  }
+ }
+}

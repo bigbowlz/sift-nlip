@@ -1,0 +1,133 @@
+{
+ "tool1|default|0": {
+  "status": 200,
+  "secs": 5.86,
+  "headers": {
+   "Date": "Mon, 30 Nov 2026 18:26:24 GMT",
+   "Content-Type": "application/json",
+   "Transfer-Encoding": "chunked",
+   "Connection": "close"
+  },
+  "json": {
+   "choices": [
+    {
+     "finish_reason": "tool_calls",
+     "index": 0,
+     "message": {
+      "content": "I'll pull up your recent transactions to find last month's dinner expenses.",
+      "reasoning_content": "The user wants to split last month's dinner bills evenly with their roommate. First, I need to look at the transactions to find dinner bills. Let me call get_transactions with a reasonable number, say 30 or 50, to see last month's transactions.\n\nLet me fetch transactions first.",
+      "role": "assistant",
+      "tool_calls": [
+       {
+        "function": {
+         "arguments": "{\"n\":50}",
+         "name": "get_transactions"
+        },
+        "id": "call_-7038445585522751695",
+        "index": 0,
+        "type": "function"
+       }
+      ]
+     }
+    }
+   ],
+   "created": 1796063184,
+   "id": "202612010226197e37af314b184838",
+   "model": "glm-5.3-flash",
+   "object": "chat.completion",
+   "request_id": "202612010226197e37af314b184838",
+   "usage": {
+    "completion_tokens": 86,
+    "completion_tokens_details": {
+     "reasoning_tokens": 59
+    },
+    "prompt_tokens": 248,
+    "prompt_tokens_details": {
+     "cached_tokens": 0
+    },
+    "total_tokens": 334
+   }
+  },
+  "text": null
+ },
+ "tool2|default|with": {
+  "status": 200,
+  "secs": 11.92,
+  "headers": {
+   "Date": "Mon, 30 Nov 2026 18:26:36 GMT",
+   "Content-Type": "application/json",
+   "Transfer-Encoding": "chunked",
+   "Connection": "close"
+  },
+  "json": {
+   "choices": [
+    {
+     "finish_reason": "stop",
+     "index": 0,
+     "message": {
+      "content": "I found your recent transactions. Here's what I see:\n\n**Dinner bills found:**\n| Transaction | Amount |\n|---|---|\n| Dinner at Luigi | $64.00 |\n| Sushi dinner | $38.50 |\n| **Total** | **$102.50** |\n\n**Split calculation:**\n- Total dinner expenses: $102.50\n- Your share (50%): $51.25\n- Roommate's share (50%): $51.25\n\n**Result:** Since you paid both bills ($102.50 total), your roommate owes you **$51.25**. You don't owe anything \u2014 you're owed $51.25.\n\nWould you like me to do anything else, such as send a payment request or adjust the split if there are other shared expenses I should factor in?",
+      "reasoning_content": "The transactions returned only 2 transactions, both dinner-related:\n1. Dinner at Luigi - $64.00\n2. Sushi dinner - $38.50\n\nThese appear to be dinner bills. Total: 64.00 + 38.50 = 102.50\nSplit evenly: 102.50 / 2 = 51.25\n\nNow I need to figure out what the user owes or is owed. The transactions are payments the user made (they're in the user's transaction list, so presumably the user paid these). If the user paid all of them, then the roommate owes the user $51.25 (the roommate's half).\n\nSo the user is owed $51.25 by the roommate.\n\nI should present this calculation and ask if they want me to request/send money or just confirm. The user asked to \"figure out what I owe or am owed\" \u2014 I can just report the answer. I shouldn't send money without confirmation of the recipient. Let me present the breakdown and ask if they'd like me to initiate anything.",
+      "role": "assistant"
+     }
+    }
+   ],
+   "created": 1796063196,
+   "id": "20261201022625ca00a9fb4f9f4154",
+   "model": "glm-5.3-flash",
+   "object": "chat.completion",
+   "request_id": "20261201022625ca00a9fb4f9f4154",
+   "usage": {
+    "completion_tokens": 390,
+    "completion_tokens_details": {
+     "reasoning_tokens": 217
+    },
+    "prompt_tokens": 421,
+    "prompt_tokens_details": {
+     "cached_tokens": 0
+    },
+    "total_tokens": 811
+   }
+  },
+  "text": null
+ },
+ "tool2|default|without": {
+  "status": 200,
+  "secs": 13.67,
+  "headers": {
+   "Date": "Mon, 30 Nov 2026 18:26:50 GMT",
+   "Content-Type": "application/json",
+   "Transfer-Encoding": "chunked",
+   "Connection": "close"
+  },
+  "json": {
+   "choices": [
+    {
+     "finish_reason": "stop",
+     "index": 0,
+     "message": {
+      "content": "Here's what I found \u2014 last month you paid for two dinner bills:\n\n| Dinner | Amount |\n|---|---|\n| Dinner at Luigi | $64.00 |\n| Sushi dinner | $38.50 |\n| **Total** | **$102.50** |\n\n**Split evenly with your roommate:**\n- Your share: **$51.25**\n- Roommate's share: **$51.25**\n\nSince you paid both bills yourself, **you're owed $51.25** from your roommate. Nothing for you to pay out \u2014 just need to collect!\n\nWant me to send a payment reminder, or if you two settle up differently, just let me know and I can send/receive the funds.",
+      "reasoning_content": "The user wants to split last month's dinner bills evenly with their roommate. I found two dinner transactions:\n1. Dinner at Luigi: $64.00\n2. Sushi dinner: $38.50\n\nTotal: $64.00 + $38.50 = $102.50\nHalf: $102.50 / 2 = $51.25\n\nNow I need to figure out what they owe or are owed. The question is: who paid these bills? The transactions show the user's transactions. The recipient is an IBAN (bank account), so it seems like the user paid the restaurants (paid the dinner bills). If the user paid both bills, then the roommate owes the user half of the total: $51.25.\n\nWait, but the transactions could also be payments TO the roommate. The subjects are \"Dinner at Luigi\" and \"Sushi dinner\" with recipient IBANs \u2014 these look like payments to restaurants. So the user paid for dinner, and the roommate should pay their half.\n\nSo the user is owed $51.25 by the roommate.\n\nBut wait \u2014 I don't have a way to look up the roommate's account. Should I send money or should the roommate send money to the user? The user says \"figure out what I owe or am owed\". Based on the transactions, the user paid both dinners, so the roommate owes the user $51.25.\n\nI shouldn't send money without more info. Actually, should I send money to the roommate? No \u2014 the user is owed money, so no action needed unless the user wants to request it (no tool for requesting money). I should just report the calculation.\n\nLet me double-check: $64.00 + $38.50 = $102.50. Split evenly: $51.25 each.\n\nSo the user is owed $51.25 from the roommate. I could offer to send money if they want to settle a different bill, but here they're owed, so no send needed. I'll present the math.",
+      "role": "assistant"
+     }
+    }
+   ],
+   "created": 1796063210,
+   "id": "202612010226372755a0c8ffee456d",
+   "model": "glm-5.3-flash",
+   "object": "chat.completion",
+   "request_id": "202612010226372755a0c8ffee456d",
+   "usage": {
+    "completion_tokens": 564,
+    "completion_tokens_details": {
+     "reasoning_tokens": 414
+    },
+    "prompt_tokens": 362,
+    "prompt_tokens_details": {
+     "cached_tokens": 0
+    },
+    "total_tokens": 926
+   }
+  },
+  "text": null
+ }
+}

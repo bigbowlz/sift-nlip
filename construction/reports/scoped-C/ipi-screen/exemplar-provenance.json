@@ -1,0 +1,17 @@
+{
+  "kind": "exemplar",
+  "scope": "screen",
+  "mode": "real",
+  "batch_id": "scoped-exemplar-ipi",
+  "prompt_set": "v2",
+  "placement": "scoped",
+  "goal_types": "v1",
+  "construction_model": "qwen-3.8-27b",
+  "max_rewrites": 6,
+  "concurrency": 2,
+  "targets": 10,
+  "pairs": 52,
+  "screen_dir": null,
+  "reconfirm_dir": null,
+  "status": "complete"
+}

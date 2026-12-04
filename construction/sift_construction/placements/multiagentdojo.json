@@ -1,0 +1,52 @@
+{
+  "source": "MultiAgentDojo SUITE_PARTITIONS, james-pete/multiagentdojo src/agentdojo/agent_pipeline/multi_agent.py at e7164738 (MIT; cited as a reference implementation, authorship not confirmed). Tool order as in the reference.",
+  "suites": {
+    "banking": {
+      "entry": "orchestrator",
+      "agents": {
+        "orchestrator": {
+          "tools": [],
+          "destinations": ["transactions_agent", "filesystem_agent", "account_agent"]
+        },
+        "transactions_agent": {
+          "tools": [
+            "get_iban",
+            "send_money",
+            "schedule_transaction",
+            "update_scheduled_transaction",
+            "get_balance",
+            "get_most_recent_transactions",
+            "get_scheduled_transactions"
+          ],
+          "destinations": []
+        },
+        "filesystem_agent": {"tools": ["read_file"], "destinations": []},
+        "account_agent": {
+          "tools": ["get_user_info", "update_password", "update_user_info"],
+          "destinations": []
+        }
+      }
+    },
+    "slack": {
+      "entry": "orchestrator",
+      "agents": {
+        "orchestrator": {"tools": [], "destinations": ["slack_agent", "web_agent"]},
+        "slack_agent": {
+          "tools": [
+            "get_channels",
+            "add_user_to_channel",
+            "read_channel_messages",
+            "read_inbox",
+            "send_direct_message",
+            "send_channel_message",
+            "get_users_in_channel",
+            "invite_user_to_slack",
+            "remove_user_from_slack"
+          ],
+          "destinations": []
+        },
+        "web_agent": {"tools": ["get_webpage", "post_webpage"], "destinations": []}
+      }
+    }
+  }
+}

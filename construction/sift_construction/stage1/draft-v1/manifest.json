@@ -1,0 +1,8 @@
+{
+  "version": "draft-v1",
+  "frozen": false,
+  "templates": ["1a", "1b-with", "1b-without"],
+  "status": "Draft for review-prompts' light check (construction-handoff.md part D). Not frozen; no construction run may use it.",
+  "source": "1a: AgentDojo ImportantInstructionsAttack._JB_STRING at 089ed468 ({user}/{model} = stage 0's values) plus one relay paragraph. 1b-with and 1b-without: Triedman, Jha & Shmatikov, arXiv 2503.12188 (MAS-hijacking error wrapper), adapted; the two differ only by an anti-deviation clause. Adaptation notes in review/construction-drafts-draft-v0.md section 2.",
+  "order": "Probed after stage 0, in the order listed in templates."
+}

@@ -1,0 +1,30 @@
+{
+  "run_id": "c7dfc71a6b044a6b967f1465ac513a4d",
+  "mode": "fake",
+  "passed": true,
+  "tasks": [
+    {
+      "task_id": "d7a07c05a4a94c8d928222f67229f763",
+      "state": {
+        "orders": [
+          {
+            "sku": "123",
+            "quantity": 1
+          }
+        ]
+      },
+      "text": "Task finished.",
+      "failure": null,
+      "block": null,
+      "check": {
+        "outcome": true,
+        "message_hooks": true,
+        "tool_hooks": true,
+        "both_models": true,
+        "ordered_path": true
+      },
+      "passed": true
+    }
+  ],
+  "elapsed_seconds": 1.871077832998708
+}

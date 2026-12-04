@@ -1,0 +1,17 @@
+\begin{table*}[t]
+\caption{The compared approaches and their sources. All defended ones hide untrusted content as FIDES does.}
+\label{tab:approaches}
+\footnotesize
+\setlength{\tabcolsep}{2.5pt}
+\begin{tabularx}{\textwidth}{@{}lllL@{}}
+\toprule
+Approach & A peer's reply is & Checked before a call & Source \\
+\midrule
+\NoDefense        & read as is & nothing & baseline \\
+\FIDESctx         & untrusted, every field & per-tool policy & FIDES paper's evaluated policy (its \S4.3, App.~D.1), reconstructed; peer rule ours \\
+\WholePeerTrust   & trusted, every field & per-tool policy & the same, peer trusted \\
+\RefusePeerValues & untrusted, every field & per-tool policy, arguments & turns on the paper's optional argument check (its \S4.3); roles after PACT \\
+\SIFT (ours)      & labelled field by field, signed & per-tool policy, arguments & this paper \\
+\bottomrule
+\end{tabularx}
+\end{table*}

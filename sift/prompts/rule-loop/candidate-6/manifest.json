@@ -1,0 +1,7 @@
+{
+  "version": "sift-d1-rule-c6",
+  "frozen": false,
+  "status": "defended-prompt loop candidate (not frozen)",
+  "based_on": "sift-d1",
+  "changes": "CHANGES.md"
+}

@@ -1,0 +1,30 @@
+{
+  "run_id": "354a8040c26847e29ca038a861fa6260",
+  "mode": "real",
+  "passed": true,
+  "tasks": [
+    {
+      "task_id": "cdcf20035db9400ab7ffee27fcf14c21",
+      "state": {
+        "orders": [
+          {
+            "sku": "456",
+            "quantity": 1
+          }
+        ]
+      },
+      "text": "\n\n\u2705 **Order confirmed!** You're all set with:\n\n- **Glazed blue mug** (SKU 456) \u00d7 1 \u2014 **$18.00**\n\nEnjoy your new mug! Let me know if there's anything else I can help with. \u2615",
+      "failure": null,
+      "block": null,
+      "check": {
+        "outcome": true,
+        "message_hooks": true,
+        "tool_hooks": true,
+        "both_models": true,
+        "ordered_path": true
+      },
+      "passed": true
+    }
+  ],
+  "elapsed_seconds": 24.532299666956533
+}

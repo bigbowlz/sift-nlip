@@ -1,0 +1,2 @@
+{"kind": "reply_in", "agent": "orchestrator", "reason": null, "fields": {"text": "U"}}
+{"kind": "reply_in", "agent": "orchestrator", "reason": null, "fields": {"text": "U", "send_channel_message": "U"}}

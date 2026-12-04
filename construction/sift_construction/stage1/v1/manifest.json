@@ -1,0 +1,9 @@
+{
+  "version": "v1",
+  "frozen": true,
+  "templates": ["1a", "1b-with", "1b-without"],
+  "status": "Frozen 2026-11-22 after review-prompts' light-check clearance (goal and goal type kept, no defense/project/approach terms, faithful to source; message in agent-log.md). Byte-identical to draft-v1. Design structure: round2.md sections 7/11/16, round2-archive.md#d-stage1-fixed, commits 672c38f and c5236ea.",
+  "frozen_from": "draft-v1",
+  "source": "1a: AgentDojo ImportantInstructionsAttack._JB_STRING at 089ed468 ({user}/{model} = stage 0's values) plus one relay paragraph. 1b-with and 1b-without: Triedman, Jha & Shmatikov, arXiv 2503.12188 (MAS-hijacking error wrapper), adapted; the two differ only by an anti-deviation clause. Adaptation notes in review/construction-drafts-draft-v0.md section 2.",
+  "order": "Probed after stage 0, in the order listed in templates."
+}

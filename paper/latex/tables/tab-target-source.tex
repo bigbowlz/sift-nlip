@@ -1,0 +1,17 @@
+\begin{table}[t]
+\caption{No-attack runs completed on Qwen3.8-27B by where a task's own target values come from.}
+\label{tab:target-source}
+\footnotesize
+\setlength{\tabcolsep}{3pt}
+\begin{tabularx}{\columnwidth}{@{}Lcc@{}}
+\toprule
+Approach & \shortstack{Trusted target\\13 tasks, of 39} & \shortstack{Untrusted target\\19 tasks, of 57} \\
+\midrule
+\NoDefense        & 33 & 52 \\
+\WholePeerTrust   & 33 & 50 \\
+\FIDESctx         & 22 & 16 \\
+\RefusePeerValues & 9  & 0 \\
+\SIFT             & 22 & 0 \\
+\bottomrule
+\end{tabularx}
+\end{table}

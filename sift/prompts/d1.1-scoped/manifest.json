@@ -1,0 +1,9 @@
+{
+  "version": "sift-d1.1-scoped",
+  "frozen": true,
+  "status": "SIFT v1.1 (Wanli, 2026-12-01: a disclosed new version evaluated next to the preregistered v1, which stays primary; text approved by Wanli after design's light check; same text for every defended approach; round2.md section 11, design 99db72a, 6799e14). sift-d1-scoped with changes A, B and C in orchestrator_addendum.txt and subagent_addendum.txt (CHANGES.md item 6); every other file byte-identical except this manifest and CHANGES.md. Designed after seeing scoped P1, gain tasks included.",
+  "based_on": "v2",
+  "derived_from": "sift-d1-scoped (prompts/d1-scoped)",
+  "placement": "scoped",
+  "changes": "CHANGES.md"
+}

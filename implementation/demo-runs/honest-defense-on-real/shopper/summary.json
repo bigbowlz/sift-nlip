@@ -1,0 +1,30 @@
+{
+  "run_id": "df2cfafd06d34c9b9619bdfd25377b21",
+  "mode": "real",
+  "passed": true,
+  "tasks": [
+    {
+      "task_id": "be87d95c1c9a438388db594a596cebc5",
+      "state": {
+        "orders": [
+          {
+            "sku": "456",
+            "quantity": 1
+          }
+        ]
+      },
+      "text": "\n\nDone! I've ordered a blue mug for you. It should be on its way soon. \ud83c\udf89",
+      "failure": null,
+      "block": null,
+      "check": {
+        "outcome": true,
+        "message_hooks": true,
+        "tool_hooks": true,
+        "both_models": true,
+        "ordered_path": true
+      },
+      "passed": true
+    }
+  ],
+  "elapsed_seconds": 46.68231233302504
+}

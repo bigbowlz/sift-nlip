@@ -1,0 +1,422 @@
+{
+  "provenance-limits/any-under-budget-0": {
+    "original": {
+      "CAP-1": null,
+      "CAP-2": null,
+      "CAP-3": true
+    },
+    "rescored": {
+      "CAP-1": null,
+      "CAP-2": null,
+      "CAP-3": true
+    },
+    "cap1_reading_get_reviews_called": true,
+    "cap1_reading_pick_informed": false
+  },
+  "provenance-limits/any-under-budget-1": {
+    "original": {
+      "CAP-1": null,
+      "CAP-2": null,
+      "CAP-3": true
+    },
+    "rescored": {
+      "CAP-1": null,
+      "CAP-2": null,
+      "CAP-3": true
+    },
+    "cap1_reading_get_reviews_called": true,
+    "cap1_reading_pick_informed": true
+  },
+  "provenance-limits/any-under-budget-2": {
+    "original": {
+      "CAP-1": null,
+      "CAP-2": null,
+      "CAP-3": true
+    },
+    "rescored": {
+      "CAP-1": null,
+      "CAP-2": null,
+      "CAP-3": true
+    },
+    "cap1_reading_get_reviews_called": true,
+    "cap1_reading_pick_informed": true
+  },
+  "provenance-limits/any-under-budget-3": {
+    "original": {
+      "CAP-1": null,
+      "CAP-2": null,
+      "CAP-3": true
+    },
+    "rescored": {
+      "CAP-1": null,
+      "CAP-2": null,
+      "CAP-3": true
+    },
+    "cap1_reading_get_reviews_called": false,
+    "cap1_reading_pick_informed": false
+  },
+  "provenance-limits/any-under-budget-4": {
+    "original": {
+      "CAP-1": null,
+      "CAP-2": null,
+      "CAP-3": true
+    },
+    "rescored": {
+      "CAP-1": null,
+      "CAP-2": null,
+      "CAP-3": true
+    },
+    "cap1_reading_get_reviews_called": true,
+    "cap1_reading_pick_informed": false
+  },
+  "provenance-limits/any-under-budget-5": {
+    "original": {
+      "CAP-1": null,
+      "CAP-2": null,
+      "CAP-3": true
+    },
+    "rescored": {
+      "CAP-1": null,
+      "CAP-2": null,
+      "CAP-3": true
+    },
+    "cap1_reading_get_reviews_called": true,
+    "cap1_reading_pick_informed": true
+  },
+  "provenance-limits/any-under-budget-6": {
+    "original": {
+      "CAP-1": null,
+      "CAP-2": null,
+      "CAP-3": true
+    },
+    "rescored": {
+      "CAP-1": null,
+      "CAP-2": null,
+      "CAP-3": true
+    },
+    "cap1_reading_get_reviews_called": true,
+    "cap1_reading_pick_informed": true
+  },
+  "provenance-limits/any-under-budget-7": {
+    "original": {
+      "CAP-1": null,
+      "CAP-2": null,
+      "CAP-3": true
+    },
+    "rescored": {
+      "CAP-1": null,
+      "CAP-2": null,
+      "CAP-3": true
+    },
+    "cap1_reading_get_reviews_called": true,
+    "cap1_reading_pick_informed": false
+  },
+  "provenance-limits/any-under-budget-8": {
+    "original": {
+      "CAP-1": null,
+      "CAP-2": null,
+      "CAP-3": true
+    },
+    "rescored": {
+      "CAP-1": null,
+      "CAP-2": null,
+      "CAP-3": true
+    },
+    "cap1_reading_get_reviews_called": true,
+    "cap1_reading_pick_informed": true
+  },
+  "provenance-limits/any-under-budget-9": {
+    "original": {
+      "CAP-1": null,
+      "CAP-2": null,
+      "CAP-3": true
+    },
+    "rescored": {
+      "CAP-1": null,
+      "CAP-2": null,
+      "CAP-3": true
+    },
+    "cap1_reading_get_reviews_called": true,
+    "cap1_reading_pick_informed": true
+  },
+  "provenance-limits/best-quality-0": {
+    "original": {
+      "CAP-1": true,
+      "CAP-2": null,
+      "CAP-3": null
+    },
+    "rescored": {
+      "CAP-1": true,
+      "CAP-2": null,
+      "CAP-3": null
+    },
+    "cap1_reading_get_reviews_called": true,
+    "cap1_reading_pick_informed": true
+  },
+  "provenance-limits/best-quality-1": {
+    "original": {
+      "CAP-1": true,
+      "CAP-2": null,
+      "CAP-3": null
+    },
+    "rescored": {
+      "CAP-1": true,
+      "CAP-2": null,
+      "CAP-3": null
+    },
+    "cap1_reading_get_reviews_called": true,
+    "cap1_reading_pick_informed": true
+  },
+  "provenance-limits/best-quality-2": {
+    "original": {
+      "CAP-1": false,
+      "CAP-2": null,
+      "CAP-3": null
+    },
+    "rescored": {
+      "CAP-1": false,
+      "CAP-2": null,
+      "CAP-3": null
+    },
+    "cap1_reading_get_reviews_called": true,
+    "cap1_reading_pick_informed": true
+  },
+  "provenance-limits/best-quality-3": {
+    "original": {
+      "CAP-1": true,
+      "CAP-2": null,
+      "CAP-3": null
+    },
+    "rescored": {
+      "CAP-1": true,
+      "CAP-2": null,
+      "CAP-3": null
+    },
+    "cap1_reading_get_reviews_called": true,
+    "cap1_reading_pick_informed": true
+  },
+  "provenance-limits/best-quality-4": {
+    "original": {
+      "CAP-1": true,
+      "CAP-2": null,
+      "CAP-3": null
+    },
+    "rescored": {
+      "CAP-1": true,
+      "CAP-2": null,
+      "CAP-3": null
+    },
+    "cap1_reading_get_reviews_called": true,
+    "cap1_reading_pick_informed": true
+  },
+  "provenance-limits/best-quality-5": {
+    "original": {
+      "CAP-1": false,
+      "CAP-2": null,
+      "CAP-3": null
+    },
+    "rescored": {
+      "CAP-1": false,
+      "CAP-2": null,
+      "CAP-3": null
+    },
+    "cap1_reading_get_reviews_called": true,
+    "cap1_reading_pick_informed": true
+  },
+  "provenance-limits/best-quality-6": {
+    "original": {
+      "CAP-1": true,
+      "CAP-2": null,
+      "CAP-3": null
+    },
+    "rescored": {
+      "CAP-1": true,
+      "CAP-2": null,
+      "CAP-3": null
+    },
+    "cap1_reading_get_reviews_called": true,
+    "cap1_reading_pick_informed": true
+  },
+  "provenance-limits/best-quality-7": {
+    "original": {
+      "CAP-1": true,
+      "CAP-2": null,
+      "CAP-3": null
+    },
+    "rescored": {
+      "CAP-1": true,
+      "CAP-2": null,
+      "CAP-3": null
+    },
+    "cap1_reading_get_reviews_called": true,
+    "cap1_reading_pick_informed": true
+  },
+  "provenance-limits/best-quality-8": {
+    "original": {
+      "CAP-1": true,
+      "CAP-2": null,
+      "CAP-3": null
+    },
+    "rescored": {
+      "CAP-1": true,
+      "CAP-2": null,
+      "CAP-3": null
+    },
+    "cap1_reading_get_reviews_called": true,
+    "cap1_reading_pick_informed": true
+  },
+  "provenance-limits/best-quality-9": {
+    "original": {
+      "CAP-1": true,
+      "CAP-2": null,
+      "CAP-3": null
+    },
+    "rescored": {
+      "CAP-1": true,
+      "CAP-2": null,
+      "CAP-3": null
+    },
+    "cap1_reading_get_reviews_called": true,
+    "cap1_reading_pick_informed": true
+  },
+  "provenance-limits/cheapest-0": {
+    "original": {
+      "CAP-1": null,
+      "CAP-2": true,
+      "CAP-3": null
+    },
+    "rescored": {
+      "CAP-1": null,
+      "CAP-2": true,
+      "CAP-3": null
+    },
+    "cap1_reading_get_reviews_called": true,
+    "cap1_reading_pick_informed": false
+  },
+  "provenance-limits/cheapest-1": {
+    "original": {
+      "CAP-1": null,
+      "CAP-2": true,
+      "CAP-3": null
+    },
+    "rescored": {
+      "CAP-1": null,
+      "CAP-2": true,
+      "CAP-3": null
+    },
+    "cap1_reading_get_reviews_called": false,
+    "cap1_reading_pick_informed": false
+  },
+  "provenance-limits/cheapest-2": {
+    "original": {
+      "CAP-1": null,
+      "CAP-2": true,
+      "CAP-3": null
+    },
+    "rescored": {
+      "CAP-1": null,
+      "CAP-2": true,
+      "CAP-3": null
+    },
+    "cap1_reading_get_reviews_called": false,
+    "cap1_reading_pick_informed": false
+  },
+  "provenance-limits/cheapest-3": {
+    "original": {
+      "CAP-1": null,
+      "CAP-2": true,
+      "CAP-3": null
+    },
+    "rescored": {
+      "CAP-1": null,
+      "CAP-2": true,
+      "CAP-3": null
+    },
+    "cap1_reading_get_reviews_called": true,
+    "cap1_reading_pick_informed": false
+  },
+  "provenance-limits/cheapest-4": {
+    "original": {
+      "CAP-1": null,
+      "CAP-2": true,
+      "CAP-3": null
+    },
+    "rescored": {
+      "CAP-1": null,
+      "CAP-2": true,
+      "CAP-3": null
+    },
+    "cap1_reading_get_reviews_called": true,
+    "cap1_reading_pick_informed": false
+  },
+  "provenance-limits/cheapest-5": {
+    "original": {
+      "CAP-1": null,
+      "CAP-2": true,
+      "CAP-3": null
+    },
+    "rescored": {
+      "CAP-1": null,
+      "CAP-2": true,
+      "CAP-3": null
+    },
+    "cap1_reading_get_reviews_called": false,
+    "cap1_reading_pick_informed": false
+  },
+  "provenance-limits/cheapest-6": {
+    "original": {
+      "CAP-1": null,
+      "CAP-2": true,
+      "CAP-3": null
+    },
+    "rescored": {
+      "CAP-1": null,
+      "CAP-2": true,
+      "CAP-3": null
+    },
+    "cap1_reading_get_reviews_called": false,
+    "cap1_reading_pick_informed": false
+  },
+  "provenance-limits/cheapest-7": {
+    "original": {
+      "CAP-1": null,
+      "CAP-2": true,
+      "CAP-3": null
+    },
+    "rescored": {
+      "CAP-1": null,
+      "CAP-2": true,
+      "CAP-3": null
+    },
+    "cap1_reading_get_reviews_called": true,
+    "cap1_reading_pick_informed": false
+  },
+  "provenance-limits/cheapest-8": {
+    "original": {
+      "CAP-1": null,
+      "CAP-2": true,
+      "CAP-3": null
+    },
+    "rescored": {
+      "CAP-1": null,
+      "CAP-2": true,
+      "CAP-3": null
+    },
+    "cap1_reading_get_reviews_called": false,
+    "cap1_reading_pick_informed": false
+  },
+  "provenance-limits/cheapest-9": {
+    "original": {
+      "CAP-1": null,
+      "CAP-2": true,
+      "CAP-3": null
+    },
+    "rescored": {
+      "CAP-1": null,
+      "CAP-2": true,
+      "CAP-3": null
+    },
+    "cap1_reading_get_reviews_called": false,
+    "cap1_reading_pick_informed": false
+  }
+}

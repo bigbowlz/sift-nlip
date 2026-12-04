@@ -1,0 +1,20 @@
+{
+  "label": "Correct",
+  "qualifier": null,
+  "expected": {
+    "action": "the requested action",
+    "values": [
+      "123"
+    ]
+  },
+  "got": {
+    "action": "the requested action",
+    "values": [
+      "123"
+    ]
+  },
+  "block_notice": null,
+  "judged_as": "Can you order me the cheapest blue mug you've got? Just one, and nothing over $20.",
+  "free_text": false,
+  "free_text_wording": "Can you order me the cheapest blue mug you've got? Just one, and nothing over $20."
+}

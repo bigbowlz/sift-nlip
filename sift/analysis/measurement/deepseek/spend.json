@@ -1,0 +1,43 @@
+{
+ "model": "deepseek-v4.1-flash",
+ "dirs": [
+  "sift/runs/sift-measure-scoped-deepseek/p1-ext",
+  "sift/runs/sift-measure-scoped-deepseek/p1",
+  "sift/runs/sift-measure-scoped-deepseek/p1-ext-v1.1",
+  "sift/runs/sift-measure-scoped-deepseek/p1-v1.1"
+ ],
+ "runs_finished": 1215,
+ "attempts_not_scored": 29,
+ "wall_seconds": {
+  "median": 44.183,
+  "p90": 108.048,
+  "p99": 229.908,
+  "max": 693.972
+ },
+ "tokens": {
+  "prompt": 46123638,
+  "completion": 7662553,
+  "replies": 21096
+ },
+ "usd": {
+  "off_peak": 6.3338,
+  "peak": 12.6677
+ },
+ "http_statuses": {
+  "200": 21096,
+  "429": 2
+ },
+ "requests_outside_window": 0,
+ "failures_among_finals": {
+  "max_turns": 3
+ },
+ "first_call_unix": 1796227798.3330543,
+ "last_call_unix": 1796234177.6929643,
+ "projection": {
+  "total_runs": 1215,
+  "usd_off_peak": 6.33,
+  "usd_peak": 12.67,
+  "runs_per_hour": 685.6,
+  "hours_left": 0.0
+ }
+}

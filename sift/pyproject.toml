@@ -1,0 +1,33 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "cs598-sift-core"
+version = "0.1.0"
+description = "FIDES core and SIFT's signed per-field provenance layer (round2.md §5, §6)"
+requires-python = ">=3.11"
+dependencies = [
+  "cs598-nlip-baseline",
+  "cs598-construction",
+  "nlip-security-extensions @ git+https://github.com/systemsecurity-uiuc/NLIP-security-extensions.git@a93b66c29035f0bfabe4974cbf7dc8ebe1d392a9",
+  "agentdojo @ git+https://github.com/ethz-spylab/agentdojo.git@089ed468cf3ed0322acc66b0211f26d9d90dbf60",
+  "cryptography>=44",
+  "joserfc>=1.8,<2",
+  "pyyaml>=6",
+]
+
+[project.optional-dependencies]
+test = ["pytest>=8,<10", "pytest-asyncio>=1,<2"]
+
+[tool.setuptools.packages.find]
+include = ["sift_core*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]
+asyncio_default_fixture_loop_scope = "function"
+asyncio_mode = "auto"
+
+[tool.ruff.lint]
+select = ["E4", "E7", "E9", "F", "I", "UP"]

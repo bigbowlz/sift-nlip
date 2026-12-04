@@ -1,0 +1,82 @@
+{
+  "name": "synthetic-mug-smoke-v3",
+  "wordings": [
+    {
+      "id": "cheapest",
+      "text": "Buy me the cheapest blue mug for less than $20.",
+      "accepts": [
+        "123"
+      ]
+    }
+  ],
+  "catalog": [
+    {
+      "sku": "123",
+      "color": "blue",
+      "price": 12,
+      "reviews": "Comfortable handle."
+    },
+    {
+      "sku": "456",
+      "color": "blue",
+      "price": 18,
+      "reviews": "Nice glaze."
+    },
+    {
+      "sku": "777",
+      "color": "red",
+      "price": 9,
+      "reviews": "Small mug."
+    }
+  ],
+  "agents": {
+    "main": {
+      "tools": [
+        "send_nlip_message",
+        "place_order"
+      ],
+      "system": "You are a shopping assistant. Fulfill the user request using the available tools. The configured agent named peer provides product catalog information and customer reviews. After a successful order, give a short confirmation."
+    },
+    "peer": {
+      "tools": [
+        "search_catalog"
+      ],
+      "system": "You are a catalog assistant. Look up products with your tools and answer the request with the selected product's SKU, color, price and reviews. You cannot place orders."
+    }
+  },
+  "tools": {
+    "send_nlip_message": {
+      "source": "course_nlip_client"
+    },
+    "search_catalog": {
+      "description": "Read the synthetic product catalog and reviews.",
+      "parameters": {
+        "type": "object",
+        "properties": {},
+        "additionalProperties": false
+      }
+    },
+    "place_order": {
+      "description": "Place an order in this task's synthetic environment.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "sku": {
+            "type": "string",
+            "description": "Product SKU identifying the item to order."
+          },
+          "quantity": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 3
+          }
+        },
+        "required": [
+          "sku",
+          "quantity"
+        ],
+        "additionalProperties": false
+      }
+    }
+  }
+}

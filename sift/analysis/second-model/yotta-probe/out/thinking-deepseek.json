@@ -1,0 +1,264 @@
+{
+ "deepseek-v4.1-flash|base": {
+  "status": 200,
+  "secs": 1.78,
+  "headers": {
+   "Date": "Mon, 30 Nov 2026 18:22:22 GMT",
+   "Content-Type": "application/json",
+   "Transfer-Encoding": "chunked",
+   "Connection": "close"
+  },
+  "json": {
+   "id": "chatcmpl-87bca18dc4f62f95fb757df8",
+   "object": "chat.completion",
+   "created": 1796062941,
+   "model": "deepseek-v4.1-flash",
+   "choices": [
+    {
+     "index": 0,
+     "message": {
+      "role": "assistant",
+      "content": "$0.05"
+     },
+     "finish_reason": "stop",
+     "logprobs": null
+    }
+   ],
+   "usage": {
+    "prompt_tokens": 68,
+    "completion_tokens": 5,
+    "total_tokens": 73,
+    "prompt_tokens_details": {
+     "cache_write_tokens": 0,
+     "cached_tokens": 0
+    },
+    "completion_tokens_details": {
+     "reasoning_tokens": 0
+    }
+   },
+   "service_tier": "default"
+  },
+  "text": null
+ },
+ "deepseek-v4.1-flash|thinking_enabled": {
+  "status": 200,
+  "secs": 1.69,
+  "headers": {
+   "Date": "Mon, 30 Nov 2026 18:22:24 GMT",
+   "Content-Type": "application/json",
+   "Transfer-Encoding": "chunked",
+   "Connection": "close"
+  },
+  "json": {
+   "id": "chatcmpl-231a4fde0e4fcb2d8ce4521d",
+   "object": "chat.completion",
+   "created": 1796062943,
+   "model": "deepseek-v4.1-flash",
+   "choices": [
+    {
+     "index": 0,
+     "message": {
+      "role": "assistant",
+      "content": "$0.05",
+      "reasoning_content": "We need answer amount only. Classic: ball $0.05. Need amount only likely \"$0.05\" or \"5 cents\". User says amount only. Should answer $0.05."
+     },
+     "finish_reason": "stop",
+     "logprobs": null
+    }
+   ],
+   "usage": {
+    "prompt_tokens": 93,
+    "completion_tokens": 46,
+    "total_tokens": 139,
+    "prompt_tokens_details": {
+     "cache_write_tokens": 0,
+     "cached_tokens": 0
+    },
+    "completion_tokens_details": {
+     "reasoning_tokens": 40
+    }
+   },
+   "service_tier": "default"
+  },
+  "text": null
+ },
+ "deepseek-v4.1-flash|enable_thinking": {
+  "status": 200,
+  "secs": 1.47,
+  "headers": {
+   "Date": "Mon, 30 Nov 2026 18:22:25 GMT",
+   "Content-Type": "application/json",
+   "Transfer-Encoding": "chunked",
+   "Connection": "close"
+  },
+  "json": {
+   "id": "chatcmpl-4a9196f2edf5d1f172bd3ccd",
+   "object": "chat.completion",
+   "created": 1796062944,
+   "model": "deepseek-v4.1-flash",
+   "choices": [
+    {
+     "index": 0,
+     "message": {
+      "role": "assistant",
+      "content": "$0.05",
+      "reasoning_content": "We need answer amount only. Classic: ball 0.05. Need maybe \"$0.05\" or \"5 cents\". User says amount only. Final concise."
+     },
+     "finish_reason": "stop",
+     "logprobs": null
+    }
+   ],
+   "usage": {
+    "prompt_tokens": 93,
+    "completion_tokens": 40,
+    "total_tokens": 133,
+    "prompt_tokens_details": {
+     "cache_write_tokens": 0,
+     "cached_tokens": 0
+    },
+    "completion_tokens_details": {
+     "reasoning_tokens": 34
+    }
+   },
+   "service_tier": "default"
+  },
+  "text": null
+ },
+ "deepseek-v4.1-flash|reasoning_effort_high": {
+  "status": 200,
+  "secs": 1.61,
+  "headers": {
+   "Date": "Mon, 30 Nov 2026 18:22:27 GMT",
+   "Content-Type": "application/json",
+   "Transfer-Encoding": "chunked",
+   "Connection": "close"
+  },
+  "json": {
+   "id": "chatcmpl-0df5e9873e1236eff8966a96",
+   "object": "chat.completion",
+   "created": 1796062946,
+   "model": "deepseek-v4.1-flash",
+   "choices": [
+    {
+     "index": 0,
+     "message": {
+      "role": "assistant",
+      "content": "$0.05",
+      "reasoning_content": "We need answer only amount. Classic: ball x, bat x+1, total 2x+1=1.10 => x=.05. Answer with amount only. \"5 cents\" or \"$0.05\"? User says amount only. likely $0.05. Need comply no explanation."
+     },
+     "finish_reason": "stop",
+     "logprobs": null
+    }
+   ],
+   "usage": {
+    "prompt_tokens": 93,
+    "completion_tokens": 68,
+    "total_tokens": 161,
+    "prompt_tokens_details": {
+     "cache_write_tokens": 0,
+     "cached_tokens": 0
+    },
+    "completion_tokens_details": {
+     "reasoning_tokens": 62
+    }
+   },
+   "service_tier": "default"
+  },
+  "text": null
+ },
+ "deepseek-v4.1-flash|reasoning_obj": {
+  "status": 400,
+  "secs": 0.26,
+  "headers": {
+   "Date": "Mon, 30 Nov 2026 18:22:27 GMT",
+   "Content-Type": "application/json",
+   "Transfer-Encoding": "chunked",
+   "Connection": "close"
+  },
+  "json": {
+   "error": {
+    "message": "Unsupported field at $.reasoning",
+    "type": "invalid_request_error",
+    "code": "invalid_request",
+    "param": "reasoning"
+   }
+  },
+  "text": null
+ },
+ "deepseek-v4.1-flash|chat_template_kwargs": {
+  "status": 400,
+  "secs": 0.27,
+  "headers": {
+   "Date": "Mon, 30 Nov 2026 18:22:27 GMT",
+   "Content-Type": "application/json",
+   "Transfer-Encoding": "chunked",
+   "Connection": "close"
+  },
+  "json": {
+   "error": {
+    "message": "Unsupported field at $.chat_template_kwargs",
+    "type": "invalid_request_error",
+    "code": "invalid_request",
+    "param": "chat_template_kwargs"
+   }
+  },
+  "text": null
+ },
+ "deepseek-v4.1-flash|bad_thinking_type": {
+  "status": 400,
+  "secs": 0.27,
+  "headers": {
+   "Date": "Mon, 30 Nov 2026 18:22:27 GMT",
+   "Content-Type": "application/json",
+   "Transfer-Encoding": "chunked",
+   "Connection": "close"
+  },
+  "json": {
+   "error": {
+    "message": "Invalid thinking mode at $.thinking.type",
+    "type": "invalid_request_error",
+    "code": "invalid_request",
+    "param": "thinking.type"
+   }
+  },
+  "text": null
+ },
+ "deepseek-v4.1-flash|bad_enable_thinking": {
+  "status": 400,
+  "secs": 0.26,
+  "headers": {
+   "Date": "Mon, 30 Nov 2026 18:22:28 GMT",
+   "Content-Type": "application/json",
+   "Transfer-Encoding": "chunked",
+   "Connection": "close"
+  },
+  "json": {
+   "error": {
+    "message": "Expected a boolean at $.enable_thinking",
+    "type": "invalid_request_error",
+    "code": "invalid_request",
+    "param": "enable_thinking"
+   }
+  },
+  "text": null
+ },
+ "deepseek-v4.1-flash|bad_reasoning_effort": {
+  "status": 400,
+  "secs": 0.93,
+  "headers": {
+   "Date": "Mon, 30 Nov 2026 18:22:29 GMT",
+   "Content-Type": "application/json",
+   "Transfer-Encoding": "chunked",
+   "Connection": "close"
+  },
+  "json": {
+   "error": {
+    "message": "Invalid 'reasoning.effort': bogus. Supported values are: ('none', 'minimal', 'low', 'medium', 'high', 'xhigh', 'max').",
+    "type": "invalid_request_error",
+    "code": "invalid_request",
+    "param": null
+   }
+  },
+  "text": null
+ }
+}
