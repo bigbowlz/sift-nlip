@@ -142,6 +142,9 @@ details[open] > summary > .disclosure { transform: rotate(90deg); }
 .row > summary { cursor: pointer; display: flex; gap: 8px; align-items: baseline; list-style: none; padding: 2px 4px; border-radius: 6px; }
 .row > summary::-webkit-details-marker { display: none; }
 .row > summary:hover { background: var(--surface); }
+/* A fold of non-key steps in a benchmark replay (design, 2026-12-04): one step, click to expand. */
+.row.fold .fold-toggle { border: 0; background: none; padding: 2px 4px 2px 28px; border-radius: 6px; color: var(--muted); font: inherit; cursor: pointer; text-align: left; }
+.row.fold .fold-toggle:hover, .row.fold .fold-toggle:focus-visible { background: var(--surface); color: var(--text); }
 .badge { display: inline-flex; align-self: center; }
 .badge.done { color: var(--ok); }
 .badge.failed, .badge.blocked { color: var(--bad); }
@@ -183,6 +186,8 @@ p.stop { color: var(--muted); margin: 6px 0 0; }
 /* Sticky: it stays at the top while the steps scroll (design, 2026-12-04). */
 .recording-banner { position: sticky; top: 0; z-index: 1; background: var(--bg); margin: 12px auto 8px; max-width: var(--column); width: calc(100% - 2 * var(--gap)); padding: 8px 12px; border: 1px solid var(--line); border-radius: 12px; font-size: 14px; }
 .recording-banner .rec { color: var(--bad); font-weight: 600; }
+/* A replay scrolls the current step under the sticky header, not behind it. */
+.turn .row > summary, .turn .row > pre { scroll-margin-top: 72px; }
 .recording-banner .hash { overflow-wrap: anywhere; color: var(--muted); font-size: 13px; }
 .repo-link { color: var(--text); text-decoration: underline; text-underline-offset: 2px; white-space: nowrap; }
 .layout.recording .dock { display: none; }
@@ -205,3 +210,4 @@ p.stop { color: var(--muted); margin: 6px 0 0; }
   .account { margin-left: auto; border-top: 0; }
   .sidebar-resize { display: none; }
 }
+.row.fold.current > .fold-toggle { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 8px; }

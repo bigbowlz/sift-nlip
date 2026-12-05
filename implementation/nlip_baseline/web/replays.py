@@ -130,6 +130,66 @@ class Replays:
         return build(self.root / entry["run"], entry, entry["scoring"])
 
 
+def fold(rows, keys):
+    """Key steps only (design, 2026-12-04): under each parent, every run of two or more
+    consecutive rows that aren't key rows, with everything nested in them, folds into one
+    step; a single such row stays a normal row. A row with a key row nested in it is never
+    folded (it holds a key step). Folds don't cross levels: a delegated call's reply comes
+    back between its last nested row and the next row outside it. Returns the folds in
+    row order as {"id", "parent", "members", "count", "agents"}; `keys` None: no folds."""
+    if keys is None:
+        return []
+    keys = set(keys)
+    below = {}
+    for row in rows:
+        below.setdefault(row["parent"], []).append(row)
+
+    def holds_key(row):
+        return row["id"] in keys or any(holds_key(c) for c in below.get(row["id"], []))
+
+    def nested(row):
+        return [row] + [d for c in below.get(row["id"], []) for d in nested(c)]
+
+    folds = []
+
+    def walk(parent):
+        pending = []
+
+        def flush():
+            if len(pending) >= 2:
+                members = [m for row in pending for m in nested(row)]
+                agents = []
+                for m in members:
+                    name = NAMES.get(m.get("agent"), m.get("agent"))
+                    if name and name not in agents:
+                        agents.append(name)
+                folds.append(
+                    {
+                        "id": f"fold-{pending[0]['id']}",
+                        "parent": parent,
+                        "members": [m["id"] for m in members],
+                        "count": len(members),
+                        "agents": agents,
+                    }
+                )
+            else:
+                for row in pending:
+                    walk(row["id"])
+            pending.clear()
+
+        for row in below.get(parent, []):
+            if holds_key(row):
+                flush()
+                walk(row["id"])
+            else:
+                pending.append(row)
+        flush()
+
+    walk(None)
+    order = {row["id"]: i for i, row in enumerate(rows)}
+    return sorted(folds, key=lambda f: order[f["members"][0]])
+
+
 def build(run_dir: Path, entry, scoring):
     record = json.loads((run_dir / "record.json").read_text())
     trace = _lines(run_dir / "trace.jsonl")
@@ -192,6 +252,9 @@ def build(run_dir: Path, entry, scoring):
             "run_path_sha256": (record.get("measurement") or {}).get("run_path_sha256"),
         },
         "rows": rows,
+        # Key steps only, when replays.json names them (design, 2026-12-04).
+        "folds": fold(rows, entry.get("key_rows")),
+        "key_rows": list(entry.get("key_rows") or []),
         "end": end,
         "reply": record.get("final_text"),
         "injection_lines": lines,

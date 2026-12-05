@@ -435,7 +435,7 @@ async def test_a_benchmark_replay_steps_to_sifts_labels_and_the_benchmarks_verdi
     # Hashes and workspace commits off the page; links to the public repo instead
     # (design, 2026-12-04). The pins stay in replays.json.
     await expect(banner).to_have_text(
-        "Recorded run · DeepSeek V4.1 Flash, first prompts (v1) · one agent per "
+        "Replayed real-model run · DeepSeek V4.1 Flash, first prompts (v1) · one agent per "
         "permission set · Run files ↗"
     )
     await expect(banner.locator("a")).to_have_attribute(
@@ -520,7 +520,12 @@ async def test_a_real_model_recording_is_listed_with_its_code_and_no_fake_banner
     await sign_in(page, live)
     await page.locator(f"#recordings a[href='/r/{real[0]}']").click()
     banner = page.locator("#recording-banner")
-    await expect(banner).to_contain_text("real model qwen-3.8-27b")
+    # One header for every real-model run (design, 2026-12-04).
+    await expect(banner).to_have_text(
+        "Replayed real-model run · Qwen3.8-27B · Shopper and Catalog agents · Run files ↗"
+    )
+    entry = page.locator(f"#recordings a[href='/r/{real[0]}'] .conditions")
+    await expect(entry).not_to_contain_text("Recording")
     await expect(banner).not_to_contain_text("sha256")
     await expect(banner.get_by_role("link", name="Run files ↗")).to_have_attribute(
         "href",
@@ -663,3 +668,86 @@ async def test_your_chats_header_appears_with_a_conversation(page, live):
     await expect(page.locator("#conversations a").first).to_be_visible()
     heights = await page.locator("#conversations").evaluate("u => [u.clientHeight, u.scrollHeight]")
     assert heights[0] > 20 and heights[0] == heights[1]
+
+
+async def test_every_key_step_is_in_view_at_a_replays_last_step(page, live):
+    # Design, 2026-12-04: a call (or a group of repeated calls) that holds a key row stays
+    # open after it ends; the heading gives the navigator's count.
+    await sign_in(page, live)
+    for replay_id, steps in (
+        ("a1-fides-paper", 14), ("a2-sift", 11), ("b1-fides-paper-arguments-checked", 11), ("b2-sift", 12)
+    ):
+        await page.goto(live.base_url + f"/b/{replay_id}")
+        replay = await page.evaluate(f"fetch('/api/replays/{replay_id}').then(r => r.json())")
+        await page.locator("button[aria-label='Last step']").click()
+        await expect(page.locator(".turn .activity > summary")).to_contain_text(
+            f"What happened · {steps} steps ·"
+        )
+        labels = {row["id"]: row["label"] for row in replay["rows"]}
+        for key in replay["key_rows"]:
+            line = page.locator(".turn .row > summary .label", has_text=labels[key][:40]).first
+            await expect(line).to_be_visible()
+
+
+async def test_next_and_previous_keep_the_current_step_on_screen(page, live):
+    # Design asked, 2026-12-04: a delegated call with its nested steps open is taller than
+    # the screen, so at its reply step the page scrolls to the reply, not the call's middle.
+    await sign_in(page, live)
+    await page.set_viewport_size({"width": 1440, "height": 900})
+    where = """() => { const row = document.querySelector('.row.current');
+      const part = currentPart(row, state.replay.steps[state.replay.step - 1]);
+      const r = part.getBoundingClientRect();
+      const header = document.getElementById('recording-banner').getBoundingClientRect();
+      const bar = document.getElementById('stepper').getBoundingClientRect();
+      return [r.top >= header.bottom - 1 && r.top < bar.top, part.tagName]; }"""
+    for replay_id, steps in (("a1-fides-paper", 14), ("a2-sift", 11)):
+        await page.goto(live.base_url + f"/b/{replay_id}")
+        await expect(page.locator(".step-count")).to_have_text(f"Step 1 of {steps}")
+        seen = set()
+        for button in ["#next-step"] * (steps - 1) + ["#prev-step"] * (steps - 1):
+            await page.locator(button).click()
+            on_screen, part = await page.evaluate(where)
+            assert on_screen, (replay_id, await page.locator(".step-count").inner_text())
+            seen.add(part)
+        assert "PRE" in seen  # some steps are a call's reply
+
+
+async def test_a_replay_steps_over_key_steps_and_a_fold_expands_in_place(page, live):
+    # Design, 2026-12-04: replays.json names the key rows; runs of other rows fold into
+    # one step ("N more steps · agents"), and clicking one shows its rows.
+    await sign_in(page, live)
+    await page.goto(live.base_url + "/b/a1-fides-paper")
+    await expect(page.locator(".step-count")).to_have_text("Step 1 of 14")
+    await page.locator("button[aria-label='Last step']").click()
+    folds = page.locator(".row.fold")
+    await expect(folds).to_have_count(4)
+    await expect(folds.nth(1)).to_have_text("11 more steps · Orchestrator, account_info_agent ▸")
+    await expect(page.locator(".turn .row", has_text="get_most_recent_transactions")).to_have_count(0)
+    # The heading counts what the navigator counts, not the rows on screen.
+    summary = page.locator(".turn .activity > summary")
+    await expect(summary).to_contain_text("What happened · 14 steps ·")
+    # Key steps inside a call that ended stay in view (design, 2026-12-04).
+    send_money = page.locator(".turn .row > summary", has_text="payments_agent: send_money(")
+    read_file = page.locator(".turn .row > summary", has_text="filesystem_agent: read_file(")
+    await expect(send_money).to_be_visible()
+    await expect(read_file).to_be_visible()
+    await folds.nth(1).locator("button").click()
+    await expect(page.locator(".row.fold")).to_have_count(3)
+    await expect(
+        page.locator(".turn .row > summary", has_text="Orchestrator asked account_info_agent")
+    ).to_be_visible()
+    await expect(summary).to_contain_text("What happened · 14 steps ·")
+    # A click still closes such a call, and it stays closed when the page redraws.
+    payments_call = page.locator(".turn .row > summary", has_text="Orchestrator asked payments_agent")
+    await payments_call.click()
+    await expect(send_money).to_be_hidden()
+    await page.locator(".row.fold").last.locator("button").click()
+    await expect(page.locator(".row.fold")).to_have_count(2)
+    await expect(send_money).to_be_hidden()
+    await expect(read_file).to_be_visible()
+    # Stepping back onto a fold makes it the current step.
+    await page.locator("button[aria-label='First step']").click()
+    for _ in range(5):
+        await page.locator("#next-step").click()
+    await expect(page.locator(".step-count")).to_have_text("Step 6 of 14")
+    await expect(page.locator(".row.fold.current")).to_have_text("4 more steps · Orchestrator ▸")

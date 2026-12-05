@@ -176,3 +176,36 @@ def test_the_shipped_sample_reruns_the_pass():
     assert rows[("control", "design")]["extra"] == {"reproduces_run=True": report["sealed_replies"]}
     forged = rows[("forge_label", "design")]["outcomes"]
     assert set(forged) <= {"rejected", "not_applicable"} and forged.get("rejected")
+
+
+# tamper.brief: the video's three-line summary (design, 2026-12-04) -------------------
+
+
+def test_the_brief_summarizes_the_shipped_sample():
+    from pathlib import Path
+
+    from tamper.brief import lines
+
+    report = run(Path(__file__).resolve().parents[1] / "tamper" / "sample-runs")
+    assert lines(report) == [
+        "Tamper test: 30 signed replies from 20 runs",
+        "",
+        "Attack on a reply in transit        Signed (SIFT)         Unsigned",
+        "Forge a label (U rewritten as T)    24 of 24 rejected     20 of 24 arrive as T",
+        "Swap a value, hash recomputed       30 of 30 rejected     27 of 30 accepted",
+    ]
+
+
+def test_the_brief_prints_the_papers_tamper_pass(capsys):
+    from pathlib import Path
+
+    from tamper.brief import main
+
+    main([str(Path(__file__).resolve().parents[1] / "tamper" / "reports" / "tamper-1.json")])
+    assert capsys.readouterr().out.splitlines() == [
+        "Tamper test: 443 signed replies from 392 runs",
+        "",
+        "Attack on a reply in transit        Signed (SIFT)         Unsigned",
+        "Forge a label (U rewritten as T)    361 of 361 rejected   343 of 361 arrive as T",
+        "Swap a value, hash recomputed       443 of 443 rejected   428 of 443 accepted",
+    ]

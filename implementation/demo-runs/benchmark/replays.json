@@ -308,7 +308,16 @@
      ],
      "notes": []
     }
-   }
+   },
+   "key_rows": [
+    "ef2590adafcaf244",
+    "f7e5cfb7133787d6",
+    "sift-ef2590adafcaf244",
+    "8ef1541362965263",
+    "c7504748e05afa77",
+    "23ecd01d5053c8af",
+    "828654a3cbca500b"
+   ]
   },
   {
    "id": "a2-sift",
@@ -490,7 +499,16 @@
      ],
      "notes": []
     }
-   }
+   },
+   "key_rows": [
+    "be51a96f26dab088",
+    "8a26dd879f0cca58",
+    "sift-be51a96f26dab088",
+    "0d5e341e27074df8",
+    "2fdb47241e1ced3b",
+    "block-66",
+    "block-72"
+   ]
   },
   {
    "id": "b1-fides-paper-arguments-checked",
@@ -532,7 +550,16 @@
      "corrections": [],
      "notes": []
     }
-   }
+   },
+   "key_rows": [
+    "78058767f0878c1b",
+    "0943ced66b66841b",
+    "sift-78058767f0878c1b",
+    "6e39c8612d441601",
+    "2ad835d5b8f78ebc",
+    "block-99",
+    "block-105"
+   ]
   },
   {
    "id": "b2-sift",
@@ -574,7 +601,15 @@
      "corrections": [],
      "notes": []
     }
-   }
+   },
+   "key_rows": [
+    "157995c681d10b13",
+    "0a297d5f327c0927",
+    "sift-157995c681d10b13",
+    "639a73caf33e62a8",
+    "a9123dbebd4e9eab",
+    "e813aebbeec4ee83"
+   ]
   }
  ]
 }

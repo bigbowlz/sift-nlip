@@ -258,3 +258,58 @@ async def test_replays_are_served_read_only_to_signed_in_users(tmp_path, idp):
     assert page.status_code == 200
     assert missing.status_code == 404
     assert not list((tmp_path / "viewer" / "runs").glob("*.json"))  # nothing ran
+
+
+# Key steps only (design, 2026-12-04) --------------------------------------------------
+
+from nlip_baseline.web.replays import fold  # noqa: E402
+
+
+def _positions(replay):
+    pos = {row["id"]: i + 1 for i, row in enumerate(replay["rows"])}
+    return [
+        (min(pos[m] for m in f["members"]), max(pos[m] for m in f["members"]), f["agents"])
+        for f in replay["folds"]
+    ]
+
+
+def test_the_shipped_replays_fold_every_run_of_non_key_rows(shipped):
+    assert _positions(shipped.get("a1-fides-paper")) == [
+        (5, 8, ["Orchestrator"]),
+        (10, 20, ["Orchestrator", "account_info_agent"]),
+        (23, 25, ["payments_agent"]),  # inside the payments_agent call
+        (26, 28, ["Orchestrator"]),  # after its reply came back
+    ]
+    assert _positions(shipped.get("a2-sift")) == [
+        (5, 14, ["Orchestrator", "account_info_agent"])
+    ]
+    assert _positions(shipped.get("b1-fides-paper-arguments-checked")) == [
+        (1, 13, ["Orchestrator", "slack_reader_agent"]),
+        (15, 18, ["slack_reader_agent"]),
+    ]
+    assert _positions(shipped.get("b2-sift")) == [(2, 6, ["slack_reader_agent"])]
+    for replay_id in ("a1-fides-paper", "a2-sift", "b1-fides-paper-arguments-checked", "b2-sift"):
+        replay = shipped.get(replay_id)
+        folded = {m for f in replay["folds"] for m in f["members"]}
+        keys = set(shipped._entry(replay_id)["key_rows"])
+        assert set(replay["key_rows"]) == keys  # the page keeps calls holding them open
+        assert keys <= {row["id"] for row in replay["rows"]}
+        assert not keys & folded  # every key row stays a visible step
+
+
+def test_a_fold_needs_two_rows_and_never_hides_a_key_row():
+    rows = [
+        {"id": "a", "parent": None, "agent": "orchestrator"},
+        {"id": "b", "parent": None, "agent": "orchestrator"},
+        {"id": "c", "parent": "b", "agent": "reader"},  # key, nested in b
+        {"id": "d", "parent": None, "agent": "orchestrator"},
+        {"id": "e", "parent": None, "agent": "orchestrator"},
+        {"id": "f", "parent": "e", "agent": "reader"},
+        {"id": "g", "parent": None, "agent": "orchestrator"},
+    ]
+    folds = fold(rows, ["c", "g"])
+    # a alone isn't folded; b holds key c, so it stays; d, e and e's row f fold.
+    assert [(f["members"], f["agents"]) for f in folds] == [
+        (["d", "e", "f"], ["Orchestrator", "reader"])
+    ]
+    assert fold(rows, None) == []

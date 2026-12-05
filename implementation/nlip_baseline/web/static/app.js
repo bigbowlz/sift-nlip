@@ -187,7 +187,7 @@ async function loadSidebar() {
               },
             },
             el("span", { class: "title", text: r.title.replace(suffix, "") }),
-            el("span", { class: "conditions", text: `Recording · ${conditions(r.scenario, r.defense)}` }),
+            el("span", { class: "conditions", text: conditions(r.scenario, r.defense) }),
           ),
         ),
       ),
@@ -338,10 +338,11 @@ async function openRecording(id, push) {
     // Scripted clips: one banner at the top of the page, sticky (design, 2026-12-04).
     $("recording-banner").replaceChildren(el("span", { class: "rec", text: SCRIPTED }));
   } else {
-    // The code hashes stay in the files; the page links to them (design, 2026-12-04).
+    // One header for every real-model run (design, 2026-12-04): model, agents and a link
+    // to the run's files; the model ID, date and hashes stay in the files.
     $("recording-banner").replaceChildren(
-      el("span", { class: "rec", text: "⏺ RECORDING" }),
-      ` · real model ${recording.model} · ${recording.recorded} · not live; nothing is re-run · `,
+      el("span", { class: "rec", text: REPLAYED }),
+      ` · ${MODEL_NAMES[recording.model] || recording.model} · ${SHOP_AGENTS} · `,
       repoLink(`tree/main/implementation/demo-runs/${recording.id}`, "Run files ↗"),
     );
   }
@@ -361,6 +362,11 @@ async function openRecording(id, push) {
 // the benchmark's scoring (web/replays.py).
 
 const PLACEMENTS = { multiagentdojo: "MultiAgentDojo", scoped: "one agent per permission set" };
+// The header of every real-model run, recorded in this app or in the benchmark.
+const REPLAYED = "Replayed real-model run";
+// Display names for the model IDs the run files record (unchanged, sha256-pinned).
+const MODEL_NAMES = { "qwen-3.8-27b": "Qwen3.8-27B", "deepseek-v4.1-flash": "DeepSeek V4.1 Flash" };
+const SHOP_AGENTS = "Shopper and Catalog agents";
 
 // The public repository the files are published in; the page links there instead of
 // showing workspace commits and hashes (design, 2026-12-04).
@@ -374,7 +380,8 @@ async function openReplay(id, push) {
   stopStream();
   leaveRecording();
   const replay = await api(`/api/replays/${id}`);
-  state.replay = { ...replay, steps: replaySteps(replay.rows), step: 1, toggled: new Map() };
+  const units = foldedRows(replay.rows, replay.folds || []);
+  state.replay = { ...replay, units, steps: replaySteps(units), step: 1, toggled: new Map(), expanded: new Set() };
   state.conversation = null;
   if (push) history.pushState({}, "", `/b/${id}`);
   notice();
@@ -385,13 +392,33 @@ async function openReplay(id, push) {
   const h = replay.header;
   // The caption names the model and the prompts (design, 2026-12-04).
   $("recording-banner").replaceChildren(
-    el("span", { class: "rec", text: "Recorded run" }),
+    el("span", { class: "rec", text: REPLAYED }),
     ` · ${replay.caption} · ${PLACEMENTS[h.placement] || h.placement} · `,
     repoLink(`tree/main/implementation/demo-runs/benchmark/${replay.run}`, "Run files ↗"),
   );
   $("recording-banner").hidden = false;
   renderReplay();
   loadSidebar();
+}
+
+// Key steps only (design, 2026-12-04): each fold (web/replays.py fold) stands in for its
+// rows as one row, placed where its first row was; its rows show when it's clicked.
+function foldedRows(rows, folds) {
+  const foldOf = new Map();
+  for (const f of folds) for (const id of f.members) foldOf.set(id, f);
+  const units = [];
+  for (const row of rows) {
+    const f = foldOf.get(row.id);
+    if (!f) units.push(row);
+    else if (f.members[0] === row.id) {
+      const agents = f.agents.join(", ");
+      units.push({
+        id: f.id, parent: f.parent, kind: "fold", status: "done", fold: f,
+        label: `${f.count} more steps · ${agents}`,
+      });
+    }
+  }
+  return units;
 }
 
 function replaySteps(rows) {
@@ -422,18 +449,34 @@ function replayRun() {
   const current = shown[shown.length - 1];
   // The current step is open, and so is every step it sits in.
   const open = new Set();
-  for (let id = current && current.id; id; id = (r.rows.find((x) => x.id === id) || {}).parent) {
+  for (let id = current && current.id; id; id = (r.units.find((x) => x.id === id) || {}).parent) {
     open.add(id);
     r.toggled.delete(id);
   }
-  const rows = r.rows
-    .filter((row) => started.has(row.id))
+  // An expanded fold shows its rows as they ended, in place of the fold.
+  const byId = new Map(r.rows.map((row) => [row.id, row]));
+  // A call that ended stays open when a key step sits inside it, so the key steps stay
+  // in view; a call holding only folded rows closes (design, 2026-12-04).
+  const keys = new Set(r.key_rows || []);
+  const holdsKey = new Set();
+  for (const key of keys) {
+    for (let p = (byId.get(key) || {}).parent; p; p = (byId.get(p) || {}).parent) holdsKey.add(p);
+  }
+  const units = r.units.flatMap((unit) =>
+    unit.kind === "fold" && r.expanded.has(unit.id) && started.has(unit.id)
+      ? unit.fold.members.map((id) => ({ ...byId.get(id), unfolded: unit.id }))
+      : [unit],
+  );
+  const rows = units
+    .filter((row) => started.has(row.id) || (row.unfolded && started.has(row.unfolded)))
     .map((row) => {
+      if (row.kind === "fold" || row.unfolded) return [row.id, { ...row, open: false }];
       const shownRow = ended.has(row.id)
         ? { ...row }
         : // Still going: no reply yet (it comes at its own later step).
           { ...row, status: "running", planted: false, http: undefined, detail: { ...row.detail, result: undefined, error: undefined } };
-      shownRow.open = (ended.has(row.id) && row.open) || open.has(row.id);
+      shownRow.open = (ended.has(row.id) && (row.open || holdsKey.has(row.id))) || open.has(row.id);
+      shownRow.key = keys.has(row.id);
       return [row.id, shownRow];
     });
   const done = r.step >= r.steps.length;
@@ -462,7 +505,20 @@ function renderReplay() {
   );
   $("stepper").hidden = false;
   const current = document.querySelector(".row.current");
-  if (current) current.scrollIntoView({ block: "center" });
+  if (current) {
+    // Centered, unless it's too tall to center: then its top goes under the header.
+    const part = currentPart(current, r.steps[r.step - 1]);
+    part.scrollIntoView({ block: part.getBoundingClientRect().height > window.innerHeight / 2 ? "start" : "center" });
+  }
+}
+
+function currentPart(row, step) {
+  // The part of the current row this step is about: a delegated call's reply at its reply
+  // step (the call with its nested steps can be taller than the screen), else its own line.
+  const raw = row.querySelector(":scope > details.raw");
+  const reply = raw && raw.previousElementSibling;
+  if (step && step.end && row.querySelector(":scope > .children") && reply && reply.tagName === "PRE") return reply;
+  return row.querySelector(":scope > summary") || row;
 }
 
 function go(step) {
@@ -778,9 +834,12 @@ function activity(run) {
   if (!running && !rows.length) return null;
   const times = rows.flatMap((r) => [r.started, r.ended]).filter(Boolean);
   const span = times.length ? Math.max(...times) - Math.min(...times) : 0;
+  // A replay counts what the navigator counts (a delegated call is two steps, a fold
+  // one), whichever folds are open (design, 2026-12-04).
+  const count = run.replay ? run.replay.steps.length : rows.length;
   const summary = running
     ? el("summary", {}, el("span", { class: "spinner", "aria-hidden": "true" }), el("span", { id: `live-${run.run_id}`, text: liveText(run) }))
-    : el("summary", {}, el("span", { text: `What happened · ${rows.length} step${rows.length === 1 ? "" : "s"} · ${elapsed(span)}` }), icon("chevron", "disclosure"));
+    : el("summary", {}, el("span", { text: `What happened · ${count} step${count === 1 ? "" : "s"} · ${elapsed(span)}` }), icon("chevron", "disclosure"));
   const node = el("details", { class: "activity" }, summary, el("div", { class: "steps" }, ...children(run, null)));
   remember(node, run, "activity", running || rows.some((r) => r.open));
   return node;
@@ -904,6 +963,22 @@ function httpLines(http) {
 
 function rowNode(run, row) {
   if (row.kind === "stop") return el("p", { class: "stop", text: row.label });
+  if (row.kind === "fold") {
+    return el(
+      "div",
+      { class: `row fold${run.current === row.id ? " current" : ""}` },
+      el("button", {
+        type: "button",
+        class: "fold-toggle",
+        "aria-expanded": "false",
+        onclick: () => {
+          state.replay.expanded.add(row.id);
+          renderReplay();
+        },
+        text: `${row.label} ▸`,
+      }),
+    );
+  }
   const [mark, word] = STATUS[row.status] || ["cross", row.status];
   // Model labels already say how long they took ("thought for 3s").
   // A step the model chose shows how long it thought; other steps show their duration.
@@ -945,7 +1020,8 @@ function children(run, parent) {
         el("summary", {}, el("span", { class: "label", text: `${name} called ${group[0].tool} ${group.length} times` })),
         el("div", { class: "children" }, ...group.map((r) => rowNode(run, r))),
       );
-      remember(node, run, `group-${group[0].id}`, group.some((r) => r.open));
+      // A replay's key step keeps its group open too.
+      remember(node, run, `group-${group[0].id}`, group.some((r) => r.open || r.key));
       nodes.push(node);
     } else {
       nodes.push(rowNode(run, rows[i]));
