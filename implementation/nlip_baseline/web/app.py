@@ -17,10 +17,10 @@ from .defense import DefenseUnavailable
 from .replays import ReplayError
 from .runs import RunBusy, RunManager
 
-PRODUCT = "SIFT Shop"
+PRODUCT = "SIFT Demo"
 TAGLINE = (
-    "A shopping assistant whose helper agent reads untrusted reviews, "
-    "with a defense you can switch on to see what it blocks."
+    "A shopping assistant with a defense you can switch on, "
+    "and step-by-step replays of runs from the paper's benchmark."
 )
 FAILURE_LINES = {
     "cancelled": "Sign-in was cancelled",
@@ -45,7 +45,7 @@ def _page(settings, body, title=PRODUCT, banners=""):
 SHELL = """
 <div class="layout">
   <nav class="sidebar" id="sidebar" aria-label="Conversations">
-    <div class="brand">SIFT Shop</div>
+    <div class="brand">{product}</div>
     <button type="button" id="toggle-conversations" class="toggle-conversations"
       aria-expanded="false" aria-controls="conversations">Conversations</button>
     <button type="button" id="new-chat" class="new-chat">
@@ -186,6 +186,7 @@ def create_app(settings: AuthSettings, runs: RunManager):
         return _page(
             settings,
             SHELL.format(
+                product=escape(PRODUCT),
                 account=escape(user["email"]) + label,
                 initial=escape(user["email"][:1].upper()),
             ),

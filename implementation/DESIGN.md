@@ -1,4 +1,4 @@
-# SIFT Shop design guide
+# SIFT Demo design guide
 
 Applies to the demo web app (`nlip_baseline/web/`). The layout follows ChatGPT's web app (demo-app-ux-plan.md, D29); the decisions behind it live in that plan. This file holds the rules for building new UI so it stays consistent.
 

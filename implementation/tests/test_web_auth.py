@@ -81,7 +81,7 @@ async def test_dev_signin_page_cannot_pass_as_google(idp):
     async with app_client(settings(idp)) as client:
         page = (await client.get("/signin")).text
 
-    assert "SIFT Shop" in page
+    assert "SIFT Demo" in page
     assert "Sign in (dev)" in page
     assert "DEV LOGIN: not Google" in page
     assert "Sign in with Google" not in page

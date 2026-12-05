@@ -1,4 +1,4 @@
-// SIFT Shop chat (demo plan T3–T5, D29: ChatGPT's layout). Plain JavaScript (D27).
+// SIFT Demo chat (demo plan T3–T5, D29: ChatGPT's layout). Plain JavaScript (D27).
 // Every node is built with textContent: model, review and tool text is untrusted.
 "use strict";
 
