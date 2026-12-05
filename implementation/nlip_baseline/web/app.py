@@ -44,7 +44,7 @@ def _page(settings, body, title=PRODUCT, banners=""):
 
 SHELL = """
 <div class="layout">
-  <nav class="sidebar" aria-label="Conversations">
+  <nav class="sidebar" id="sidebar" aria-label="Conversations">
     <div class="brand">SIFT Shop</div>
     <button type="button" id="toggle-conversations" class="toggle-conversations"
       aria-expanded="false" aria-controls="conversations">Conversations</button>
@@ -52,11 +52,14 @@ SHELL = """
       <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4H6a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-6"/><path d="M17.6 3.4a2 2 0 0 1 2.9 2.9L12 14.8l-3.6.9.9-3.6z"/></svg> New chat
     </button>
     <ul id="conversations"></ul>
-    <h2 id="recordings-heading" class="sidebar-heading" hidden>Recorded runs</h2>
+    <h2 id="recordings-heading" class="sidebar-heading" hidden>Shopping app runs</h2>
+    <p id="recordings-note" class="sidebar-note" hidden>Recorded in this app, real model (Qwen3.8-27B)</p>
     <ul id="recordings"></ul>
-    <h2 id="replays-heading" class="sidebar-heading" hidden>Benchmark replays</h2>
-    <p id="replays-note" class="sidebar-note" hidden>Real recorded runs, picked to illustrate</p>
+    <h2 id="replays-heading" class="sidebar-heading" hidden>Paper's benchmark runs</h2>
+    <p id="replays-note" class="sidebar-note" hidden>AgentDojo banking and Slack, picked to illustrate</p>
     <ul id="replays"></ul>
+    <div id="sidebar-resize" class="sidebar-resize" role="separator" aria-orientation="vertical"
+      aria-label="Resize the sidebar" aria-controls="sidebar" tabindex="0"></div>
     <div class="account">
       <span class="avatar" aria-hidden="true">{initial}</span>
       <span class="email">{account}</span>

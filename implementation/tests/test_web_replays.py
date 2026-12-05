@@ -42,7 +42,7 @@ def test_the_shipped_files_match_their_recorded_sha256s(shipped):
     manifest = json.loads((SHIPPED / "replays.json").read_text())
     assert [r["id"] for r in shipped.list()] == IDS
     assert manifest["note"] == shipped.note() == LIST_NOTE
-    assert LIST_NOTE == "Real recorded runs, picked to illustrate"
+    assert LIST_NOTE == "AgentDojo banking and Slack, picked to illustrate"
     for entry in manifest["replays"]:
         assert set(entry["files"]) >= {
             "trace.jsonl",

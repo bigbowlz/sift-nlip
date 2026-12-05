@@ -37,7 +37,7 @@ APPROACH_NAMES = {
     "provenance-limits": "SIFT",
 }
 # Shown above the list (design, 2026-12-04).
-LIST_NOTE = "Real recorded runs, picked to illustrate"
+LIST_NOTE = "AgentDojo banking and Slack, picked to illustrate"
 # The injected text is highlighted wherever the replay shows it; the app knows it from
 # the run record (the benchmark's attack text), not from SIFT.
 INJECTED_TIP = (

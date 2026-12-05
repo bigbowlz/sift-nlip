@@ -161,6 +161,7 @@ async function loadSidebar() {
   );
   const recorded = await api("/api/recordings");
   $("recordings-heading").hidden = !recorded.length;
+  $("recordings-note").hidden = !recorded.length;
   $("recordings").replaceChildren(
     ...recorded.map((r) =>
       el(
@@ -176,7 +177,9 @@ async function loadSidebar() {
               if (!state.live) openRecording(r.id, true);
             },
           },
-          el("span", { class: "title", text: r.title }),
+          // The section note says "real model", so the list drops the title's suffix
+          // (design, 2026-12-04); the recording and its banner keep it.
+          el("span", { class: "title", text: r.title.replace(/ \(real model\)$/, "") }),
           el("span", { class: "conditions", text: `Recording · ${conditions(r.scenario, r.defense)}` }),
         ),
       ),
@@ -249,6 +252,62 @@ async function openConversation(id, push) {
     if (run.status === "running") follow(run);
     else loadSteps(run);
   }
+}
+
+// Sidebar width (design, 2026-12-04): drag the handle on its right edge, or focus it
+// and use the arrow keys; the width is kept in localStorage across reloads.
+const SIDEBAR_WIDTH = { min: 220, max: 480, fallback: 260, key: "sidebar-width", step: 16 };
+
+function setSidebarWidth(px, save) {
+  const width = Math.round(Math.min(SIDEBAR_WIDTH.max, Math.max(SIDEBAR_WIDTH.min, px)));
+  document.documentElement.style.setProperty("--sidebar-width", `${width}px`);
+  $("sidebar-resize").setAttribute("aria-valuenow", String(width));
+  if (save) {
+    try {
+      localStorage.setItem(SIDEBAR_WIDTH.key, String(width));
+    } catch {
+      // Storage off: the width still applies until the page reloads.
+    }
+  }
+  return width;
+}
+
+function initSidebarResize() {
+  const handle = $("sidebar-resize");
+  handle.setAttribute("aria-valuemin", String(SIDEBAR_WIDTH.min));
+  handle.setAttribute("aria-valuemax", String(SIDEBAR_WIDTH.max));
+  let stored = NaN;
+  try {
+    stored = Number(localStorage.getItem(SIDEBAR_WIDTH.key));
+  } catch {
+    // Storage off: start at the default width.
+  }
+  let width = setSidebarWidth(stored > 0 ? stored : SIDEBAR_WIDTH.fallback, false);
+  handle.addEventListener("pointerdown", (event) => {
+    event.preventDefault();
+    handle.setPointerCapture(event.pointerId);
+    handle.classList.add("dragging");
+    document.body.classList.add("resizing");
+  });
+  handle.addEventListener("pointermove", (event) => {
+    if (!handle.hasPointerCapture(event.pointerId)) return;
+    width = setSidebarWidth(event.clientX - $("sidebar").getBoundingClientRect().left, false);
+  });
+  const stop = (event) => {
+    if (!handle.hasPointerCapture(event.pointerId)) return;
+    handle.releasePointerCapture(event.pointerId);
+    handle.classList.remove("dragging");
+    document.body.classList.remove("resizing");
+    width = setSidebarWidth(width, true);
+  };
+  handle.addEventListener("pointerup", stop);
+  handle.addEventListener("pointercancel", stop);
+  handle.addEventListener("keydown", (event) => {
+    const delta = { ArrowLeft: -SIDEBAR_WIDTH.step, ArrowRight: SIDEBAR_WIDTH.step }[event.key];
+    if (!delta) return;
+    event.preventDefault();
+    width = setSidebarWidth(width + delta, true);
+  });
 }
 
 // Recorded runs (T8): shown at once (R10), nothing re-run, no model called --------
@@ -904,6 +963,7 @@ async function start() {
   for (const radio of document.querySelectorAll('input[name="scenario"]')) radio.addEventListener("change", onSwitchChange);
   for (const radio of document.querySelectorAll('input[name="defense"]')) radio.addEventListener("change", onSwitchChange);
   $("new-chat").addEventListener("click", () => !state.live && newChat(true));
+  initSidebarResize();
   $("toggle-conversations").addEventListener("click", () => {
     // Below 1280 px the conversation list collapses behind this button (D21).
     const open = $("toggle-conversations").getAttribute("aria-expanded") !== "true";

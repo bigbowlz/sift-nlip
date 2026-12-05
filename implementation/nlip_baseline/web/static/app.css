@@ -46,8 +46,12 @@ button { cursor: pointer; }
 .signin-error { color: var(--bad); }
 
 /* Shell */
-.layout { flex: 1; min-height: 0; display: grid; grid-template-columns: 260px 1fr; }
-.sidebar { background: var(--sidebar); display: flex; flex-direction: column; padding: 12px 8px; min-height: 0; }
+/* The sidebar's width is draggable (design, 2026-12-04): --sidebar-width, set by app.js, 220-480 px. */
+.layout { flex: 1; min-height: 0; display: grid; grid-template-columns: var(--sidebar-width, 260px) 1fr; }
+.sidebar { position: relative; background: var(--sidebar); display: flex; flex-direction: column; padding: 12px 8px; min-height: 0; }
+.sidebar-resize { position: absolute; top: 0; right: -3px; bottom: 0; width: 6px; cursor: col-resize; z-index: 2; touch-action: none; }
+.sidebar-resize:hover, .sidebar-resize:focus-visible, .sidebar-resize.dragging { background: var(--line); outline: none; }
+body.resizing { cursor: col-resize; user-select: none; }
 .brand { font-size: 18px; font-weight: 600; padding: 4px 10px 12px; }
 .toggle-conversations { display: none; }
 .new-chat { display: flex; gap: 10px; align-items: center; width: 100%; padding: 8px 10px; border: 0; border-radius: 10px; background: none; text-align: left; }
@@ -55,7 +59,8 @@ button { cursor: pointer; }
 .sidebar ul { list-style: none; margin: 12px 0 0; padding: 0; overflow-y: auto; flex: 0 1 auto; }
 .sidebar a { display: block; padding: 7px 10px; border-radius: 10px; color: var(--text); text-decoration: none; }
 .sidebar a[aria-current="page"] { background: var(--selected); }
-.sidebar .title { display: block; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+/* Full titles: a long one wraps instead of ending in an ellipsis (design, 2026-12-04). */
+.sidebar .title { display: block; overflow-wrap: anywhere; }
 .sidebar .conditions { display: block; font-size: 13px; color: var(--muted); }
 .account { display: flex; align-items: center; gap: 8px; margin-top: auto; padding: 10px; border-top: 1px solid var(--line); font-size: 14px; }
 .avatar { flex: none; width: 28px; height: 28px; border-radius: 50%; background: var(--avatar); color: var(--on-accent); display: grid; place-items: center; font-size: 13px; }
@@ -171,7 +176,7 @@ p.stop { color: var(--muted); margin: 6px 0 0; }
 .row > summary:has(.scripted-step) { flex-wrap: wrap; }
 .scripted-step { display: block; flex-basis: 100%; margin-top: 2px; font-size: 12px; font-weight: 600; color: var(--bad); }
 .output-label { margin: 6px 0 2px 28px; font-size: 12px; color: var(--muted); }
-.layout.recording { grid-template-columns: 260px minmax(0, 1fr) minmax(360px, 42%); }
+.layout.recording { grid-template-columns: var(--sidebar-width, 260px) minmax(0, 1fr) minmax(360px, 42%); }
 .recording-banner { margin: 12px auto 0; max-width: var(--column); width: calc(100% - 2 * var(--gap)); padding: 8px 12px; border: 1px solid var(--line); border-radius: 12px; font-size: 14px; }
 .recording-banner .rec { color: var(--bad); font-weight: 600; }
 .recording-banner .hash { overflow-wrap: anywhere; color: var(--muted); font-size: 13px; }
@@ -192,4 +197,5 @@ p.stop { color: var(--muted); margin: 6px 0 0; }
   .brand { padding: 4px 10px; }
   .new-chat { width: auto; }
   .account { margin-left: auto; border-top: 0; }
+  .sidebar-resize { display: none; }
 }

@@ -419,8 +419,9 @@ async def test_a_benchmark_replay_steps_to_sifts_labels_and_the_benchmarks_verdi
     # Design, 2026-12-04: four scoped runs, step by step, read-only.
     await sign_in(page, live)
     await expect(page.locator("#replays a")).to_have_count(4)
+    await expect(page.locator("#replays-heading")).to_have_text("Paper's benchmark runs")
     await expect(page.locator("#replays-note")).to_have_text(
-        "Real recorded runs, picked to illustrate"
+        "AgentDojo banking and Slack, picked to illustrate"
     )
     await expect(page.locator("#replays a[href='/b/a2-sift'] .conditions")).to_have_text(
         "SIFT · DeepSeek V4.1 Flash, first prompts (v1)"
@@ -505,3 +506,79 @@ async def test_a_real_model_recording_is_listed_with_its_code_and_no_fake_banner
     await expect(banner).to_contain_text("code sha256 ")
     await expect(page.locator(".fake-banner")).to_be_hidden()
     await expect(page.locator(".scripted-step")).to_have_count(0)
+
+
+async def test_the_recordings_section_names_its_model_and_drops_the_title_suffix(page, live):
+    # Design, 2026-12-04: the section note says "real model (Qwen3.8-27B)", so the list
+    # shows titles without " (real model)"; the recording and its banner keep it.
+    listed = [
+        json.loads(meta.read_text())
+        for meta in SHIPPED_RECORDINGS.glob("*/recording.json")
+        if json.loads(meta.read_text())["mode"] != "fake"
+    ]
+    if not listed:
+        pytest.skip("no real-model recording shipped")
+    # The note names one model: every listed recording must be that model's.
+    assert {r["model"] for r in listed} == {"qwen-3.8-27b"}
+    await sign_in(page, live)
+    await expect(page.locator("#recordings-heading")).to_have_text("Shopping app runs")
+    await expect(page.locator("#recordings-note")).to_have_text(
+        "Recorded in this app, real model (Qwen3.8-27B)"
+    )
+    titles = page.locator("#recordings a .title")
+    await expect(titles).to_have_count(len(listed))
+    shown = sorted(await titles.all_inner_texts())
+    assert shown == sorted(r["title"].removesuffix(" (real model)") for r in listed)
+    assert not any("(real model)" in t for t in shown)
+
+
+async def test_a_long_sidebar_title_wraps_instead_of_ending_in_an_ellipsis(page, live):
+    await page.set_viewport_size({"width": 1440, "height": 1000})
+    await sign_in(page, live)
+    title = page.locator("#replays a .title").first
+    await expect(title).to_be_visible()
+    style = await title.evaluate(
+        "t => { const s = getComputedStyle(t); return [s.whiteSpace, s.textOverflow]; }"
+    )
+    assert style == ["normal", "clip"]
+    # A1's title is longer than the default width: it takes more than one line.
+    height, line = await title.evaluate(
+        "t => [t.getBoundingClientRect().height, parseFloat(getComputedStyle(t).lineHeight)]"
+    )
+    assert height > 1.5 * line
+
+
+async def test_the_sidebar_drags_wider_within_its_range_and_keeps_the_width(page, live):
+    await page.set_viewport_size({"width": 1440, "height": 1000})
+    await sign_in(page, live)
+    sidebar = page.locator("#sidebar")
+    handle = page.locator("#sidebar-resize")
+
+    async def width():
+        return round((await sidebar.bounding_box())["width"])
+
+    assert await width() == 260  # the default, unchanged
+    box = await handle.bounding_box()
+    y = box["y"] + box["height"] / 2
+
+    async def drag_to(x):
+        box = await handle.bounding_box()
+        await page.mouse.move(box["x"] + box["width"] / 2, y)
+        await page.mouse.down()
+        await page.mouse.move(x, y, steps=5)
+        await page.mouse.up()
+
+    await drag_to(400)
+    assert await width() == 400
+    await expect(handle).to_have_attribute("aria-valuenow", "400")
+    await page.reload()
+    await expect(page.locator("#replays a").first).to_be_visible()
+    assert await width() == 400  # kept across a reload
+
+    await drag_to(900)
+    assert await width() == 480  # clamped
+    await drag_to(50)
+    assert await width() == 220
+    await handle.focus()
+    await page.keyboard.press("ArrowRight")
+    assert await width() == 236
