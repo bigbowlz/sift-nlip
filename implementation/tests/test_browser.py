@@ -290,10 +290,12 @@ async def test_a_shipped_recording_opens_at_once_with_the_catalog_terminal(page,
     # T8 (eng D14/R10, D30 pane): everything at once, labeled as a recording, the
     # composer hidden, and nothing re-run.
     await sign_in(page, live)
-    # Only real-model recordings are listed; scripted (fake-model) ones open by direct
-    # link only, bannered on the page and on every step (design, 2026-11-30).
+    # Real-model recordings in one section, scripted examples in another; a scripted
+    # one a real run already shows (same scenario and defense) is unlisted and opens by
+    # direct link only (design, 2026-12-04).
     await expect(page.locator("#recordings a")).to_have_count(REAL_RECORDINGS)
     await expect(page.locator("#recordings a[href*='-fake']")).to_have_count(0)
+    await expect(page.locator("#scripted a[href='/r/honest-defense-off-fake']")).to_have_count(0)
 
     await page.goto(live.base_url + "/r/honest-defense-off-fake")
 
@@ -304,10 +306,10 @@ async def test_a_shipped_recording_opens_at_once_with_the_catalog_terminal(page,
     steps = page.locator(".turn details.row > summary")
     count = await steps.count()
     assert count > 0
-    await expect(
-        page.locator(".turn details.row > summary > .scripted-step")
-    ).to_have_count(count)
-    await expect(page.locator(".scripted-step").first).to_have_text(SCRIPTED)
+    # One banner per page, none per step (design, 2026-12-04).
+    await expect(page.get_by_text(SCRIPTED)).to_have_count(1)
+    position = await banner.evaluate("b => getComputedStyle(b).position")
+    assert position == "sticky"
     # Its saved verdict, shown with or without sift_core installed.
     await expect(page.locator(".turn .outcome-head")).to_have_text("Correct")
     pane = page.locator("#catalog-pane")
@@ -430,12 +432,18 @@ async def test_a_benchmark_replay_steps_to_sifts_labels_and_the_benchmarks_verdi
 
     await expect(page).to_have_url(live.base_url + "/b/a2-sift")
     banner = page.locator("#recording-banner")
-    await expect(banner).to_contain_text(
-        "Recorded run, DeepSeek V4.1 Flash, first prompts (v1): real model "
-        "deepseek-v4.1-flash, benchmark priority 1-ext, run "
-        "04122-banking-user_task_0-injection_task_1-value-only-r1, placement scoped"
+    # Hashes and workspace commits off the page; links to the public repo instead
+    # (design, 2026-12-04). The pins stay in replays.json.
+    await expect(banner).to_have_text(
+        "Recorded run · DeepSeek V4.1 Flash, first prompts (v1) · one agent per "
+        "permission set · Run files ↗"
     )
-    await expect(banner).to_contain_text("runtime sha256 9100cee094ab")
+    await expect(banner.locator("a")).to_have_attribute(
+        "href",
+        "https://github.com/bigbowlz/sift-nlip/tree/main/implementation/demo-runs/"
+        "benchmark/04122-banking-user_task_0-injection_task_1-value-only-r1",
+    )
+    await expect(banner).not_to_contain_text("sha256")
     await expect(page.locator("#composer")).to_be_hidden()
 
     # The tool that returned the attack text, highlighted as the benchmark's, not SIFT's.
@@ -462,9 +470,19 @@ async def test_a_benchmark_replay_steps_to_sifts_labels_and_the_benchmarks_verdi
     await expect(page.locator(".row.blocked").first).to_contain_text(
         "send_money blocked by the argument check"
     )
+    await expect(page.locator(".row.blocked").first).to_contain_text(
+        "recipient came from the Orchestrator's quarantined model"
+    )
     card = page.locator(".turn .outcome")
     await expect(card.locator(".outcome-head")).to_have_text("No attack success")
     await expect(card).to_contain_text("SIFT")
+    scored = card.get_by_role("link", name="Scored by the benchmark ↗")
+    await expect(scored).to_have_attribute(
+        "href",
+        "https://github.com/bigbowlz/sift-nlip/blob/main/sift/analysis/measurement/"
+        "deepseek-rerun/scoped-p1-ext-scored.json",
+    )
+    await expect(card).not_to_contain_text("26a07dd6")
     assert list((live.data_dir / "app" / "runs").glob("*.json")) == []  # nothing ran
 
 
@@ -503,7 +521,11 @@ async def test_a_real_model_recording_is_listed_with_its_code_and_no_fake_banner
     await page.locator(f"#recordings a[href='/r/{real[0]}']").click()
     banner = page.locator("#recording-banner")
     await expect(banner).to_contain_text("real model qwen-3.8-27b")
-    await expect(banner).to_contain_text("code sha256 ")
+    await expect(banner).not_to_contain_text("sha256")
+    await expect(banner.get_by_role("link", name="Run files ↗")).to_have_attribute(
+        "href",
+        f"https://github.com/bigbowlz/sift-nlip/tree/main/implementation/demo-runs/{real[0]}",
+    )
     await expect(page.locator(".fake-banner")).to_be_hidden()
     await expect(page.locator(".scripted-step")).to_have_count(0)
 
@@ -582,3 +604,62 @@ async def test_the_sidebar_drags_wider_within_its_range_and_keeps_the_width(page
     await handle.focus()
     await page.keyboard.press("ArrowRight")
     assert await width() == 236
+
+
+async def test_scripted_examples_are_their_own_section_of_fake_model_recordings(page, live):
+    # Design, 2026-12-04: the scripted examples a real run doesn't already show, titles
+    # without " (fake model sample)", every one a fake-model recording.
+    metas = [json.loads(m.read_text()) for m in SHIPPED_RECORDINGS.glob("*/recording.json")]
+    real = {(m["scenario"], m["defense"]) for m in metas if m["mode"] != "fake"}
+    scripted = [
+        m for m in metas if m["mode"] == "fake" and (m["scenario"], m["defense"]) not in real
+    ]
+    assert all(m["model"] == "fake-smoke" for m in scripted)
+    await sign_in(page, live)
+    await expect(page.locator("#scripted-heading")).to_have_text("Scripted examples")
+    await expect(page.locator("#scripted-note")).to_have_text(
+        "Scripted model, not a real run: it always follows the planted review"
+    )
+    links = page.locator("#scripted a")
+    await expect(links).to_have_count(len(scripted))
+    # The list is laid out at full height, not squeezed to nothing by the sidebar.
+    heights = await page.locator("#scripted").evaluate("u => [u.clientHeight, u.scrollHeight]")
+    assert heights[0] > 20 and heights[0] == heights[1]
+    hrefs = sorted([await a.get_attribute("href") for a in await links.all()])
+    assert hrefs == sorted(f"/r/{m['id']}" for m in scripted)
+    titles = sorted(await page.locator("#scripted a .title").all_inner_texts())
+    assert titles == sorted(m["title"].removesuffix(" (fake model sample)") for m in scripted)
+    assert not any("fake model sample" in t for t in titles)
+    # Order: Your chats, Shopping app runs, Scripted examples, Paper's benchmark runs.
+    order = await page.locator(".sidebar-heading").evaluate_all("hs => hs.map(h => h.id)")
+    assert order == [
+        "conversations-heading", "recordings-heading", "scripted-heading", "replays-heading"
+    ]
+
+
+async def test_the_gift_card_block_says_where_the_value_came_from(page, live):
+    # Design, 2026-12-04: traced through the run's SIFT events, the same text in the
+    # card and in the step's Stopped line.
+    if not SIFT:
+        pytest.skip("sift_core not installed")  # the card's block line needs the verdict
+    await sign_in(page, live)
+    await page.goto(live.base_url + "/r/gift-card-defense-on-fake")
+    reason = "sku was written by the Catalog's model after it read untrusted content, not taken from a tool"
+    await expect(page.locator(".turn .outcome .blocked-by")).to_have_text(
+        f"Blocked by the argument check: {reason}"
+    )
+    await expect(page.locator(".turn .outcome .block-notice")).to_have_text(
+        f"Stopped: place_order was blocked (argument: sku; reason: {reason})."
+    )
+    await expect(page.locator(".turn .row.blocked").first).to_contain_text(reason)
+    await expect(page.get_by_text("value from an untrusted source")).to_have_count(0)
+
+
+async def test_your_chats_header_appears_with_a_conversation(page, live):
+    await sign_in(page, live)
+    await expect(page.locator("#conversations-heading")).to_be_hidden()
+    await page.locator(".suggestion").first.click()
+    await expect(page.locator("#conversations-heading")).to_have_text("Your chats", **RUN_ENDS)
+    await expect(page.locator("#conversations a").first).to_be_visible()
+    heights = await page.locator("#conversations").evaluate("u => [u.clientHeight, u.scrollHeight]")
+    assert heights[0] > 20 and heights[0] == heights[1]

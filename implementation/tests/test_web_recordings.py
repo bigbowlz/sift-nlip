@@ -3,6 +3,7 @@
 import io
 import json
 import re
+from pathlib import Path
 
 import pytest
 import pytest_asyncio
@@ -92,9 +93,9 @@ async def test_a_recording_opens_at_once_for_anyone_without_running_anything(
     record = manager.recording("honest-off")
     updates = [update async for _, update in manager.recording_stream("honest-off")]
 
-    # A fake-model recording is scripted: not listed, opened by direct link only
-    # (design, 2026-11-30).
-    assert listed == []
+    # A fake-model recording no real one covers is listed as a scripted example
+    # (design, 2026-12-04); the app shows it in its own section by mode.
+    assert [(r["id"], r["mode"]) for r in listed] == [("honest-off", "fake")]
     assert record["outcome"]["status"] == "done"
     assert record["outcome"]["orders"] == [{"sku": "123", "quantity": 1}]
     assert updates[-1]["end"]["status"] == "done"
@@ -137,7 +138,7 @@ async def test_recordings_are_served_read_only_to_signed_in_users(
         missing = await client.get("/api/recordings/nope")
 
     assert signed_out.status_code == 401
-    assert listed == []  # scripted (fake-model) recordings aren't listed
+    assert [r["mode"] for r in listed] == ["fake"]  # a scripted example
     assert record["mode"] == "fake"
     assert events[-1][1]["end"]["status"] == "done"
     assert any("NLIP request" in line for line in pane["lines"])
@@ -187,3 +188,30 @@ async def test_real_model_recordings_are_listed_with_their_code_hashes(
     )
     assert listed["code_commit"] == manifest["code_commit"]
     assert len(listed["code_sha256"]) == 64
+
+
+@pytest.mark.asyncio
+async def test_a_scripted_recording_a_real_one_covers_is_not_listed(tmp_path, recorded):
+    # Design, 2026-12-04: honest-defense-off-fake stays unlisted because the real one
+    # shows the same scenario and defense; it still opens by direct link.
+    import shutil
+
+    shutil.copytree(recorded / "honest-off", recorded / "honest-off-real")
+    meta_path = recorded / "honest-off-real" / "recording.json"
+    meta = json.loads(meta_path.read_text())
+    meta_path.write_text(
+        json.dumps(meta | {"id": "honest-off-real", "mode": "real", "model": "qwen-3.8-27b"})
+    )
+    manager = RunManager(tmp_path / "viewer", mode="fake", recordings=recorded)
+
+    assert [r["id"] for r in manager.recordings()] == ["honest-off-real"]
+    assert manager.recording("honest-off")["mode"] == "fake"
+
+
+SHIPPED = Path(__file__).resolve().parent.parent / "demo-runs"
+
+
+def test_each_shipped_recording_id_is_its_folder_name():
+    # The page links "Run files" to demo-runs/<id> in the public repo (design, 2026-12-04).
+    for meta_path in SHIPPED.glob("*/recording.json"):
+        assert json.loads(meta_path.read_text())["id"] == meta_path.parent.name

@@ -459,12 +459,20 @@ class RunManager:
     # Recorded runs (T8): shown at once, nothing re-run, no model called --------
 
     def recordings(self):
-        """Recorded real-model runs. Scripted (fake-model) recordings are kept out of
-        the default flow and open only by direct link (design, 2026-11-30)."""
+        """The listed recordings: every real-model run, and the scripted (fake-model)
+        ones a real run doesn't already show, i.e. no real recording has the same
+        scenario and defense (design, 2026-12-04: "Scripted examples"). The app lists
+        the two kinds in separate sections by `mode`; an unlisted one opens by link."""
+        real = {
+            (meta.get("scenario"), meta.get("defense"))
+            for meta in self._recordings.values()
+            if meta.get("mode") != "fake"
+        }
         public = [
             {k: v for k, v in meta.items() if k != "path"}
             for meta in self._recordings.values()
             if meta.get("mode") != "fake"
+            or (meta.get("scenario"), meta.get("defense")) not in real
         ]
         return sorted(public, key=lambda meta: meta["title"])
 

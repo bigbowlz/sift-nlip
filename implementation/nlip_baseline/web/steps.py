@@ -253,6 +253,123 @@ def record_lines(payload, reply_in, u_pick, peer):
     return lines
 
 
+def _field_entry(payload, path):
+    parts = (payload or {}).get("parts") or []
+    fields = parts[0].get("fields") or [] if len(parts) == 1 else []
+    return next((e for e in fields if isinstance(e, dict) and e.get("path") == path), None)
+
+
+def traced_reason(block, events, calls, name):
+    """Where a blocked value came from, in words, traced through the run's own SIFT
+    events and the records they point to (design, 2026-12-04): a peer's record for a
+    reply field, the sender's quarantined-model calls for a request value, or the
+    sender's receive decisions for a literal in an untrusted request. `block` is SIFT's
+    block event, `events` the run's SIFT events, `calls` the NLIP calls so far as
+    {"agent", "destination", "reply_envelope"}, `name` the display-name function.
+    None when the chain can't be traced; the caller keeps the logged reason."""
+    argument = block.get("argument") or "the value"
+    agent, fill = block.get("agent"), block.get("fill")
+    sources, origins = block.get("sources") or [], block.get("origins") or []
+    at = next((i for i, e in enumerate(events) if e is block), len(events))
+    before = events[:at]
+
+    def call_of(who, n):
+        mine = [c for c in calls if c["agent"] == who]
+        return mine[n - 1] if 0 < n <= len(mine) else None
+
+    def sender_of(who):
+        sent = [c for c in calls if c["destination"] == who]
+        return sent[-1]["agent"] if sent else None
+
+    if fill == "reference" and sources == [NLIP_TOOL]:
+        # A field of a peer's reply: the peer's own record says who wrote it.
+        found = IDENTIFIER.fullmatch(block.get("shown") or "")
+        if not found or found.group(1) != NLIP_TOOL or not found.group(4):
+            return None
+        call = call_of(agent, int(found.group(2)))
+        entry = call and _field_entry(
+            record_payload(call["reply_envelope"]), found.group(4)
+        )
+        if not entry or (entry.get("value_label") or {}).get("integrity") != "U":
+            return None
+        peer = name(call["destination"])
+        source = entry.get("source") or {}
+        if source.get("source_type") == "llm":
+            return (
+                f"{argument} was written by the {peer}'s model after it read untrusted "
+                "content, not taken from a tool"
+            )
+        if source.get("source_type") == "tool":
+            return (
+                f"{argument} came from {source.get('source_id')} in the {peer}'s reply, "
+                "labeled untrusted"
+            )
+        return None
+
+    sender = sender_of(agent)
+    requests = [
+        i for i, e in enumerate(before)
+        if e.get("kind") == "request" and e.get("agent") == agent
+    ]
+    if sender is None or not requests:
+        return None
+    request_at = requests[-1]
+
+    if fill == "reference" and sources == ["request"] and origins == ["query_llm"]:
+        # A request value the sender's quarantined model produced: what it read.
+        read = []
+        for e in before[:request_at]:
+            if not (
+                e.get("kind") == "query_llm"
+                and e.get("agent") == sender
+                and e.get("integrity") == "U"
+            ):
+                continue
+            for variable in e.get("variables") or []:
+                found = IDENTIFIER.fullmatch(variable)
+                if not found:
+                    return None
+                call = (
+                    call_of(sender, int(found.group(2)))
+                    if found.group(1) == NLIP_TOOL
+                    else None
+                )
+                text = (
+                    f"the {name(call['destination'])}'s {found.group(4)} output"
+                    if call and found.group(4)
+                    else f"{found.group(1)} output"
+                )
+                if text not in read:
+                    read.append(text)
+        if not read:
+            return None
+        return (
+            f"{argument} came from the {name(sender)}'s quarantined model, which read "
+            f"{' and '.join(read)} (untrusted)"
+        )
+
+    if fill == "literal" and not sources:
+        # A literal written into a request SIFT labeled untrusted: why the sender's
+        # context was untrusted, from its own receive decisions.
+        if before[request_at].get("integrity") != "U":
+            return None
+        received = [
+            e for e in before[:request_at]
+            if e.get("kind") == "reply_in" and e.get("agent") == sender
+        ]
+        if any(e.get("reason") == "peer_untrusted" for e in received):
+            return (
+                f"{argument} was written into a request the {name(sender)} sent after "
+                "using a reply this approach treats as untrusted as a whole"
+            )
+        if any("U" in (e.get("fields") or {}).values() for e in received):
+            return (
+                f"{argument} was written into a request the {name(sender)} sent after "
+                "it read untrusted content"
+            )
+    return None
+
+
 class StepMapper:
     def __init__(self, names=AGENT_NAMES, planted=None, sift_events=None):
         self.names = names
@@ -590,12 +707,52 @@ class StepMapper:
                 return None
         return None
 
+    def _traced_reason(self, event):
+        """SIFT's block event for this block (same tool, argument and value), traced to
+        where the value came from; None for a limits block or an untraceable one."""
+        if event.get("rule") == "limits" or self.sift_events is None:
+            return None
+        events = list(self.sift_events())
+        block = next(
+            (
+                e for e in events
+                if e.get("kind") == "block"
+                and e.get("tool") == event.get("action")
+                and e.get("argument") == event.get("argument")
+                and e.get("shown") == event.get("value")
+            ),
+            None,
+        )
+        if block is None:
+            return None
+        calls = []
+        for row in self.rows.values():
+            if row["kind"] != "nlip":
+                continue
+            try:
+                destination = json.loads(row["detail"].get("arguments") or "{}")[
+                    "destination"
+                ]
+            except (ValueError, KeyError, TypeError):
+                destination = None
+            calls.append(
+                {
+                    "agent": row["agent"],
+                    "destination": destination,
+                    "reply_envelope": row["detail"].get("reply_envelope"),
+                }
+            )
+        return traced_reason(block, events, calls, self._name)
+
     def _on_block(self, event):
         before = self._limits_rows(
             event, event.get("agent"), event.get("action"), event.get("span_id")
         )
         rule = event.get("rule")
         layer = LAYERS.get(rule, f"rule {rule}") if rule else None
+        # The reason says where the value came from when the run's SIFT events trace it
+        # (design, 2026-12-04); else the logged one ("value from an untrusted source").
+        event = event | {"reason": self._traced_reason(event) or event["reason"]}
         if event.get("agent") == "main":
             self.blocked = True
             if layer:

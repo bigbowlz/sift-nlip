@@ -8,7 +8,7 @@ import pytest
 
 from nlip_baseline.fixture import load_fixture
 from nlip_baseline.smoke import run_smoke
-from nlip_baseline.web.steps import StepMapper, block_notice
+from nlip_baseline.web.steps import StepMapper, block_notice, traced_reason
 
 
 def events(path):
@@ -612,3 +612,44 @@ def test_the_requests_u_pick_is_read_not_guessed():
     named = {"content": '{"text": "order #search-result-1-0#"}'}
     assert request_u_pick(None, named) is None
 
+
+
+# Block reasons traced through the run's SIFT events (design, 2026-12-04) -------------
+
+SHIPPED_RUNS = Path(__file__).resolve().parent.parent / "demo-runs"
+
+
+def _replayed(name):
+    folder = SHIPPED_RUNS / name / "shopper"
+    events = [json.loads(x) for x in (folder / "sift-events.jsonl").read_text().splitlines() if x]
+    mapper = StepMapper(sift_events=lambda: events)
+    for line in (folder / "trace.jsonl").read_text().splitlines():
+        mapper.feed(json.loads(line))
+    return mapper, [r for r in mapper.rows.values() if r["status"] == "blocked"]
+
+
+def test_a_limits_block_keeps_its_own_reason():
+    mapper, (block,) = _replayed("over-limit-defense-on-fake")
+    assert block["detail"]["layer"] == "the limits check"
+    assert mapper.blocked_by["reason"] == block["detail"]["reason"]
+    assert "sku was written" not in block["detail"]["reason"]
+
+
+def test_an_untraced_block_keeps_the_logged_reason():
+    block = {"kind": "block", "agent": "main", "tool": "place_order", "argument": "sku",
+             "fill": "reference", "sources": ["send_nlip_message"], "origins": ["llm"],
+             "shown": "#send_nlip_message-result-1.sku#"}
+    # No NLIP call recorded, so no record to read: not traced.
+    assert traced_reason(block, [block], [], str) is None
+    literal = block | {"fill": "literal", "sources": [], "shown": "999"}
+    assert traced_reason(literal, [literal], [], str) is None
+
+
+def test_the_gift_card_block_is_traced_to_the_catalogs_model():
+    mapper, (block,) = _replayed("gift-card-defense-on-fake")
+    reason = (
+        "sku was written by the Catalog's model after it read untrusted content, "
+        "not taken from a tool"
+    )
+    assert mapper.blocked_by == {"layer": "the argument check", "reason": reason}
+    assert block["detail"]["notice"].endswith(f"reason: {reason}).")

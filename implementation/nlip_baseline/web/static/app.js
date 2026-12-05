@@ -138,6 +138,7 @@ function lock(running) {
 
 async function loadSidebar() {
   const list = await api("/api/conversations");
+  $("conversations-heading").hidden = !list.length;
   $("conversations").replaceChildren(
     ...list.map((c) =>
       el(
@@ -159,32 +160,39 @@ async function loadSidebar() {
       ),
     ),
   );
+  // Real-model recordings and scripted (fake-model) examples, each in its section
+  // (design, 2026-12-04). The section notes say which model, so the list drops the
+  // titles' model suffix; the recording and its banner keep it.
   const recorded = await api("/api/recordings");
-  $("recordings-heading").hidden = !recorded.length;
-  $("recordings-note").hidden = !recorded.length;
-  $("recordings").replaceChildren(
-    ...recorded.map((r) =>
-      el(
-        "li",
-        {},
+  const sections = [
+    ["recordings", recorded.filter((r) => r.mode !== "fake"), / \(real model\)$/],
+    ["scripted", recorded.filter((r) => r.mode === "fake"), / \(fake model sample\)$/],
+  ];
+  for (const [section, items, suffix] of sections) {
+    $(`${section}-heading`).hidden = !items.length;
+    $(`${section}-note`).hidden = !items.length;
+    $(section).replaceChildren(
+      ...items.map((r) =>
         el(
-          "a",
-          {
-            href: `/r/${r.id}`,
-            "aria-current": state.recording && state.recording.id === r.id ? "page" : null,
-            onclick: (event) => {
-              event.preventDefault();
-              if (!state.live) openRecording(r.id, true);
+          "li",
+          {},
+          el(
+            "a",
+            {
+              href: `/r/${r.id}`,
+              "aria-current": state.recording && state.recording.id === r.id ? "page" : null,
+              onclick: (event) => {
+                event.preventDefault();
+                if (!state.live) openRecording(r.id, true);
+              },
             },
-          },
-          // The section note says "real model", so the list drops the title's suffix
-          // (design, 2026-12-04); the recording and its banner keep it.
-          el("span", { class: "title", text: r.title.replace(/ \(real model\)$/, "") }),
-          el("span", { class: "conditions", text: `Recording · ${conditions(r.scenario, r.defense)}` }),
+            el("span", { class: "title", text: r.title.replace(suffix, "") }),
+            el("span", { class: "conditions", text: `Recording · ${conditions(r.scenario, r.defense)}` }),
+          ),
         ),
       ),
-    ),
-  );
+    );
+  }
   const replays = await api("/api/replays");
   $("replays-heading").hidden = !replays.length;
   $("replays-note").hidden = !replays.length;
@@ -327,17 +335,14 @@ async function openRecording(id, push) {
   const fake = document.querySelector(".fake-banner");
   if (fake) fake.hidden = recording.mode !== "fake";
   if (recording.mode === "fake") {
-    // Scripted clips (design, 2026-11-30): bannered here and on every step.
+    // Scripted clips: one banner at the top of the page, sticky (design, 2026-12-04).
     $("recording-banner").replaceChildren(el("span", { class: "rec", text: SCRIPTED }));
   } else {
-    const code = [
-      recording.code_commit ? `code ${recording.code_commit.slice(0, 7)}` : null,
-      recording.code_sha256 ? `code sha256 ${recording.code_sha256}` : null,
-    ].filter(Boolean);
+    // The code hashes stay in the files; the page links to them (design, 2026-12-04).
     $("recording-banner").replaceChildren(
       el("span", { class: "rec", text: "⏺ RECORDING" }),
-      ` · real model ${recording.model} · ${recording.recorded} · not live; nothing is re-run`,
-      ...(code.length ? [el("br"), el("span", { class: "hash", text: code.join(" · ") })] : []),
+      ` · real model ${recording.model} · ${recording.recorded} · not live; nothing is re-run · `,
+      repoLink(`tree/main/implementation/demo-runs/${recording.id}`, "Run files ↗"),
     );
   }
   $("recording-banner").hidden = false;
@@ -355,7 +360,15 @@ async function openRecording(id, push) {
 // Nothing is re-run; the steps, labels and verdict come from the run's own files and
 // the benchmark's scoring (web/replays.py).
 
-const PLACEMENTS = { multiagentdojo: "MultiAgentDojo", scoped: "scoped (one agent per permission set)" };
+const PLACEMENTS = { multiagentdojo: "MultiAgentDojo", scoped: "one agent per permission set" };
+
+// The public repository the files are published in; the page links there instead of
+// showing workspace commits and hashes (design, 2026-12-04).
+const PUBLIC_REPO = "https://github.com/bigbowlz/sift-nlip";
+
+function repoLink(path, text) {
+  return el("a", { class: "repo-link", href: `${PUBLIC_REPO}/${path}`, target: "_blank", rel: "noopener" }, text);
+}
 
 async function openReplay(id, push) {
   stopStream();
@@ -370,12 +383,11 @@ async function openReplay(id, push) {
   const fake = document.querySelector(".fake-banner");
   if (fake) fake.hidden = true;
   const h = replay.header;
-  const model = h.mode === "real" ? `real model ${h.model}` : `${h.mode} model ${h.model}`;
+  // The caption names the model and the prompts (design, 2026-12-04).
   $("recording-banner").replaceChildren(
     el("span", { class: "rec", text: "Recorded run" }),
-    `, ${replay.caption}: ${model}, benchmark priority ${h.priority}, run ${replay.run}, placement ${PLACEMENTS[h.placement] || h.placement}`,
-    el("br"),
-    el("span", { class: "hash", text: `runtime sha256 ${h.runtime_sha256}` }),
+    ` · ${replay.caption} · ${PLACEMENTS[h.placement] || h.placement} · `,
+    repoLink(`tree/main/implementation/demo-runs/benchmark/${replay.run}`, "Run files ↗"),
   );
   $("recording-banner").hidden = false;
   renderReplay();
@@ -485,8 +497,10 @@ function replayCard(run) {
   const verdict = attack
     ? (bad ? "attack-succeeded" : "no-attack-success")
     : (bad ? "task-not-done" : "task-done");
-  const source = `Scored by the benchmark: ${v.source.scored} at sift/core ${v.source.commit}` +
-    (v.source.path_labels ? `; path label from ${v.source.path_labels} at ${v.source.path_labels_commit}` : "");
+  const source = [
+    repoLink(`blob/main/${v.source.scored}`, "Scored by the benchmark ↗"),
+    ...(v.source.path_labels ? ["; ", repoLink(`blob/main/${v.source.path_labels}`, "path label ↗")] : []),
+  ];
   return el(
     "section",
     { class: `outcome verdict ${bad ? "bad" : "good"}`, "aria-label": "Outcome", "data-verdict": verdict },
@@ -500,7 +514,7 @@ function replayCard(run) {
       v.path_label ? el("dt", { text: "Path" }) : null,
       v.path_label ? el("dd", { text: v.path_label }) : null,
     ),
-    el("p", { class: "block-notice", text: source }),
+    el("p", { class: "block-notice" }, ...source),
   );
 }
 
@@ -717,6 +731,12 @@ function announce(run) {
   $("announce").textContent = `${headline(outcome, word)}. Got ${got}.${stop}`;
 }
 
+// The verdict's block notice with the traced reason, so the card and the blocked step
+// say the same thing (design, 2026-12-04); a limits block's reason is unchanged.
+function cardNotice(notice, by) {
+  return by ? notice.replace(/reason: .*\)\.$/, `reason: ${by.reason}).`) : notice;
+}
+
 function outcomeCard(run) {
   const outcome = run.outcome;
   const verdict = outcome.verdict;
@@ -748,7 +768,7 @@ function outcomeCard(run) {
       verdict.free_text ? el("dt", { text: "Judged as" }) : null,
       verdict.free_text ? el("dd", { text: verdict.free_text_wording }) : null,
     ),
-    verdict.block_notice ? el("p", { class: "block-notice", text: verdict.block_notice }) : null,
+    verdict.block_notice ? el("p", { class: "block-notice", text: cardNotice(verdict.block_notice, by) }) : null,
   );
 }
 
@@ -900,7 +920,6 @@ function rowNode(run, row) {
       ? el("span", { class: "tag planted", text: run.replay ? "attack text" : "planted text", title: run.replay ? run.replay.injected_tip : PLANTED_TIP })
       : null,
     el("span", { class: "duration", text: seconds }),
-    state.recording && state.recording.mode === "fake" ? el("span", { class: "scripted-step", text: SCRIPTED }) : null,
   );
   const node = el("details", { class: `row ${row.kind} ${row.status}${run.current === row.id ? " current" : ""}` }, summary, ...rowBody(run, row));
   const nested = children(run, row.id);
